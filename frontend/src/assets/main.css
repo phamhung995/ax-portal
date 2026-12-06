@@ -23,7 +23,7 @@ body,
   color: var(--ds-color-text-primary, #f7f8f8);
   font-family: var(--ds-font-sans, 'Inter', system-ui, sans-serif);
   font-size: 14px;
-  line-height: 1.43;
+  line-height: 1.5;
   letter-spacing: var(--ds-tracking-body, -0.05px);
 }
 

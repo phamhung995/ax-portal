@@ -172,7 +172,7 @@ type ChartPeriod = '1m' | '3m' | '6m' | '1y'
 type ChartDimension = 'group' | 'part'
 
 const CHART_PERIODS: ChartPeriod[] = ['1m', '3m', '6m', '1y']
-const CHART_COLORS = ['#5e6ad2', '#8b93e8', '#a8aee9', '#d0d6e0', '#8a8f98', '#62666d', '#5e6ad2', '#8b93e8']
+const CHART_COLORS = ['#5e6ad2', '#828fff', '#d0d6e0', '#8a8f98', '#62666d', '#5e6ad2', '#828fff', '#d0d6e0']
 
 const chartPeriod = ref<ChartPeriod>('1y')
 const chartDimension = ref<ChartDimension>('group')

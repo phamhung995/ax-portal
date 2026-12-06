@@ -85,8 +85,8 @@ function toggle(optionId: number) {
   background: rgb(94 106 210 / .1);
 }
 .tcs-chip--category.is-active {
-  border-color: var(--ds-color-violet-400, #8b93e8);
-  color: var(--ds-color-violet-400, #8b93e8);
+  border-color: var(--ds-color-violet-400, #828fff);
+  color: var(--ds-color-violet-400, #828fff);
   background: rgb(94 106 210 / .1);
 }
 .tcs-ph {

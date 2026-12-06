@@ -383,7 +383,7 @@ function close() {
   border-radius: 50%;
 }
 .mgt-dot--cat {
-  background: var(--ds-color-violet-400, #8b93e8);
+  background: var(--ds-color-violet-400, #828fff);
 }
 .mgt-dot--stage {
   background: var(--ds-color-accent);

@@ -8,7 +8,7 @@ const props = defineProps({
   width: { type: Number, default: 480 },
   ariaLabel: { type: String, default: 'Biểu đồ cột chồng' },
 })
-const COLORS = ['var(--ds-color-accent)', 'var(--ds-color-violet-400)', '#a8aee9', '#8a8f98', '#d0d6e0']
+const COLORS = ['var(--ds-color-accent)', 'var(--ds-color-violet-400)', '#d0d6e0', '#8a8f98', '#62666d']
 const PAD = { top: 18, right: 8, bottom: 24, left: 8 }
 const chart = computed(() => {
   const W = props.width

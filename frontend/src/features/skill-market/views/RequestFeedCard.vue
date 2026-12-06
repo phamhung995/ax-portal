@@ -480,18 +480,18 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   gap: 6px;
   font: 12px var(--ds-font-mono);
   padding: 3px 9px;
-  border: 1px solid rgb(76 195 138 / .30);
+  border: 1px solid rgb(39 166 68 / .30);
   border-radius: 6px;
   color: var(--ds-color-success);
-  background: rgb(76 195 138 / .07);
+  background: rgb(39 166 68 / .07);
   cursor: pointer;
   white-space: nowrap;
   transition: border-color var(--ds-duration-fast) ease, background var(--ds-duration-fast) ease;
 }
 @media (hover: hover) {
   .resolved-chip:hover {
-    border-color: rgb(76 195 138 / .55);
-    background: rgb(76 195 138 / .14);
+    border-color: rgb(39 166 68 / .55);
+    background: rgb(39 166 68 / .14);
   }
 }
 .resolved-more {
@@ -511,7 +511,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 }
 .resolved-status.is-success {
   color: var(--ds-color-success);
-  border-color: rgb(76 195 138 / .35);
+  border-color: rgb(39 166 68 / .35);
 }
 .resolved-status.is-warning {
   color: var(--ds-color-warning);
@@ -619,11 +619,11 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   }
 }
 .comment-preview.is-resolved {
-  background: rgb(76 195 138 / .05);
+  background: rgb(39 166 68 / .05);
 }
 @media (hover: hover) {
   .comment-preview.is-resolved:hover {
-    background: rgb(76 195 138 / .08);
+    background: rgb(39 166 68 / .08);
   }
 }
 .comment-preview-body {

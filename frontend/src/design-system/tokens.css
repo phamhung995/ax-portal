@@ -24,7 +24,7 @@
   --ds-color-indigo-700: #5e6ad2;
   --ds-color-cyan-400: #5e6ad2;
   --ds-color-teal-400: #5e6ad2;
-  --ds-color-violet-400: #8b93e8;
+  --ds-color-violet-400: #828fff; /* spec primary-hover; kept name for compat, no second hue */
   --ds-color-mint-300: #27a644;
   --ds-color-rose-300: #e5534b;
   --ds-color-amber-300: #e5a100;
@@ -37,7 +37,10 @@
   --ds-space-8: 32px;
   --ds-space-12: 48px;
   --ds-space-16: 64px;
+  --ds-space-section: 96px;
   --ds-radius-xs: 4px;
+  --ds-radius-pill: 9999px;
+  --ds-radius-full: 9999px;
   --ds-radius-sm: 6px;
   --ds-radius-md: 8px;
   --ds-radius-lg: 12px;
@@ -72,6 +75,12 @@
   --ds-color-text-secondary: #d0d6e0;
   --ds-color-text-muted: #8a8f98;
   --ds-color-text-tertiary: #62666d;
+  /* Spec tokens with no consumer yet: inverse set (white pill CTA) + brand-secure */
+  --ds-color-inverse-canvas: #ffffff;
+  --ds-color-inverse-surface-1: #f5f6f6;
+  --ds-color-inverse-surface-2: #f6f7f7;
+  --ds-color-inverse-ink: #000000;
+  --ds-color-brand-secure: #7a7fad;
   --ds-color-accent: #5e6ad2;
   --ds-color-accent-hover: #828fff;
   --ds-color-accent-focus: #5e69d1;
@@ -85,8 +94,9 @@
   --ds-surface-blur: 0;
   --ds-surface-tint: var(--ds-color-surface);
   --ds-surface-reflection: none;
-  --ds-shadow-card: 0 8px 32px rgb(0 0 0 / .45);
-  --ds-shadow-panel: 0 24px 64px rgb(0 0 0 / .6);
+  /* Spec: hierarchy comes from the surface ladder + hairlines, not shadows. */
+  --ds-shadow-card: none;
+  --ds-shadow-panel: none;
   --ds-shadow-glass: var(--ds-shadow-card);
   --ds-shadow-glow: none;
   --ds-focus-ring: 2px solid var(--ds-color-accent);
