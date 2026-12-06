@@ -1764,14 +1764,14 @@ async function toggleSubscribe() {
   white-space: nowrap;
 }
 .dtl-badge--cat {
-  color: var(--ds-color-violet-400, #8b93e8);
-  background: rgb(94 106 210 / .08);
-  border: 1px solid rgb(94 106 210 / .35);
+  color: var(--ds-color-text-secondary);
+  background: rgb(255 255 255 / .06);
+  border: 1px solid var(--ds-color-border);
 }
 .dtl-badge--stage {
-  color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .07);
-  border: 1px solid rgb(94 106 210 / .24);
+  color: var(--ds-color-text-secondary);
+  background: rgb(255 255 255 / .06);
+  border: 1px solid var(--ds-color-border);
 }
 .dtl-badge--cowork {
   color: var(--ds-color-success, #4ade80);

@@ -927,7 +927,7 @@ watch(
   border: none;
   background: none;
   padding: 0;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-primary);
   font: inherit;
   cursor: pointer;
   text-align: left;
@@ -939,6 +939,7 @@ watch(
   vertical-align: bottom;
 }
 .sm-name-link:hover {
+  color: var(--ds-color-accent);
   text-decoration: underline;
 }
 .sm-truncate {

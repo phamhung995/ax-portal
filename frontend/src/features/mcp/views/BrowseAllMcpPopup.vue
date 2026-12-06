@@ -616,10 +616,11 @@ const columns = computed(() => [
   cursor: pointer;
   font: inherit;
   font-size: inherit;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-primary);
 }
 @media (hover: hover) {
   .bm-your-mcp-name-link:hover {
+    color: var(--ds-color-accent);
     text-decoration: underline;
   }
 }

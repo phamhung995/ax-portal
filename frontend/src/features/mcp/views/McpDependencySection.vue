@@ -437,10 +437,10 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   padding: 0;
   cursor: pointer;
   font: inherit;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-primary);
   text-align: left;
 }
-@media (hover: hover) { .mcp-name-link:hover { text-decoration: underline; } }
+@media (hover: hover) { .mcp-name-link:hover { color: var(--ds-color-accent); text-decoration: underline; } }
 /* v1.33 (FR-MCP-014 §14.1 item 13): banner warning — pinned MCPs not yet
    APPROVED. Compact, sits under the chip row; auto-dismisses (derived from
    chip status) once every MCP is APPROVED. */

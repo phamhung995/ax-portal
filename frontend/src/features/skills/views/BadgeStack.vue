@@ -34,9 +34,9 @@ const extra = () => Math.max(0, props.items.length - 2)
   max-width: 190px;
 }
 .bs--category :deep(.p-badge) {
-  color: var(--ds-color-violet-400, #8b93e8);
-  background: rgb(94 106 210 / .08);
-  border-color: rgb(94 106 210 / .35);
+  color: var(--ds-color-text-secondary);
+  background: rgb(255 255 255 / .06);
+  border-color: var(--ds-color-border);
 }
 .bs-more {
   color: var(--ds-color-text-muted);

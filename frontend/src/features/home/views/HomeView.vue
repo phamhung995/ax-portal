@@ -1658,14 +1658,14 @@ onBeforeUnmount(() => {
   border: 1px solid rgb(154 157 166 / .18);
 }
 .skill-tag--cat {
-  color: var(--ds-color-violet-400);
-  background: rgb(94 106 210 / .1);
-  border-color: rgb(94 106 210 / .3);
+  color: var(--ds-color-text-secondary);
+  background: rgb(154 157 166 / .08);
+  border-color: rgb(154 157 166 / .18);
 }
 .skill-tag--stage {
-  color: var(--ds-color-teal-400);
-  background: rgb(94 106 210 / .1);
-  border-color: rgb(94 106 210 / .3);
+  color: var(--ds-color-text-secondary);
+  background: rgb(154 157 166 / .08);
+  border-color: rgb(154 157 166 / .18);
 }
 .skill-tag--more {
   color: var(--ds-color-text-muted);

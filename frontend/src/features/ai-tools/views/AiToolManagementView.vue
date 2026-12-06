@@ -806,7 +806,7 @@ onMounted(() => {
   border: none;
   background: none;
   padding: 0;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-primary);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -819,6 +819,7 @@ onMounted(() => {
   vertical-align: bottom;
 }
 .at-name-link:hover {
+  color: var(--ds-color-accent);
   text-decoration: underline;
 }
 .at-truncate {
