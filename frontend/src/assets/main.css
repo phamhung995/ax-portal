@@ -19,11 +19,12 @@ body,
 #app {
   height: 100%;
   margin: 0;
-  background: var(--ds-color-canvas, #08090a);
-  color: var(--ds-color-text-primary, #e8e9eb);
+  background: var(--ds-color-canvas, #010102);
+  color: var(--ds-color-text-primary, #f7f8f8);
   font-family: var(--ds-font-sans, 'Inter', system-ui, sans-serif);
   font-size: 14px;
   line-height: 1.43;
+  letter-spacing: var(--ds-tracking-body, -0.05px);
 }
 
 * {

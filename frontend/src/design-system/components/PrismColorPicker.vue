@@ -2,7 +2,7 @@
 import { computed, ref, useId, watch } from 'vue'
 import PrismFormField from './PrismFormField.vue'
 import { useFloatingPanel } from '../useFloatingPanel.js'
-const props = defineProps({ modelValue: { type: String, default: '#5e6ad2' }, id: String, label: String, hint: String, error: String, disabled: Boolean, required: Boolean, presets: { type: Array, default: () => ['#5e6ad2', '#8b93e8', '#4cc38a', '#e5a100', '#e5534b', '#ffffff', '#9a9da6', '#14161a'] } })
+const props = defineProps({ modelValue: { type: String, default: '#5e6ad2' }, id: String, label: String, hint: String, error: String, disabled: Boolean, required: Boolean, presets: { type: Array, default: () => ['#5e6ad2', '#8b93e8', '#27a644', '#e5a100', '#e5534b', '#ffffff', '#d0d6e0', '#141516'] } })
 const emit = defineEmits(['update:modelValue'])
 const generatedId = useId()
 const controlRef = ref(null)

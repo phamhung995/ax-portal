@@ -1,19 +1,31 @@
 :root {
   color-scheme: dark;
-  /* AX-Portal Design System v2.0 — Linear style.
-   * Replaces the v1.x neon / glass / photographic-background language.
-   * Near-monochrome, one accent, quiet chrome.
-   * Variable names (--ds-*) are kept so existing Prism components keep working;
-   * only their values change. Removed: photographic background, glass blur, glow shadows. */
-  /* Global — neutrals (Linear-like, near-black) */
-  --ds-color-space-950: #08090a;
-  --ds-color-space-900: #14161a;
-  --ds-color-space-800: #1d1f24;
+  /* AX-Portal Design System v2.0 — Linear style, exact spec values from
+   * shadcn.io/design/linear (DESIGN.md: 23 colors, 13 type tokens).
+   * Canvas #010102, surface ladder #0f1011 → #191a1b, ink #f7f8f8 → #62666d,
+   * hairlines #23252a / #34343a / #3e3e44, one accent #5e6ad2 (hover #828fff,
+   * focus #5e69d1), single semantic #27a644.
+   * Variable names (--ds-*) are kept so existing Prism components keep working.
+   * Danger #e5534b / warning #e5a100 are kept as a minimal extension: the
+   * spec documents only success, but the product UI needs error/delete states.
+   * Type: Inter is the spec's closest free substitute for Linear Display /
+   * Text and is self-hosted via @fontsource (the app CSP blocks Google
+   * Fonts: font-src 'self'). JetBrains Mono for code. Body keeps the dense
+   * 14px product scale with the spec's -0.05px tracking; the spec's 16px
+   * body is the marketing-page scale. */
+  /* Global — spec surface ladder */
+  --ds-color-space-950: #010102;
+  --ds-color-space-900: #0f1011;
+  --ds-color-space-800: #141516;
+  --ds-color-surface-1: #0f1011;
+  --ds-color-surface-2: #141516;
+  --ds-color-surface-3: #18191a;
+  --ds-color-surface-4: #191a1b;
   --ds-color-indigo-700: #5e6ad2;
   --ds-color-cyan-400: #5e6ad2;
   --ds-color-teal-400: #5e6ad2;
   --ds-color-violet-400: #8b93e8;
-  --ds-color-mint-300: #4cc38a;
+  --ds-color-mint-300: #27a644;
   --ds-color-rose-300: #e5534b;
   --ds-color-amber-300: #e5a100;
   --ds-space-1: 4px;
@@ -25,12 +37,18 @@
   --ds-space-8: 32px;
   --ds-space-12: 48px;
   --ds-space-16: 64px;
+  --ds-radius-xs: 4px;
   --ds-radius-sm: 6px;
   --ds-radius-md: 8px;
   --ds-radius-lg: 12px;
   --ds-radius-xl: 16px;
+  --ds-radius-xxl: 24px;
   --ds-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --ds-font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  /* Type tracking — spec values (body -0.05px, subhead 20px -0.2px, eyebrow +0.4px) */
+  --ds-tracking-body: -0.05px;
+  --ds-tracking-heading: -0.2px;
+  --ds-tracking-eyebrow: 0.4px;
   /* Motion — UX smoothness (v2.0 focus) */
   --ds-duration-instant: 120ms;
   --ds-duration-fast: 160ms;
@@ -47,18 +65,22 @@
   --ds-z-ai-panel: 50;
   --ds-z-toast: 60;
   /* Semantic */
-  --ds-color-canvas: #08090a;
-  --ds-color-surface: #14161a;
-  --ds-color-surface-raised: #1d1f24;
-  --ds-color-text-primary: #e8e9eb;
-  --ds-color-text-secondary: #9a9da6;
-  --ds-color-text-muted: #6b6f78;
+  --ds-color-canvas: #010102;
+  --ds-color-surface: #141516;
+  --ds-color-surface-raised: #191a1b;
+  --ds-color-text-primary: #f7f8f8;
+  --ds-color-text-secondary: #d0d6e0;
+  --ds-color-text-muted: #8a8f98;
+  --ds-color-text-tertiary: #62666d;
   --ds-color-accent: #5e6ad2;
-  --ds-color-success: #4cc38a;
+  --ds-color-accent-hover: #828fff;
+  --ds-color-accent-focus: #5e69d1;
+  --ds-color-success: #27a644;
   --ds-color-danger: #e5534b;
   --ds-color-warning: #e5a100;
-  --ds-color-border: rgb(255 255 255 / .08);
-  --ds-color-border-strong: rgb(255 255 255 / .14);
+  --ds-color-border: #23252a;
+  --ds-color-border-strong: #34343a;
+  --ds-color-border-tertiary: #3e3e44;
   --ds-surface-alpha: 1;
   --ds-surface-blur: 0;
   --ds-surface-tint: var(--ds-color-surface);
@@ -69,16 +91,17 @@
   --ds-shadow-glow: none;
   --ds-focus-ring: 2px solid var(--ds-color-accent);
   --ds-control-height: 40px;
-  /* Component */
-  --ds-button-primary-background: rgb(94 106 210 / .16);
-  --ds-button-secondary-background: rgb(255 255 255 / .06);
-  --ds-input-background: rgb(255 255 255 / .04);
-  --ds-input-hover-background: rgb(255 255 255 / .06);
-  --ds-input-focus-background: rgb(255 255 255 / .06);
-  --ds-dialog-background: #1d1f24;
+  /* Component — spec button-primary (solid #5e6ad2, hover #828fff,
+   * pressed #5e69d1) / button-secondary (surface-1) / text-input (surface-1) */
+  --ds-button-primary-background: #5e6ad2;
+  --ds-button-secondary-background: #0f1011;
+  --ds-input-background: #0f1011;
+  --ds-input-hover-background: #0f1011;
+  --ds-input-focus-background: #0f1011;
+  --ds-dialog-background: #191a1b;
   --ds-dialog-blur: 0;
   --ds-dialog-scrim: rgb(0 0 0 / .5);
-  --ds-toast-background: #1d1f24;
+  --ds-toast-background: #191a1b;
   --ds-list-item-background: transparent;
   --ds-list-item-hover-accent: rgb(255 255 255 / .04);
   --ds-list-item-border: var(--ds-color-accent);

@@ -172,7 +172,7 @@ type ChartPeriod = '1m' | '3m' | '6m' | '1y'
 type ChartDimension = 'group' | 'part'
 
 const CHART_PERIODS: ChartPeriod[] = ['1m', '3m', '6m', '1y']
-const CHART_COLORS = ['#5e6ad2', '#8b93e8', '#a8aee9', '#6b6f78', '#9a9da6', '#4a4f68', '#5e6ad2', '#8b93e8']
+const CHART_COLORS = ['#5e6ad2', '#8b93e8', '#a8aee9', '#d0d6e0', '#8a8f98', '#62666d', '#5e6ad2', '#8b93e8']
 
 const chartPeriod = ref<ChartPeriod>('1y')
 const chartDimension = ref<ChartDimension>('group')
@@ -1052,7 +1052,7 @@ onBeforeUnmount(() => {
   max-height: 120px;
   z-index: 0;
   border: 0;
-  background: #08090a;
+  background: #010102;
   /* The height is set at runtime by syncBannerHeight() — without a
      transition the iframe jumps from the CSS fallback (180–230px) to the
      KPI-anchored height in one frame, and the robot visibly resizes
