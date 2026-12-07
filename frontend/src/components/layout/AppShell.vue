@@ -674,9 +674,11 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   align-items: center;
   gap: var(--ds-space-4);
   padding: 0 var(--ds-space-4);
-  border-bottom: 1px solid var(--ds-color-border);
-  /* v2.0 Linear: flat header on the same plane as the background — no blur/glass. */
-  background: var(--ds-color-canvas);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  /* Header dính nền mờ blur nhẹ như linear.app */
+  background: rgba(8, 9, 10, .82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nx-menu-toggle {
@@ -950,10 +952,9 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   width: var(--nx-app-sidebar-width);
   flex-shrink: 0;
   padding: var(--ds-space-4) var(--ds-space-3);
-  /* v2.0 Linear layer 0: sidebar is flat on the same plane as the background —
-     same colour, no border, no shadow, no radius. */
-  border-right: none;
-  background: var(--ds-color-canvas);
+  /* Sidebar một bậc mặt phẳng riêng + viền phải trắng 7% để tách lớp rõ */
+  border-right: 1px solid rgba(255, 255, 255, .07);
+  background: #0c0d0e;
   position: sticky;
   top: var(--nx-app-header-height);
   height: calc(100vh - var(--nx-app-header-height));
@@ -1040,11 +1041,11 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   position: relative;
   /* v2.0 Linear layer 1: the main content is ONE elevated card. */
   z-index: var(--ds-z-main, 10);
-  margin: 10px;
+  margin: 14px;
   background: var(--ds-color-surface);
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-lg);
-  box-shadow: var(--ds-shadow-card);
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-main);
 }
 /* Introduction page: no padding — the embedded page manages its own spacing. */
 .nx-main--intro {
@@ -1067,7 +1068,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
     z-index: 46;
     transform: translateX(-100%);
     transition: transform var(--ds-duration-normal) var(--ds-ease);
-    background: var(--ds-color-space-950);
+    background: #0c0d0e;
   }
   .nx-sidebar.is-open {
     transform: translateX(0);

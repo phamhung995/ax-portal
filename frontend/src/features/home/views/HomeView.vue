@@ -1052,7 +1052,7 @@ onBeforeUnmount(() => {
   max-height: 120px;
   z-index: 0;
   border: 0;
-  background: #010102;
+  background: #08090a;
   /* The height is set at runtime by syncBannerHeight() — without a
      transition the iframe jumps from the CSS fallback (180–230px) to the
      KPI-anchored height in one frame, and the robot visibly resizes
