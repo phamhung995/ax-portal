@@ -55,10 +55,11 @@ function select(index: number) {
 .mention-suggestion-list {
   overflow-y: auto;
   max-height: 220px;
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
+  padding: var(--ds-space-1);
+  border: 1px solid var(--ds-dialog-border);
+  border-radius: var(--ds-radius-md);
   background: var(--ds-dialog-background);
-  box-shadow: 0 6px 20px var(--ds-scrim-40);
+  box-shadow: var(--ds-shadow-panel);
   /* Ẩn thanh scroll nhưng vẫn scroll được (đồng bộ pattern .ainews-comments) */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE/Edge legacy */
@@ -68,6 +69,7 @@ function select(index: number) {
 }
 .mention-suggestion-item {
   padding: 6px 10px;
+  border-radius: var(--ds-radius-sm);
   font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
   cursor: pointer;

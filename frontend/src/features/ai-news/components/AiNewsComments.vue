@@ -549,15 +549,15 @@ watch(() => props.justSent, () => {
 .ainews-like-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--ds-space-3);
+  margin-top: var(--ds-space-3);
 }
 /* Comment count — pushed to the far right of the like row */
 .ainews-comment-total {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   white-space: nowrap;
@@ -565,15 +565,15 @@ watch(() => props.justSent, () => {
 .ainews-like-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   cursor: pointer;
   background: none;
   border: 0;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background .15s ease, color .15s ease;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease);
 }
 .ainews-like-btn:hover {
   background: var(--ds-color-hover);
@@ -600,8 +600,8 @@ watch(() => props.justSent, () => {
 .ainews-comments-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 14px 0 8px;
+  gap: var(--ds-space-2);
+  margin: var(--ds-space-3) 0 var(--ds-space-2);
 }
 /* Vai trò chữ: .p-title-section; ở đây chỉ layout icon + chữ. */
 .ainews-comments-title {
@@ -620,9 +620,9 @@ watch(() => props.justSent, () => {
 .ainews-comment-form {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ds-space-2);
   align-items: flex-start;
-  margin-top: 12px;
+  margin-top: var(--ds-space-3);
 }
 /* Drawer: keep the form visible while scrolling through comments.
    position: sticky works here because the drawer's .p-dialog-body is
@@ -639,7 +639,7 @@ watch(() => props.justSent, () => {
   margin-top: 0;
   margin-bottom: var(--ds-space-3);
   border: 1px solid var(--ds-dialog-border);
-  border-radius: var(--ds-radius-md);
+  border-radius: var(--ds-radius-lg);
   box-shadow: var(--ds-shadow-panel);
   /* Prevent the sticky element from triggering layout recalculation
      in the scroll container's content area. */
@@ -648,27 +648,27 @@ watch(() => props.justSent, () => {
 .ainews-comment-form.is-sticky {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ds-space-2);
   align-items: flex-start;
 }
 /* Main pane: collapsed 1-line placeholder */
 .ainews-comment-collapsed {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px var(--ds-space-4);
-  border: 1px solid var(--ds-color-border);
+  gap: var(--ds-space-2);
+  min-height: var(--ds-control-height);
+  padding: 0 var(--ds-space-4);
+  border: 1px solid var(--ds-input-border);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-color-surface-1);
+  background: var(--ds-input-background);
   color: var(--ds-color-text-muted);
   font-size: var(--ds-text-size-dense);
   cursor: text;
-  margin-top: 12px;
-  transition: border-color .15s ease, background .15s ease;
+  margin-top: var(--ds-space-3);
+  transition: border-color var(--ds-duration-fast) var(--ds-ease), background var(--ds-duration-fast) var(--ds-ease);
 }
 .ainews-comment-collapsed:hover {
   border-color: var(--ds-color-border-strong);
-  background: var(--ds-color-surface-2);
 }
 .ainews-comment-collapsed:focus-visible {
   outline: var(--ds-focus-ring);
@@ -695,7 +695,7 @@ watch(() => props.justSent, () => {
   margin: 0;
   font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-muted);
-  padding: 12px 0;
+  padding: var(--ds-space-3) 0;
 }
 .ainews-muted-sm {
   margin: 2px 0 0;
@@ -710,7 +710,7 @@ watch(() => props.justSent, () => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ds-space-3);
   /* Không giới hạn chiều cao riêng — comments cuộn cùng vùng chứa (detail
      scroll hoặc drawer), luôn nằm ở dưới cùng của nội dung news. */
 }
@@ -723,8 +723,8 @@ watch(() => props.justSent, () => {
   display: none; /* Chrome/Safari */
 }
 .ainews-replies {
-  margin-left: 24px;
-  padding-left: 10px;
+  margin-left: var(--ds-space-6);
+  padding-left: var(--ds-space-3);
   border-left: 2px solid var(--ds-color-border-strong);
   gap: 6px;
   max-height: none;
@@ -733,13 +733,13 @@ watch(() => props.justSent, () => {
 /* Depth-3 nesting: lighter indent than depth-2 so narrow panes don't
    push the third level off-screen. */
 .ainews-replies .ainews-replies {
-  margin-left: 18px;
-  padding-left: 8px;
+  margin-left: var(--ds-space-4);
+  padding-left: var(--ds-space-2);
 }
 .ainews-comment {
-  padding: 10px var(--ds-space-3);
+  padding: var(--ds-space-3);
   border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-md);
+  border-radius: var(--ds-radius-lg);
   background: var(--ds-color-surface-3);
 }
 .ainews-comment.is-reply {
@@ -748,7 +748,7 @@ watch(() => props.justSent, () => {
 .ainews-comment-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ds-space-2);
   font-size: var(--ds-text-size-caption);
   flex-wrap: wrap;
 }
@@ -770,14 +770,15 @@ watch(() => props.justSent, () => {
 .ainews-vote-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 2px 4px;
+  gap: var(--ds-space-1);
+  padding: 2px var(--ds-space-1);
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ds-radius-xs);
   background: none;
   color: var(--ds-color-text-secondary);
   font-size: var(--ds-text-size-caption);
   cursor: pointer;
+  transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease);
 }
 .ainews-vote-btn:hover:not(:disabled) {
   background: var(--ds-color-hover);
@@ -792,14 +793,15 @@ watch(() => props.justSent, () => {
 .ainews-link-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 2px 4px;
+  gap: var(--ds-space-1);
+  padding: 2px var(--ds-space-1);
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ds-radius-xs);
   background: none;
   color: var(--ds-color-text-secondary);
   font-size: var(--ds-text-size-caption);
   cursor: pointer;
+  transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease);
 }
 .ainews-link-btn:hover {
   background: var(--ds-color-hover);
@@ -811,7 +813,7 @@ watch(() => props.justSent, () => {
   color: var(--ds-color-danger);
 }
 .ainews-comment-content {
-  margin: 6px 0 0;
+  margin: var(--ds-space-2) 0 0;
   font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   word-break: break-word;
@@ -837,12 +839,12 @@ watch(() => props.justSent, () => {
 }
 .ainews-comment-content :deep(ul),
 .ainews-comment-content :deep(ol) {
-  margin: 4px 0;
-  padding-left: 20px;
+  margin: var(--ds-space-1) 0;
+  padding-left: var(--ds-space-5);
 }
 .ainews-comment-content :deep(pre) {
-  margin: 4px 0;
-  padding: 6px 10px;
+  margin: var(--ds-space-1) 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
   background: var(--ds-color-surface-1);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
@@ -851,8 +853,8 @@ watch(() => props.justSent, () => {
   overflow-x: auto;
 }
 .ainews-comment-content :deep(blockquote) {
-  margin: 4px 0;
-  padding-left: 10px;
+  margin: var(--ds-space-1) 0;
+  padding-left: var(--ds-space-3);
   border-left: 3px solid var(--ds-color-border-strong);
   color: var(--ds-color-text-muted);
 }
@@ -864,7 +866,7 @@ watch(() => props.justSent, () => {
 .ainews-comment-content :deep(th),
 .ainews-comment-content :deep(td) {
   border: 1px solid var(--ds-color-border);
-  padding: 3px 8px;
+  padding: var(--ds-space-1) var(--ds-space-2);
   font-size: var(--ds-text-size-caption);
 }
 .ainews-comment-content :deep(mark) {
@@ -874,14 +876,14 @@ watch(() => props.justSent, () => {
 .ainews-comment-content :deep(.mention),
 .ainews-comment-content :deep(span[data-type="mention"]) {
   color: var(--ds-color-accent);
-  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
-  border-radius: 3px;
+  background: var(--ds-color-accent-soft);
+  border-radius: var(--ds-radius-xs);
   padding: 0 3px;
   font-weight: var(--ds-text-weight-medium);
   white-space: nowrap;
 }
 .ainews-tombstone {
-  margin: 6px 0 0;
+  margin: var(--ds-space-2) 0 0;
   font-size: var(--ds-text-size-dense);
   font-style: italic;
   color: var(--ds-color-text-muted);
@@ -897,12 +899,12 @@ watch(() => props.justSent, () => {
 .ainews-reply-form {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ds-space-2);
   align-items: flex-start;
   margin-top: var(--ds-space-2);
-  /* demo .reply-form: indented under the parent comment */
-  margin-left: 24px;
-  padding-left: 10px;
+  /* Thụt dưới comment cha, cùng nhịp với .ainews-replies */
+  margin-left: var(--ds-space-6);
+  padding-left: var(--ds-space-3);
 }
 /* demo .reply-form .send-row { justify-content: flex-end } */
 .ainews-reply-form .p-button {

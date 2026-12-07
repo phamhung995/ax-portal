@@ -109,7 +109,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-tablist > button[aria-selected=true]::after { content: ''; position: absolute; bottom: 0; height: 2px; background: var(--ds-color-accent); box-shadow: var(--ds-shadow-card); width: 100%; }
 .p-tab-count { background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent); border: 1px solid var(--ds-color-border); font: var(--ds-text-size-dense) var(--ds-font-mono); padding: 2px 5px; border-radius: 4px; }
 .p-tabpanel { padding-top: var(--ds-space-6); }
-.p-dialog { color: var(--ds-color-text-primary); font-family: var(--ds-font-sans); width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: var(--ds-space-6); overflow: auto; margin: auto; --ds-surface-tint: var(--ds-dialog-background); --ds-surface-blur: var(--ds-dialog-blur); border-color: var(--ds-color-border-strong); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-panel); }
+.p-dialog { color: var(--ds-color-text-primary); font-family: var(--ds-font-sans); width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: var(--ds-space-6); overflow: auto; margin: auto; background: var(--ds-dialog-background); border-color: var(--ds-dialog-border); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-panel); }
 .p-dialog::backdrop { background: var(--ds-dialog-scrim); }
 /* Animation mở dialog: dialog dùng <dialog> native nên không có Vue
    <Transition>; dùng keyframe cho lúc mở. Lúc đóng vẫn tức thì (giới hạn
@@ -127,9 +127,17 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-dialog-description { margin: 0 0 var(--ds-space-6); color: var(--ds-color-text-secondary); line-height: 1.6; font-size: var(--ds-text-size-body); }
 .p-dialog-body { display: grid; gap: var(--ds-space-5); }
 .p-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-2); margin-top: var(--ds-space-6); padding-top: var(--ds-space-5); border-top: 1px solid var(--ds-color-border); }
-.p-drawer--right, .p-drawer--left { height: 100svh; max-height: 100svh; border-radius: 0; width: min(420px, calc(100vw - 16px)); }
-.p-drawer--right { margin: 0 0 0 auto; }
-.p-drawer--left { margin: 0 auto 0 0; }
+.p-dialog.p-drawer--right, .p-dialog.p-drawer--left { height: 100dvh; max-height: 100dvh; border-radius: 0; width: min(420px, calc(100vw - 16px)); }
+.p-drawer--right { margin: 0 0 0 auto; border-top: 0; border-right: 0; border-bottom: 0; }
+.p-drawer--left { margin: 0 auto 0 0; border-top: 0; border-left: 0; border-bottom: 0; }
+/* Drawer trượt từ cạnh của nó (không fade/scale như dialog giữa màn) */
+.p-drawer--right[open] { animation: p-drawer-in-right var(--ds-duration-normal) var(--ds-ease); }
+.p-drawer--left[open] { animation: p-drawer-in-left var(--ds-duration-normal) var(--ds-ease); }
+@keyframes p-drawer-in-right { from { opacity: 0; transform: translateX(32px); } }
+@keyframes p-drawer-in-left { from { opacity: 0; transform: translateX(-32px); } }
+/* Header drawer cố định trên vùng cuộn: kẻ hairline ngăn cách như footer dialog */
+.p-drawer--right .p-dialog-header, .p-drawer--left .p-dialog-header { align-items: center; padding-bottom: var(--ds-space-4); margin-bottom: var(--ds-space-4); border-bottom: 1px solid var(--ds-color-border); }
+.p-drawer--right .p-dialog-header h2, .p-drawer--left .p-dialog-header h2 { margin: 0; }
 .p-tone--neutral { --tone: var(--ds-color-text-secondary); --tone-bg: var(--ds-color-surface-2); --tone-border: var(--ds-color-border); }
 .p-tone--info { --tone: var(--ds-color-accent); --tone-bg: color-mix(in srgb, var(--ds-color-accent) 7%, transparent); --tone-border: color-mix(in srgb, var(--ds-color-accent) 24%, transparent); }
 .p-tone--success { --tone: var(--ds-color-success); --tone-bg: color-mix(in srgb, var(--ds-color-success) 6%, transparent); --tone-border: color-mix(in srgb, var(--ds-color-success) 24%, transparent); }

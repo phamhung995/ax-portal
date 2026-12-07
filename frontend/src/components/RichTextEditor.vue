@@ -542,10 +542,15 @@ onMounted(() => {
 
 <style scoped>
 .rte {
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-input-border);
+  border-radius: var(--ds-radius-md);
   background: var(--ds-input-background);
   overflow: hidden;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease), box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+.rte:focus-within {
+  border-color: var(--ds-color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .rte-toolbar {
   display: flex;
@@ -571,7 +576,7 @@ onMounted(() => {
   cursor: pointer;
 }
 .rte-btn:hover:not(:disabled) {
-  background: var(--ds-overlay-06);
+  background: var(--ds-color-hover);
   color: var(--ds-color-text-primary);
 }
 .rte-btn.is-active {
@@ -611,10 +616,10 @@ onMounted(() => {
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-dialog-border);
+  border-radius: var(--ds-radius-md);
   background: var(--ds-dialog-background);
-  box-shadow: 0 4px 16px var(--ds-scrim-35);
+  box-shadow: var(--ds-shadow-panel);
   z-index: 10;
 }
 .rte-content :deep(.ProseMirror) {
@@ -686,8 +691,8 @@ onMounted(() => {
 }
 .rte-content :deep(.ProseMirror .mention) {
   color: var(--ds-color-accent);
-  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
-  border-radius: 3px;
+  background: var(--ds-color-accent-soft);
+  border-radius: var(--ds-radius-xs);
   padding: 0 3px;
   font-weight: var(--ds-text-weight-medium);
   white-space: nowrap;

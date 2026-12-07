@@ -1041,17 +1041,18 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ds-space-1);
+  height: 32px;
   border: 0;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-secondary);
-  padding: 4px;
-  border-radius: var(--ds-radius-sm);
-  transition: background .15s ease, color .15s ease;
+  padding: 0 var(--ds-space-2);
+  border-radius: var(--ds-radius-md);
+  transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease);
 }
 .ainews-open-comments:hover:not(:disabled) {
-  background: var(--ds-list-item-hover-accent);
+  background: var(--ds-color-hover);
   color: var(--ds-color-text-primary);
 }
 .ainews-open-comments:disabled {
@@ -1217,9 +1218,6 @@ onBeforeUnmount(() => {
   scroll-behavior: smooth;
   contain: layout paint;
   overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-.ainews-comments-drawer .p-dialog-body::-webkit-scrollbar {
-  display: none;
+  /* Scrollbar tinh tế theo DS: khai ở main.css cùng các vùng cuộn khác. */
 }
 </style>

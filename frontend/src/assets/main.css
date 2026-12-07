@@ -501,7 +501,9 @@ html.nx-fixed-frame body {
 .ainews .ai-news-list,
 .ainews .ainews-detail-scroll,
 .nx-main--split .feed-col,
-.nx-main--split .srd-main {
+.nx-main--split .srd-main,
+.p-drawer--right .p-dialog-body,
+.p-drawer--left .p-dialog-body {
   scrollbar-width: thin;
   scrollbar-color: var(--ds-scrollbar-thumb) transparent;
 }
@@ -513,7 +515,9 @@ html.nx-fixed-frame body {
 .ainews .ai-news-list::-webkit-scrollbar,
 .ainews .ainews-detail-scroll::-webkit-scrollbar,
 .nx-main--split .feed-col::-webkit-scrollbar,
-.nx-main--split .srd-main::-webkit-scrollbar {
+.nx-main--split .srd-main::-webkit-scrollbar,
+.p-drawer--right .p-dialog-body::-webkit-scrollbar,
+.p-drawer--left .p-dialog-body::-webkit-scrollbar {
   width: var(--ds-scrollbar-size);
   height: var(--ds-scrollbar-size);
 }
@@ -525,7 +529,9 @@ html.nx-fixed-frame body {
 .ainews .ai-news-list::-webkit-scrollbar-track,
 .ainews .ainews-detail-scroll::-webkit-scrollbar-track,
 .nx-main--split .feed-col::-webkit-scrollbar-track,
-.nx-main--split .srd-main::-webkit-scrollbar-track {
+.nx-main--split .srd-main::-webkit-scrollbar-track,
+.p-drawer--right .p-dialog-body::-webkit-scrollbar-track,
+.p-drawer--left .p-dialog-body::-webkit-scrollbar-track {
   background: transparent;
 }
 .nx-main-scroll::-webkit-scrollbar-thumb,
@@ -536,7 +542,9 @@ html.nx-fixed-frame body {
 .ainews .ai-news-list::-webkit-scrollbar-thumb,
 .ainews .ainews-detail-scroll::-webkit-scrollbar-thumb,
 .nx-main--split .feed-col::-webkit-scrollbar-thumb,
-.nx-main--split .srd-main::-webkit-scrollbar-thumb {
+.nx-main--split .srd-main::-webkit-scrollbar-thumb,
+.p-drawer--right .p-dialog-body::-webkit-scrollbar-thumb,
+.p-drawer--left .p-dialog-body::-webkit-scrollbar-thumb {
   background: var(--ds-scrollbar-thumb);
   border-radius: 999px;
   border: 2px solid transparent;
@@ -550,7 +558,9 @@ html.nx-fixed-frame body {
 .ainews .ai-news-list::-webkit-scrollbar-thumb:hover,
 .ainews .ainews-detail-scroll::-webkit-scrollbar-thumb:hover,
 .nx-main--split .feed-col::-webkit-scrollbar-thumb:hover,
-.nx-main--split .srd-main::-webkit-scrollbar-thumb:hover {
+.nx-main--split .srd-main::-webkit-scrollbar-thumb:hover,
+.p-drawer--right .p-dialog-body::-webkit-scrollbar-thumb:hover,
+.p-drawer--left .p-dialog-body::-webkit-scrollbar-thumb:hover {
   background: var(--ds-scrollbar-thumb-hover);
   background-clip: padding-box;
 }
