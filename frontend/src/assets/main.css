@@ -753,18 +753,10 @@ html.nx-fixed-frame body {
   font-size: var(--ds-text-size-dense);
 }
 /* Màn hình thấp (≤860px, laptop 768p): nén vùng trên + dòng bảng để vẫn
-   thấy tối thiểu ~8 dòng. Tiêu đề trang/nhãn trường ẩn trực quan nhưng
-   còn trong DOM cho trình đọc màn hình (breadcrumb GNB vẫn hiện tên màn);
-   caption bảng ẩn vì vùng bảng đã có aria-label tổng số. */
+   thấy tối thiểu ~8 dòng. Nhãn trường ẩn trực quan nhưng còn trong DOM
+   cho trình đọc màn hình; caption bảng ẩn vì vùng bảng đã có aria-label
+   tổng số. */
 @media (max-height: 860px) {
-  .nx-main--dense .nx-main-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
   .nx-main--dense .nx-main-scroll .sm-view-tab {
     padding-top: var(--ds-space-1);
     padding-bottom: var(--ds-space-1);

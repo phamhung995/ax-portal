@@ -896,8 +896,6 @@ watch(
   display: grid;
   gap: var(--ds-space-4);
   width: 100%;
-  /* Pull the tab bar up against the app header (main padding is 16px) */
-  margin-top: calc(-1 * var(--ds-space-2));
 }
 
 .search {

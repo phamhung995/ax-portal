@@ -127,9 +127,10 @@ const breadcrumbLabel = computed(() => {
   return ''
 })
 
-// Page title (hệ vai trò chữ 07/12/2026): tiêu đề trang 20/500 tập trung ở
-// AppShell theo breadcrumb để mọi màn đồng nhất. Home dùng lời chào làm tiêu
-// đề, chi tiết Skill Market có tiêu đề riêng, Introduction không có breadcrumb.
+// Page title: đã bỏ khỏi giao diện (07/12/2026) — nội dung lên sát đầu
+// card, tên màn hình đọc ở breadcrumb GNB/sidebar. h1 chỉ còn cho trình
+// đọc màn hình. Home dùng lời chào, chi tiết Skill Market có tiêu đề
+// riêng, Introduction không có breadcrumb.
 const showPageTitle = computed(() =>
   Boolean(breadcrumbLabel.value) && route.path !== '/home' && !/^\/skill-market\/.+/.test(route.path))
 
@@ -705,7 +706,10 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
           'nx-main--split': frameKind === 'split',
         }"
       >
-        <h1 v-if="showPageTitle" class="p-title-page nx-main-title">{{ breadcrumbLabel }}</h1>
+        <!-- Tiêu đề tab đã bỏ khỏi giao diện (07/12/2026): tên màn hình
+             vẫn hiện ở breadcrumb GNB + mục sidebar đang chọn. h1 giữ
+             dạng ẩn trực quan cho trình đọc màn hình. -->
+        <h1 v-if="showPageTitle" class="visually-hidden">{{ breadcrumbLabel }}</h1>
         <!-- Vùng cuộn duy nhất của card: màn nhẹ cuộn cả vùng này; màn
              bảng/split thì vùng này đứng yên (overflow hidden) và các
              vùng con bên trong tự cuộn (bảng, cột). tabindex để bàn phím
@@ -1185,16 +1189,6 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   background: var(--ds-color-main-background);
   border-radius: var(--ds-radius-xl);
   box-shadow: var(--ds-shadow-main);
-}
-/* Tiêu đề trang cố định trên cùng card; vùng cuộn nằm dưới nó. */
-.nx-main-title {
-  flex-shrink: 0;
-  margin: 0;
-  padding: var(--ds-space-4) var(--ds-space-4) 0;
-}
-.nx-main--dense .nx-main-title,
-.nx-main--split .nx-main-title {
-  padding: var(--ds-space-3) var(--ds-space-3) 0;
 }
 /* Vùng cuộn trong card (07/12/2026): màn nhẹ cuộn cả vùng; màn bảng/split
    đứng yên để vùng con (bảng/cột) tự cuộn. Padding màn bảng gọn hơn để
