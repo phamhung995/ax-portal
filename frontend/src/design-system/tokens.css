@@ -5,7 +5,9 @@
    * surface ladder #101112 → #212224, hairline trắng 8/13/18% thay cho
    * xám đặc, nút chính pill trắng ngà #e5e5e6 chữ gần đen, indigo #5e6ad2
    * (hover #828fff, focus #5e69d1) chỉ còn là accent trong UI sản phẩm.
-   * Tách lớp bằng viền trắng + bậc mặt phẳng + bóng mềm ở lớp nổi.
+   * Phân vùng lớn không đường kẻ: khung ngoài (sidebar + GNB) liền nền
+   * canvas, nội dung chính nổi như tấm thẻ (lề/bo góc/sắc độ/bóng mềm);
+   * viền trắng chỉ còn ở component nhỏ bên trong nội dung.
    * Variable names (--ds-*) are kept so existing Prism components keep working.
    * Danger #e5534b / warning #e5a100 are kept as a minimal extension: the
    * spec documents only success, but the product UI needs error/delete states.
@@ -55,9 +57,14 @@
   --ds-ease: cubic-bezier(.33, 1, .68, 1);
   --ds-ease-out: cubic-bezier(.16, 1, .3, 1);
   /* Layers — 3-tier z-index:
-   * 0 = background + sidebar (bậc mặt phẳng riêng #0c0d0e + viền phải trắng 7%)
-   * 10 = main content card (viền 8% theo theme, bo 16px, bóng mềm)
-   * 50 = AI assistant floating panel (highest, no backdrop) */
+   * 0 = background + sidebar + GNB/header: cùng một nền canvas phẳng,
+   *     KHÔNG đường kẻ phân vùng (07/12/2026, user chốt kiểu Linear thật:
+   *     khung ngoài liền một màu, mắt hiểu vùng nhờ bố cục)
+   * 10 = main content card nổi trên canvas: lề xung quanh, bo 16px,
+   *     sắc độ cao hơn canvas một bậc, bóng mềm — không viền quanh
+   * 50 = AI assistant floating panel (highest, no backdrop)
+   * Viền chỉ còn ở cấp component nhỏ bên trong nội dung (card con, input,
+   * dialog, panel nổi) khi thật cần, không cắt vùng lớn của trang. */
   --ds-z-background: 0;
   --ds-z-sidebar: 0;
   --ds-z-main: 10;
@@ -90,15 +97,18 @@
   --ds-surface-blur: 0;
   --ds-surface-tint: var(--ds-color-surface);
   --ds-surface-reflection: none;
-  /* Phân tầng: viền trắng + bậc mặt phẳng; bóng mềm chỉ cho lớp nổi
-   * (card chính, dialog, panel nổi, toast). --ds-shadow-card giữ none vì
-   * nhiều component dùng nó làm placeholder "không bóng". */
+  /* Phân tầng vùng lớn: KHÔNG đường kẻ — tách bằng bố cục, độ nổi khối
+   * và sắc độ (07/12/2026). Bóng mềm cho lớp nổi (card chính, dialog,
+   * panel nổi, toast); viền trắng chỉ còn ở component nhỏ bên trong.
+   * --ds-shadow-card giữ none vì nhiều component dùng nó làm placeholder
+   * "không bóng". */
   --ds-shadow-card: none;
-  /* 07/12/2026 (đợt light mode): bóng card chính hạ .45 → .35 và viền card
-   * chính .10 → .08 (token --ds-color-main-border) — user phản ánh phân
-   * tầng GNB/sidebar/nội dung ở dark cũng chia cắt gắt; thang sáng vốn đã
-   * nhỏ (canvas→sidebar 1.02, canvas→main 1.12) nên chỉ làm mềm viền/bóng. */
-  --ds-shadow-main: inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 64px rgba(0, 0, 0, .35);
+  /* Card nội dung chính bỏ viền quanh nên bóng phải tự đọc là khối nổi:
+   * highlight cạnh trên trắng 6% + bóng tiếp xúc ngắn + bóng lan rộng.
+   * Header dính khi cuộn: nền canvas mờ blur + bóng rất nhẹ phía dưới
+   * (--ds-shadow-header), không đường kẻ gắt. */
+  --ds-shadow-main: inset 0 1px 0 rgba(255, 255, 255, .06), 0 2px 8px rgba(0, 0, 0, .25), 0 24px 64px rgba(0, 0, 0, .40);
+  --ds-shadow-header: 0 12px 32px rgba(0, 0, 0, .28);
   --ds-shadow-panel: inset 0 1px 0 rgba(255, 255, 255, .05), 0 16px 48px rgba(0, 0, 0, .5);
   --ds-shadow-paper: 0 8px 24px rgb(0 0 0 / .35);
   --ds-shadow-glass: var(--ds-shadow-card);
@@ -160,20 +170,18 @@
   --ds-color-badge-category-bg: rgb(255 255 255 / .06);
   --ds-color-badge-category-border: var(--ds-color-border);
   --ds-color-star: var(--ds-color-warning);
-  /* ── Phân tầng vùng + overlay theo theme (07/12/2026, đợt light mode) ────
-   * GNB/header, sidebar, card nội dung tách bằng bậc mặt phẳng nhỏ +
-   * hairline + bóng mềm ở CẢ hai theme; mọi giá trị ghi cứng cũ trong
-   * AppShell/components.css/view đã chuyển về các token này.
+  /* ── Phân tầng vùng + overlay theo theme (07/12/2026) ───────────────────
+   * Sidebar + GNB/header nằm phẳng trên cùng nền canvas, không bậc riêng,
+   * không đường kẻ ngăn cách; card nội dung chính là khối nổi (lề + bo
+   * góc + sắc độ một bậc + bóng mềm --ds-shadow-main). Các token viền
+   * phân vùng cũ đã xoá và bị lint cấm dùng lại.
    * Overlay = lớp phủ đơn sắc theo theme (dark: trắng alpha, light: đen
    * alpha cùng %) cho hover/active/nền phụ/viền phụ — cấm ghi trắng/đen
    * alpha trực tiếp ngoài file này (lint gác). Scrim = đen alpha cho
    * backdrop + bóng đổ (light nhẹ hơn nhiều). */
-  --ds-color-sidebar: #0c0d0e;
-  --ds-color-sidebar-border: rgb(255 255 255 / .07);
+  --ds-color-sidebar: var(--ds-color-canvas);
   --ds-color-header: rgb(8 9 10 / .82);
-  --ds-color-header-border: rgb(255 255 255 / .07);
   --ds-color-main-background: var(--ds-color-surface);
-  --ds-color-main-border: rgb(255 255 255 / .08);
   --ds-color-on-accent: #ffffff;
   --ds-color-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
   --ds-color-mark: rgb(250 204 21 / .35);
@@ -212,19 +220,25 @@
   --ds-chart-4: #8a8f98;
   --ds-chart-5: #62666d;
   /* Khung đặc biệt giữ nguyên ở cả hai theme: email AI News là tờ giấy
-   * trắng; banner robot Home là "màn hình" tối riêng, chỉ đóng khung
-   * viền/bóng theo token. */
+   * trắng; banner robot Home là "màn hình" tối riêng. Bề mặt cố định
+   * theo theme BẮT BUỘC có cặp token chữ đi kèm (email: nền trắng + chữ
+   * đen; banner: nền tối + chữ sáng --ds-on-banner-*) — chữ trần đè lên
+   * banner (tab, lời chào) dùng token on-banner, không dùng token chữ
+   * theo theme (light mode sẽ tàng hình trên nền tối). */
   --ds-email-background: #ffffff;
   --ds-email-text: #000000;
   --ds-banner-background: #08090a;
+  --ds-on-banner-text: #f7f8f8;
+  --ds-on-banner-text-muted: #a6abb3;
+  --ds-on-banner-border: rgb(255 255 255 / .10);
   --ds-date-indicator-filter: invert(72%) sepia(48%) saturate(4300%) hue-rotate(142deg) brightness(102%) contrast(94%);
 }
 
 /* ── LIGHT MODE (07/12/2026) ───────────────────────────────────────────────
- * Gương của thang dark: canvas xám rất nhẹ, sidebar lùi một bậc, card nội
- * dung trắng nhất; phân tách bằng chênh sắc độ nhỏ (canvas→sidebar 1.07,
- * canvas→main 1.10, sidebar→main 1.18) + hairline đen 7–13% + bóng mềm
- * nhẹ — không khối màu tương phản gắt. Bỏ highlight cạnh trên trắng.
+ * Gương của thang dark: canvas xám rất nhẹ, sidebar + GNB nằm phẳng trên
+ * canvas (không bậc riêng, không đường kẻ), card nội dung trắng nổi trên
+ * canvas bằng lề + bo góc + bóng mềm đen khoảng 10% — không khối màu
+ * tương phản gắt. Bỏ highlight cạnh trên trắng.
  * Chữ: primary/secondary/muted đạt WCAG AA trên card trắng và sidebar
  * (muted #646972 thay #6b7078 dự kiến vì trên sidebar chỉ 4.22 → 4.68);
  * tertiary chỉ placeholder/disabled. Accent đậm hơn (#4f5ac4, 5.85 trên
@@ -260,7 +274,8 @@
   --ds-color-border: rgb(0 0 0 / .08);
   --ds-color-border-strong: rgb(0 0 0 / .13);
   --ds-color-border-tertiary: rgb(0 0 0 / .18);
-  --ds-shadow-main: 0 12px 32px rgb(0 0 0 / .08);
+  --ds-shadow-main: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px rgb(0 0 0 / .10);
+  --ds-shadow-header: 0 12px 32px rgb(0 0 0 / .08);
   --ds-shadow-panel: 0 16px 48px rgb(0 0 0 / .14);
   --ds-shadow-paper: 0 8px 24px rgb(0 0 0 / .08);
   --ds-button-primary-background: #17181c;
@@ -276,12 +291,9 @@
   --ds-toast-background: #ffffff;
   --ds-list-item-hover-accent: rgb(0 0 0 / .04);
   --ds-color-badge-category-bg: rgb(0 0 0 / .05);
-  --ds-color-sidebar: #ececee;
-  --ds-color-sidebar-border: rgb(0 0 0 / .07);
+  --ds-color-sidebar: var(--ds-color-canvas);
   --ds-color-header: rgb(244 244 245 / .85);
-  --ds-color-header-border: rgb(0 0 0 / .07);
   --ds-color-main-background: #ffffff;
-  --ds-color-main-border: rgb(0 0 0 / .08);
   --ds-color-mark: rgb(250 204 21 / .45);
   --ds-input-border: rgb(0 0 0 / .13);
   --ds-dialog-border: rgb(0 0 0 / .10);

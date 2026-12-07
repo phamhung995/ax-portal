@@ -1049,11 +1049,11 @@ onBeforeUnmount(() => {
   height: 120px;
   max-height: 120px;
   z-index: 0;
-  /* Light mode (07/12/2026): banner robot giữ khung tối như "màn hình"
-     riêng ở cả hai theme (iframe tự vẽ nền tối), chỉ đóng khung bằng
-     viền + bóng token để không cắt gắt với card nội dung sáng. */
+  /* Banner robot giữ khung tối như "màn hình" riêng ở cả hai theme
+     (iframe tự vẽ nền tối). Không đường kẻ dưới (07/12/2026): tách khỏi
+     nội dung bằng sắc độ nền tối + bo góc + bóng mềm token. Chữ trần đè
+     lên banner dùng token --ds-on-banner-* cố định (xem cuối file). */
   border: 0;
-  border-bottom: 1px solid var(--ds-color-border);
   box-shadow: var(--ds-shadow-panel);
   background: var(--ds-banner-background);
   /* The height is set at runtime by syncBannerHeight() — without a
@@ -1063,10 +1063,10 @@ onBeforeUnmount(() => {
      banner's ResizeObserver follow smoothly, so the robot rescales
      gradually instead of snapping. */
   transition: height .35s ease-out;
-  /* Bottom corners rounded to match the KPI cards (p-glass → --ds-radius-md)
-     so the banner's bottom edge reads as part of the KPI region; the top
-     edge stays square against the app header. */
-  border-radius: 0 0 var(--ds-radius-md) var(--ds-radius-md);
+  /* Bo cả bốn góc như một "màn hình" lồng trong khối nội dung nổi —
+     banner không còn chạm cạnh card chính nên góc vuông trên cùng
+     không còn lý do giữ. */
+  border-radius: var(--ds-radius-md);
 }
 .home > .p-tabs {
   position: relative;
@@ -1427,13 +1427,30 @@ onBeforeUnmount(() => {
 .greeting {
   min-width: 0;
 }
-.greeting-title {
+/* Chữ trần đè lên dải banner robot tối (tab + lời chào) dùng token
+ * --ds-on-banner-* cố định cả hai theme (07/12/2026): token chữ theo
+ * theme ở light mode gần như tàng hình trên nền banner tối (tương
+ * phản 1.12). Gạch chân accent của tab đang chọn giữ nguyên. */
+.home :deep(.p-tablist) {
+  border-bottom-color: var(--ds-on-banner-border);
+}
+.home :deep(.p-tablist > button) {
+  color: var(--ds-on-banner-text-muted);
+}
+.home :deep(.p-tablist > button:hover:not([aria-selected=true])) {
+  color: var(--ds-on-banner-text);
+}
+.home :deep(.p-tablist > button[aria-selected=true]) {
+  color: var(--ds-on-banner-text);
+}
+.home .greeting-title {
   margin: 0;
+  color: var(--ds-on-banner-text);
 }
 .greeting-meta {
   margin: 2px 0 0;
   font-size: var(--ds-text-size-caption);
-  color: var(--ds-color-text-muted);
+  color: var(--ds-on-banner-text-muted);
 }
 
 .compact-banner {

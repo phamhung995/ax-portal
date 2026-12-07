@@ -70,6 +70,10 @@ const BANNED = [
   ['pre-2026-12 hairline #23252a (now white 8%)', /#23252a/i],
   ['pre-2026-12 hairline-strong #34343a (now white 13%)', /#34343a/i],
   ['pre-2026-12 hairline-tertiary #3e3e44 (now white 18%)', /#3e3e44/i],
+  // Phân vùng layout không đường kẻ (07/12/2026): sidebar + GNB liền nền
+  // canvas, nội dung chính nổi bằng lề/bo góc/sắc độ/bóng — token viền
+  // phân vùng cũ không được quay lại ở bất kỳ file nào.
+  ['token viền phân vùng cũ (layout không đường kẻ, dùng sắc độ/bóng/lề)', /--ds-color-(sidebar|header|main)-border/],
   ['gradient (Linear uses flat fills)', /linear-gradient|radial-gradient/],
   ['glow shadow', /box-shadow:[^;]*0 0 (6|8|14|16)px/],
   ['bokeh', /\bbokeh\b/i],
@@ -178,6 +182,21 @@ for (const file of walk(SRC)) {
           && /(kpi|stat-value|stat-number)/i.test(selector)
           && !/kpi-value--warning|star/i.test(selector)) {
         console.error(`${relative(process.cwd(), file)}: màu bão hoà trang trí cho KPI/số liệu — ${selector}`)
+        violations++
+      }
+    }
+  }
+  // Layout không đường kẻ phân vùng (07/12/2026): ba vùng lớn của shell
+  // (.nx-header GNB, .nx-sidebar, .nx-main khối nội dung nổi) không được
+  // khai border cắt vùng; tách bằng nền canvas chung + lề/bo góc/sắc
+  // độ/bóng. Border ở component nhỏ bên trong (panel, nút, badge) vẫn ok.
+  if (base === 'AppShell.vue') {
+    for (const m of content.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const selector = m[1].trim().split('\n').pop().trim()
+      if (!/^\.nx-(header|sidebar|main)(\s|,|$)/.test(selector)) continue
+      const border = m[2].match(/border(?:-(?:top|right|bottom|left))?\s*:\s*([^;]+)/)
+      if (border && !/^(none|0)\b/.test(border[1].trim())) {
+        console.error(`${relative(process.cwd(), file)}: đường kẻ phân vùng trên ${selector} — layout tách bằng bố cục/sắc độ/bóng, không border`)
         violations++
       }
     }

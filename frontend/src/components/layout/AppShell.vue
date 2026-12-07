@@ -38,6 +38,12 @@ const myFeedbackOpen = computed({
 
 const isNarrow = ref(false)
 const sidebarOpen = ref(false)
+// Header dính không đường kẻ: chỉ khi trang đã cuộn mới hiện bóng rất nhẹ
+// phía dưới để tách khỏi nội dung cuộn qua (nền canvas mờ blur giữ nguyên).
+const isScrolled = ref(false)
+function onWindowScroll() {
+  isScrolled.value = window.scrollY > 4
+}
 
 // Introduction page button — all environments (runtime hostname check,
 // see config/introduction.ts). Computed once: the hostname never changes
@@ -65,9 +71,14 @@ function onResize() {
 }
 onMounted(() => {
   onResize()
+  onWindowScroll()
   window.addEventListener('resize', onResize)
+  window.addEventListener('scroll', onWindowScroll, { passive: true })
 })
-onBeforeUnmount(() => window.removeEventListener('resize', onResize))
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize)
+  window.removeEventListener('scroll', onWindowScroll)
+})
 
 const navItems = computed(() => [
   { to: '/home', label: i18n.t('app.nav.home'), icon: LayoutGrid },
@@ -438,7 +449,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   <div class="nx-shell">
     <PrismAmbientBackground />
 
-    <header class="nx-header">
+    <header class="nx-header" :class="{ 'is-scrolled': isScrolled }">
       <button
         v-if="isNarrow"
         type="button"
@@ -696,12 +707,16 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   align-items: center;
   gap: var(--ds-space-4);
   padding: 0 var(--ds-space-4);
-  border-bottom: 1px solid var(--ds-color-header-border);
-  /* Header dính nền mờ blur nhẹ như linear.app; màu theo theme qua token
-     (dark: canvas .82, light: canvas sáng .85) + hairline 7%. */
+  /* GNB nằm phẳng trên nền canvas, KHÔNG đường kẻ dưới (07/12/2026):
+     nền canvas mờ blur nhẹ như linear.app (dark: canvas .82, light:
+     canvas sáng .85); khi cuộn chỉ thêm bóng rất nhẹ phía dưới. */
   background: var(--ds-color-header);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow var(--ds-duration-normal) var(--ds-ease);
+}
+.nx-header.is-scrolled {
+  box-shadow: var(--ds-shadow-header);
 }
 
 .nx-menu-toggle {
@@ -986,10 +1001,9 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   width: var(--nx-app-sidebar-width);
   flex-shrink: 0;
   padding: var(--ds-space-4) var(--ds-space-3);
-  /* Sidebar một bậc mặt phẳng riêng + hairline phải 7% (token theo
-     theme: dark trắng 7%, light đen 7%) — tách vùng
-     bằng chênh sắc độ nhỏ + viền, không khối tương phản gắt. */
-  border-right: 1px solid var(--ds-color-sidebar-border);
+  /* Sidebar nằm phẳng trên cùng nền canvas với GNB, KHÔNG viền phải,
+     không bậc sắc độ riêng (07/12/2026) — vùng được hiểu nhờ bố cục
+     và khối nội dung nổi bên cạnh. Token --ds-color-sidebar = canvas. */
   background: var(--ds-color-sidebar);
   position: sticky;
   top: var(--nx-app-header-height);
@@ -1042,22 +1056,15 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   opacity: 0.55;
   cursor: default;
 }
-/* Admin menu group label — separated from the main group by a divider line
-   above the label. */
+/* Admin menu group label — tách khỏi nhóm chính bằng khoảng cách,
+   không đường kẻ (07/12/2026: bỏ kẻ phân vùng trong shell). */
 .nx-nav-group-label {
-  margin: var(--ds-space-3) 0 var(--ds-space-1);
+  margin: var(--ds-space-6) 0 var(--ds-space-1);
   padding: 0 var(--ds-space-3);
   font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ds-color-text-muted);
-}
-.nx-nav-group-label::before {
-  content: '';
-  display: block;
-  height: 1px;
-  margin-bottom: var(--ds-space-2);
-  background: var(--ds-color-border);
 }
 .nx-nav-tag {
   margin-left: auto;
@@ -1077,18 +1084,22 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   position: relative;
   /* v2.0 Linear layer 1: the main content is ONE elevated card. */
   z-index: var(--ds-z-main, 10);
-  margin: 14px;
-  /* Card nội dung: bậc mặt phẳng cao nhất của vùng (dark xám đậm,
-     light trắng) + hairline 8% + bóng mềm token — cùng công thức
-     phân tầng ở cả hai theme. */
+  /* Card nội dung chính là khối NỔI trên canvas (07/12/2026): lề xung
+   * quanh + bo góc 16px + sắc độ cao hơn canvas một bậc (dark xám đậm
+   * trên canvas gần đen, light trắng trên canvas xám nhạt) + bóng mềm
+   * token — KHÔNG viền quanh. Cùng công thức ở cả hai theme. */
+  margin: 8px 12px 12px 8px;
   background: var(--ds-color-main-background);
-  border: 1px solid var(--ds-color-main-border);
-  border-radius: 16px;
+  border-radius: var(--ds-radius-xl);
   box-shadow: var(--ds-shadow-main);
 }
-/* Introduction page: no padding — the embedded page manages its own spacing. */
+/* Introduction page: trang nhúng tự quản bố cục — bỏ lề/bo góc/bóng của
+   khối nổi để trang chiếm trọn vùng dưới GNB, liền nền canvas. */
 .nx-main--intro {
   padding: 0;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .nx-scrim {
@@ -1118,6 +1129,10 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   }
   .nx-main {
     padding: var(--ds-space-4);
+    margin: 8px;
+  }
+  .nx-main--intro {
+    margin: 0;
   }
 }
 </style>
