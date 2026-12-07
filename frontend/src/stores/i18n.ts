@@ -51,6 +51,11 @@ const FALLBACK_EN: Record<string, string> = {
   'app.header.markAllRead': 'Mark all read',
   'app.header.noNotifications': 'No notifications yet.',
   'app.header.menuToggle': 'Menu',
+  'app.header.introduction': 'Introduction',
+  'app.header.sidebarCollapse': 'Collapse sidebar',
+  'app.header.sidebarExpand': 'Expand sidebar',
+  'app.common.advancedFilters': 'Advanced filters',
+  'app.common.noStage': 'No stage',
   'app.nav.adminGroup': 'Admin',
   'app.nav.main': 'Main',
   'app.menu.settings': 'My Settings',
@@ -75,6 +80,19 @@ const FALLBACK_EN: Record<string, string> = {
   'app.codeBlock.copied': 'Copied',
   'app.codeBlock.copyFailed': 'Could not copy. Select the code and copy manually.',
   'app.codeBlock.copyAria': 'Copy code',
+}
+
+/**
+ * Vietnamese fallback for shell keys not yet seeded in the DB translations
+ * (khung cố định 07/12/2026). DB values always win; this only covers the
+ * gap until the keys are added via Translation Management.
+ */
+const FALLBACK_VI: Record<string, string> = {
+  'app.header.introduction': 'Giới thiệu',
+  'app.header.sidebarCollapse': 'Thu gọn sidebar',
+  'app.header.sidebarExpand': 'Mở rộng sidebar',
+  'app.common.advancedFilters': 'Bộ lọc nâng cao',
+  'app.common.noStage': 'Chưa gắn giai đoạn',
 }
 
 function readCachedMessages(lang: string): Record<string, string> {
@@ -212,7 +230,7 @@ export const useI18nStore = defineStore('i18n', () => {
   }
 
   function t(key: string, vars?: Record<string, string | number>): string {
-    let text = messages.value[key] ?? FALLBACK_EN[key] ?? key
+    let text = messages.value[key] ?? (language.value === 'vi' ? FALLBACK_VI[key] : undefined) ?? FALLBACK_EN[key] ?? key
     if (vars) {
       for (const [k, v] of Object.entries(vars)) {
         text = text.replaceAll(`{${k}}`, String(v))

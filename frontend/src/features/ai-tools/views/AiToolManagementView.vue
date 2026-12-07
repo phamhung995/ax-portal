@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { Download, LayoutGrid, Plus, Search, X, GitBranch } from 'lucide-vue-next'
+import { Download, LayoutGrid, Plus, Search, X, GitBranch, ChevronDown } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -29,6 +29,11 @@ const auth = useAuthStore()
 const { t, formatDate } = useI18nStore()
 
 const PAGE_SIZES = [10, 20, 50, 100]
+
+// Khung cố định (07/12/2026): bộ lọc nâng cao thu gọn mặc định để
+// bảng có thêm chiều cao; chấm báo khi có lọc nâng cao đang áp.
+const filtersOpen = ref(false)
+const advancedActive = computed(() => s.stageId != null || Boolean(s.createdDateFrom || s.createdDateTo))
 
 const formOpen = ref(false)
 const editingToolId = ref<number | null>(null)
@@ -85,6 +90,24 @@ function onStageClick(stage: TaxonomyOption) {
 function stageCount(stageId: number): number {
   return s.stageCounts[stageId] ?? 0
 }
+
+// Process Map (khung cố định 07/12/2026): cột theo giai đoạn, mỗi cột cuộn
+// dọc riêng, toàn cảnh cuộn ngang trong card. Thẻ lấy từ trang hiện tại
+// (như lưới thẻ trước đây); số đếm đầu cột là tổng theo tiêu chí tìm kiếm.
+const mapColumns = computed(() => {
+  const cols = stages.value.map((stage) => ({
+    key: String(stage.id),
+    name: stage.name,
+    count: stageCount(stage.id),
+    items: s.items.filter((it) => it.stages.includes(stage.name)),
+  }))
+  const known = new Set(stages.value.map((st) => st.name))
+  const rest = s.items.filter((it) => !it.stages.some((n) => known.has(n)))
+  if (rest.length) {
+    cols.push({ key: 'none', name: t('app.common.noStage'), count: rest.length, items: rest })
+  }
+  return cols
+})
 
 const dateRangeError = computed(() => {
   if (s.createdDateFrom && s.createdDateTo && s.createdDateFrom > s.createdDateTo) {
@@ -388,6 +411,8 @@ onMounted(() => {
           </div>
         </div>
         <PrismCombobox v-model="s.categoryIds" :label="t('app.common.category')" :placeholder="t('app.common.allCategories')" multiple clearable :options="categoryOptions" />
+      </div>
+      <div v-show="filtersOpen" class="search-advanced">
         <PrismCombobox :model-value="s.stageId ?? ''" :label="t('app.common.processStage')" :placeholder="t('app.common.allStages')" clearable :options="stageOptions" @update:model-value="s.stageId = $event ?? null; runSearch(true)" />
         <PrismDatePicker v-model="s.createdDateFrom" :label="t('app.common.createdFrom')" :placeholder="t('app.common.selectDatePh')" />
         <PrismDatePicker v-model="s.createdDateTo" :label="t('app.common.createdTo')" :placeholder="t('app.common.selectDatePh')" />
@@ -405,6 +430,16 @@ onMounted(() => {
         >
           {{ t('app.aiTools.deleteBtn', { n: selectedIds.size }) }}
         </PrismButton>
+        <button
+          type="button"
+          class="search-advanced-toggle"
+          :aria-expanded="filtersOpen"
+          @click="filtersOpen = !filtersOpen"
+        >
+          {{ t('app.common.advancedFilters') }}
+          <span v-if="advancedActive && !filtersOpen" class="search-advanced-dot" aria-hidden="true"></span>
+          <ChevronDown :size="16" aria-hidden="true" />
+        </button>
         <span class="search-actions-spacer" aria-hidden="true"></span>
         <PrismButton type="button" :loading="s.loading" @click="onSearch">{{ t('app.common.search') }}</PrismButton>
         <PrismButton variant="secondary" type="button" @click="onReset">{{ t('app.common.reset') }}</PrismButton>
@@ -567,9 +602,20 @@ onMounted(() => {
         <PrismButton variant="secondary" @click="onSearch">{{ t('app.common.retry') }}</PrismButton>
       </PrismEmptyState>
       <template v-else>
-        <div v-if="s.items.length" class="card-grid">
+        <div v-if="s.items.length" class="map-columns" tabindex="0">
+          <section
+            v-for="col in mapColumns"
+            :key="col.key"
+            class="map-column"
+            :aria-label="col.name"
+          >
+            <header class="map-column-head">
+              <span>{{ col.name }}</span>
+              <span class="map-column-count">{{ col.count }}</span>
+            </header>
+            <div class="map-column-list" tabindex="0" :aria-label="col.name">
           <div
-            v-for="item in s.items"
+            v-for="item in col.items"
             :key="item.id"
             class="skill-card"
             role="button"
@@ -593,6 +639,9 @@ onMounted(() => {
               <span>{{ t('app.common.downloads', { n: item.downloadCount }) }}</span>
             </div>
           </div>
+              <p v-if="!col.items.length" class="map-column-empty">{{ t('app.common.noDataFound') }}</p>
+            </div>
+          </section>
         </div>
         <PrismEmptyState v-else :title="t('app.common.noData')" :description="t('app.aiTools.noMatchDesc')" />
 

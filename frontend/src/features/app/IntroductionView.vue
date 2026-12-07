@@ -28,7 +28,8 @@ onMounted(() => {
 <style scoped>
 .intro-frame {
   width: 100%;
-  height: calc(100vh - var(--nx-app-header-height));
+  /* Khung cố định: iframe cao hết vùng dưới GNB trong card. */
+  height: 100%;
   border: none;
   display: block;
   background: var(--ds-color-canvas);

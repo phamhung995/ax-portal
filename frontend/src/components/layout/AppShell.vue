@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Building2, Check, Inbox, Info, Languages, LayoutGrid, Lightbulb, LogOut, Menu, MonitorSmartphone, Moon, Newspaper, Settings, Sun, Users, X, Sparkles, Wrench, Plug } from 'lucide-vue-next'
+import { Bell, Building2, Check, ChevronsLeft, ChevronsRight, Inbox, Info, Languages, LayoutGrid, Lightbulb, LogOut, Menu, MonitorSmartphone, Moon, Newspaper, Settings, Sun, Users, X, Sparkles, Wrench, Plug } from 'lucide-vue-next'
 import PrismAmbientBackground from '@/design-system/components/PrismAmbientBackground.vue'
 import PrismAvatar from '@/design-system/components/PrismAvatar.vue'
 import PrismDropdownMenu from '@/design-system/components/PrismDropdownMenu.vue'
@@ -38,12 +38,29 @@ const myFeedbackOpen = computed({
 
 const isNarrow = ref(false)
 const sidebarOpen = ref(false)
-// Header dính không đường kẻ: chỉ khi trang đã cuộn mới hiện bóng rất nhẹ
-// phía dưới để tách khỏi nội dung cuộn qua (nền canvas mờ blur giữ nguyên).
-const isScrolled = ref(false)
-function onWindowScroll() {
-  isScrolled.value = window.scrollY > 4
+
+// ── Khung cố định, cuộn bên trong (07/12/2026) ─────────────────────────────
+// Card nội dung cố định theo viewport, trang/body không cuộn; chỉ vùng
+// trong card cuộn theo loại màn (route meta.frame: dense/split/light —
+// xem router/index.ts). Sidebar thu thành dải icon để thu hồi không gian
+// ngang, lựa chọn lưu localStorage.
+const SIDEBAR_COLLAPSED_KEY = 'ax-sidebar-collapsed'
+const sidebarCollapsed = ref(localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1')
+function toggleSidebarCollapsed() {
+  sidebarCollapsed.value = !sidebarCollapsed.value
+  try {
+    localStorage.setItem(SIDEBAR_COLLAPSED_KEY, sidebarCollapsed.value ? '1' : '0')
+  } catch {
+    /* non-critical — trạng thái vẫn áp cho phiên hiện tại */
+  }
 }
+const frameKind = computed(() => (route.meta.frame as string | undefined) ?? 'light')
+const mainScroll = ref<HTMLElement | null>(null)
+// Đổi màn: vùng cuộn của card về đầu (trang không cuộn nên trình duyệt
+// không tự khôi phục vị trí như trước).
+watch(() => route.path, () => {
+  if (mainScroll.value) mainScroll.value.scrollTop = 0
+})
 
 // Introduction page button — all environments (runtime hostname check,
 // see config/introduction.ts). Computed once: the hostname never changes
@@ -71,13 +88,14 @@ function onResize() {
 }
 onMounted(() => {
   onResize()
-  onWindowScroll()
+  // Khoá cuộn trang khi shell đang hiển thị (màn guest ngoài shell vẫn
+  // cuộn bình thường — class gỡ khi AppShell unmount lúc đăng xuất).
+  document.documentElement.classList.add('nx-fixed-frame')
   window.addEventListener('resize', onResize)
-  window.addEventListener('scroll', onWindowScroll, { passive: true })
 })
 onBeforeUnmount(() => {
+  document.documentElement.classList.remove('nx-fixed-frame')
   window.removeEventListener('resize', onResize)
-  window.removeEventListener('scroll', onWindowScroll)
 })
 
 const navItems = computed(() => [
@@ -449,7 +467,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   <div class="nx-shell">
     <PrismAmbientBackground />
 
-    <header class="nx-header" :class="{ 'is-scrolled': isScrolled }">
+    <header class="nx-header">
       <button
         v-if="isNarrow"
         type="button"
@@ -627,7 +645,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
       <aside
         v-if="!isIntroduction"
         class="nx-sidebar"
-        :class="{ 'is-open': sidebarOpen }"
+        :class="{ 'is-open': sidebarOpen, 'is-collapsed': sidebarCollapsed && !isNarrow }"
         :aria-hidden="isNarrow && !sidebarOpen ? 'true' : undefined"
       >
         <nav :aria-label="i18n.t('app.nav.main')">
@@ -638,10 +656,12 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
             class="nx-nav-item"
             :class="{ 'is-active': isActive(item) }"
             :aria-current="isActive(item) ? 'page' : undefined"
+            :aria-label="item.label"
+            :title="sidebarCollapsed && !isNarrow ? item.label : undefined"
             @click="onNavigate(item)"
           >
             <component :is="item.icon" :size="18" aria-hidden="true" />
-            <span>{{ item.label }}</span>
+            <span class="nx-nav-label">{{ item.label }}</span>
           </button>
           <template v-if="adminNavItems.length">
             <div class="nx-nav-group-label">{{ i18n.t('app.nav.adminGroup') }}</div>
@@ -652,24 +672,57 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
               class="nx-nav-item"
               :class="{ 'is-active': isActive(item) }"
               :aria-current="isActive(item) ? 'page' : undefined"
+              :aria-label="item.label"
+              :title="sidebarCollapsed && !isNarrow ? item.label : undefined"
               @click="onNavigate(item)"
             >
               <component :is="item.icon" :size="18" aria-hidden="true" />
-              <span>{{ item.label }}</span>
+              <span class="nx-nav-label">{{ item.label }}</span>
             </button>
           </template>
         </nav>
+        <button
+          v-if="!isNarrow"
+          type="button"
+          class="nx-sidebar-toggle"
+          :aria-label="i18n.t(sidebarCollapsed ? 'app.header.sidebarExpand' : 'app.header.sidebarCollapse')"
+          :title="i18n.t(sidebarCollapsed ? 'app.header.sidebarExpand' : 'app.header.sidebarCollapse')"
+          :aria-expanded="!sidebarCollapsed"
+          @click="toggleSidebarCollapsed"
+        >
+          <component :is="sidebarCollapsed ? ChevronsRight : ChevronsLeft" :size="18" aria-hidden="true" />
+          <span class="nx-nav-label">{{ i18n.t('app.header.sidebarCollapse') }}</span>
+        </button>
       </aside>
 
       <div v-if="isNarrow && sidebarOpen" class="nx-scrim" @click="sidebarOpen = false"></div>
 
-      <main class="nx-main" :class="{ 'nx-main--intro': isIntroduction }">
-        <h1 v-if="showPageTitle" class="p-title-page">{{ breadcrumbLabel }}</h1>
-        <RouterView v-slot="{ Component }">
-          <Transition name="nx-route" mode="out-in">
-            <component :is="Component" />
-          </Transition>
-        </RouterView>
+      <main
+        class="nx-main"
+        :class="{
+          'nx-main--intro': isIntroduction,
+          'nx-main--dense': frameKind === 'dense',
+          'nx-main--split': frameKind === 'split',
+        }"
+      >
+        <h1 v-if="showPageTitle" class="p-title-page nx-main-title">{{ breadcrumbLabel }}</h1>
+        <!-- Vùng cuộn duy nhất của card: màn nhẹ cuộn cả vùng này; màn
+             bảng/split thì vùng này đứng yên (overflow hidden) và các
+             vùng con bên trong tự cuộn (bảng, cột). tabindex để bàn phím
+             cuộn được khi vùng thật sự cuộn; không bẫy focus. -->
+        <div
+          ref="mainScroll"
+          class="nx-main-scroll"
+          :class="{ 'nx-main-scroll--fixed': frameKind !== 'light' || isIntroduction }"
+          :tabindex="frameKind === 'light' && !isIntroduction ? 0 : undefined"
+          :aria-label="frameKind === 'light' && !isIntroduction ? breadcrumbLabel || undefined : undefined"
+        >
+          <RouterView v-slot="{ Component }">
+            <Transition name="nx-route" mode="out-in">
+              <component :is="Component" />
+            </Transition>
+          </RouterView>
+        </div>
       </main>
     </div>
 
@@ -691,32 +744,30 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   opacity: 0;
 }
 .nx-shell {
-  min-height: 100vh;
+  /* Khung cố định (07/12/2026): shell cao đúng viewport, không cuộn trang.
+     100dvh theo thanh địa chỉ mobile; 100vh là fallback trình duyệt cũ. */
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow: hidden;
+  overscroll-behavior: none;
   background: var(--ds-color-canvas);
 }
 
 .nx-header {
-  position: sticky;
-  top: 0;
+  flex-shrink: 0;
   z-index: 40;
   height: var(--nx-app-header-height);
   display: flex;
   align-items: center;
   gap: var(--ds-space-4);
   padding: 0 var(--ds-space-4);
-  /* GNB nằm phẳng trên nền canvas, KHÔNG đường kẻ dưới (07/12/2026):
-     nền canvas mờ blur nhẹ như linear.app (dark: canvas .82, light:
-     canvas sáng .85); khi cuộn chỉ thêm bóng rất nhẹ phía dưới. */
+  /* GNB nằm phẳng trên nền canvas, KHÔNG đường kẻ dưới (07/12/2026).
+     Khung cố định: nội dung cuộn trong card bên dưới, không chạy qua
+     GNB nữa nên không cần blur/bóng khi cuộn. */
   background: var(--ds-color-header);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: box-shadow var(--ds-duration-normal) var(--ds-ease);
-}
-.nx-header.is-scrolled {
-  box-shadow: var(--ds-shadow-header);
 }
 
 .nx-menu-toggle {
@@ -1000,21 +1051,60 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 .nx-sidebar {
   width: var(--nx-app-sidebar-width);
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
   padding: var(--ds-space-4) var(--ds-space-3);
+  transition: width var(--ds-duration-normal) var(--ds-ease);
   /* Sidebar nằm phẳng trên cùng nền canvas với GNB, KHÔNG viền phải,
      không bậc sắc độ riêng (07/12/2026) — vùng được hiểu nhờ bố cục
      và khối nội dung nổi bên cạnh. Token --ds-color-sidebar = canvas. */
   background: var(--ds-color-sidebar);
-  position: sticky;
-  top: var(--nx-app-header-height);
-  height: calc(100vh - var(--nx-app-header-height));
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   z-index: var(--ds-z-sidebar, 0);
 }
 @media (min-width: 1536px) {
   .nx-sidebar {
     width: var(--nx-app-sidebar-width-wide);
   }
+}
+/* Sidebar thu thành dải icon (07/12/2026): chỉ icon + tooltip/aria-label,
+   thu hồi ~176px ngang cho card nội dung. Nút thu/mở ở cuối sidebar. */
+.nx-sidebar.is-collapsed {
+  width: var(--nx-app-sidebar-width-collapsed);
+  padding-left: var(--ds-space-2);
+  padding-right: var(--ds-space-2);
+}
+.nx-sidebar.is-collapsed .nx-nav-label,
+.nx-sidebar.is-collapsed .nx-nav-group-label {
+  display: none;
+}
+.nx-sidebar.is-collapsed .nx-nav-item,
+.nx-sidebar.is-collapsed .nx-sidebar-toggle {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+.nx-sidebar-toggle {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: 10px var(--ds-space-3);
+  border: none;
+  border-radius: var(--ds-radius-sm);
+  background: none;
+  color: var(--ds-color-text-muted);
+  font: var(--ds-text-size-dense) var(--ds-font-sans);
+  cursor: pointer;
+  transition: background var(--ds-duration-fast) var(--ds-ease),
+    color var(--ds-duration-fast) var(--ds-ease);
+}
+.nx-sidebar-toggle:hover {
+  background: var(--ds-list-item-hover-accent);
+  color: var(--ds-color-text-primary);
 }
 
 .nx-nav-item {
@@ -1080,7 +1170,10 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 .nx-main {
   flex: 1;
   min-width: 0;
-  padding: var(--ds-space-4);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   position: relative;
   /* v2.0 Linear layer 1: the main content is ONE elevated card. */
   z-index: var(--ds-z-main, 10);
@@ -1093,13 +1186,52 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   border-radius: var(--ds-radius-xl);
   box-shadow: var(--ds-shadow-main);
 }
+/* Tiêu đề trang cố định trên cùng card; vùng cuộn nằm dưới nó. */
+.nx-main-title {
+  flex-shrink: 0;
+  margin: 0;
+  padding: var(--ds-space-4) var(--ds-space-4) 0;
+}
+.nx-main--dense .nx-main-title,
+.nx-main--split .nx-main-title {
+  padding: var(--ds-space-3) var(--ds-space-3) 0;
+}
+/* Vùng cuộn trong card (07/12/2026): màn nhẹ cuộn cả vùng; màn bảng/split
+   đứng yên để vùng con (bảng/cột) tự cuộn. Padding màn bảng gọn hơn để
+   thêm dòng bảng. */
+.nx-main-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: var(--ds-space-4);
+}
+.nx-main-scroll:focus-visible {
+  outline: var(--ds-focus-ring);
+  outline-offset: -2px;
+}
+.nx-main--dense .nx-main-scroll,
+.nx-main--split .nx-main-scroll {
+  padding: var(--ds-space-3);
+}
+.nx-main-scroll--fixed {
+  overflow: hidden;
+}
+.nx-main-scroll--fixed > * {
+  height: 100%;
+  min-height: 0;
+}
 /* Introduction page: trang nhúng tự quản bố cục — bỏ lề/bo góc/bóng của
    khối nổi để trang chiếm trọn vùng dưới GNB, liền nền canvas. */
 .nx-main--intro {
-  padding: 0;
   margin: 0;
   border-radius: 0;
   box-shadow: none;
+}
+.nx-main--intro .nx-main-scroll {
+  padding: 0;
 }
 
 .nx-scrim {
@@ -1128,7 +1260,6 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
     display: none;
   }
   .nx-main {
-    padding: var(--ds-space-4);
     margin: 8px;
   }
   .nx-main--intro {

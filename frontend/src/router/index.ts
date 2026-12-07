@@ -15,6 +15,11 @@ export function landingPath(): string {
   return '/home'
 }
 
+// Khung cố định (07/12/2026): meta.frame quyết định cách cuộn trong card
+// nội dung — 'dense' màn bảng (trên/dưới cố định, bảng cuộn giữa),
+// 'split' hai cột cuộn riêng (AI News, Skill Market), 'light' cuộn cả
+// card như trang thường (Home, Settings, Introduction). AppShell đọc
+// meta này; màn mới BẮT BUỘC khai frame (mặc định 'light').
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -52,85 +57,85 @@ const router = createRouter({
       path: '/home',
       name: 'home',
       component: () => import('@/features/home/views/HomeView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'light' },
     },
     {
       path: '/skills',
       name: 'skills',
       component: () => import('@/features/skills/views/SkillManagementView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'dense' },
     },
     {
       path: '/ai-news',
       name: 'ai-news',
       component: () => import('@/features/ai-news/views/AiNewsView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'split' },
     },
     {
       path: '/skill-market',
       name: 'skill-market',
       component: () => import('@/features/skill-market/views/SkillRequestManagementView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'split' },
     },
     {
       path: '/skill-market/:id',
       name: 'skill-market-detail',
       component: () => import('@/features/skill-market/views/SkillRequestDetailView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'split' },
     },
     {
       path: '/ai-tools',
       name: 'ai-tools',
       component: () => import('@/features/ai-tools/views/AiToolManagementView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'dense' },
     },
     {
       path: '/mcps',
       name: 'mcps',
       component: () => import('@/features/mcp/views/McpManagementView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'dense' },
     },
     {
       path: '/users',
       name: 'users',
       component: () => import('@/features/users/views/UserManagementView.vue'),
-      meta: { requiresAuth: true, requiresAdmin: true },
+      meta: { requiresAuth: true, requiresAdmin: true, frame: 'dense' },
     },
     {
       path: '/organizations',
       name: 'organizations',
       component: () => import('@/features/orgs/views/OrganizationManagementView.vue'),
-      meta: { requiresAuth: true, requiresAdmin: true },
+      meta: { requiresAuth: true, requiresAdmin: true, frame: 'dense' },
     },
     {
       path: '/feedback',
       name: 'feedback',
       component: () => import('@/features/feedback/views/FeedbackManagementView.vue'),
-      meta: { requiresAuth: true, requiresAdmin: true },
+      meta: { requiresAuth: true, requiresAdmin: true, frame: 'dense' },
     },
     {
       path: '/translations',
       name: 'translations',
       component: () => import('@/features/translations/views/TranslationManagementView.vue'),
-      meta: { requiresAuth: true, requiresAdmin: true },
+      meta: { requiresAuth: true, requiresAdmin: true, frame: 'dense' },
     },
     {
       path: '/settings',
       name: 'settings',
       component: () => import('@/features/users/views/SettingsView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'light' },
     },
     {
       path: '/introduction',
       name: 'introduction',
       component: () => import('@/features/app/IntroductionView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'light' },
     },
     {
       path: '/access-denied',
       name: 'access-denied',
       component: () => import('@/features/app/AccessDeniedView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, frame: 'light' },
     },
     {
       path: '/:pathMatch(.*)*',

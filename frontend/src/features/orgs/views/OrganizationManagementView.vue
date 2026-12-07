@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { Download, Upload, Play } from 'lucide-vue-next'
+import { Download, Upload, Play, ChevronDown } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -29,6 +29,11 @@ const EMPLOYED_OPTIONS = computed(() => [
   { label: t('app.org.employedNo'), value: 'N' },
 ])
 const PAGE_SIZES = [10, 20, 50, 100]
+
+// Khung cố định (07/12/2026): bộ lọc nâng cao thu gọn mặc định để
+// bảng có thêm chiều cao; chấm báo khi có lọc nâng cao đang áp.
+const filtersOpen = ref(false)
+const advancedActive = computed(() => Boolean(s.value.center || s.value.group || s.value.part || s.value.employed))
 
 // ── Search state ─────────────────────────────────────────────────────────────
 const s = ref({
@@ -304,6 +309,8 @@ const errorColumns = computed(() => [
           clearable
           :options="divisionOptions"
         />
+      </div>
+      <div v-show="filtersOpen" class="search-advanced">
         <PrismCombobox
           v-model="s.center"
           :label="t('app.org.filterCenter')"
@@ -349,6 +356,16 @@ const errorColumns = computed(() => [
         <PrismButton variant="secondary" type="button" @click="onDownloadTemplate">
           <Download :size="16" aria-hidden="true" /> {{ t('app.org.downloadTemplate') }}
         </PrismButton>
+        <button
+          type="button"
+          class="search-advanced-toggle"
+          :aria-expanded="filtersOpen"
+          @click="filtersOpen = !filtersOpen"
+        >
+          {{ t('app.common.advancedFilters') }}
+          <span v-if="advancedActive && !filtersOpen" class="search-advanced-dot" aria-hidden="true"></span>
+          <ChevronDown :size="16" aria-hidden="true" />
+        </button>
         <span class="search-actions-spacer" aria-hidden="true"></span>
         <PrismButton type="button" :loading="loading" @click="onSearch">{{ t('app.org.search') }}</PrismButton>
         <PrismButton variant="secondary" type="button" @click="onReset">{{ t('app.org.reset') }}</PrismButton>

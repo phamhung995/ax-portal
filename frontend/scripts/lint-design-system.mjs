@@ -186,6 +186,26 @@ for (const file of walk(SRC)) {
       }
     }
   }
+  // Khung cố định, cuộn bên trong (07/12/2026): chỉ shell được cao theo
+  // viewport (100dvh); màn trong card dùng height:100% + vùng cuộn con,
+  // không tự tính calc(100vh - header). Ngoại lệ có lý do: màn guest
+  // (login/register/quên mật khẩu — ngoài shell, cao trọn trang), dialog/
+  // drawer của design system (lớp nổi theo viewport) và max-height dialog
+  // ở main.css.
+  const FRAME_EXCEPTIONS = new Set([
+    'AppShell.vue', 'LoginView.vue', 'RegisterView.vue',
+    'ForgotPasswordView.vue', 'ResetPasswordView.vue',
+    'components.css', 'main.css',
+  ])
+  if (!FRAME_EXCEPTIONS.has(base)) {
+    lines.forEach((line, i) => {
+      if (/^\s*(\/\/|\/\*|\*)/.test(line)) return
+      if (/100(dvh|svh|vh)\b/.test(line)) {
+        console.error(`${relative(process.cwd(), file)}:${i + 1}: chiều cao viewport ngoài shell (khung cố định: height:100% trong card, cuộn ở vùng con)`)
+        violations++
+      }
+    })
+  }
   // Layout không đường kẻ phân vùng (07/12/2026): ba vùng lớn của shell
   // (.nx-header GNB, .nx-sidebar, .nx-main khối nội dung nổi) không được
   // khai border cắt vùng; tách bằng nền canvas chung + lề/bo góc/sắc

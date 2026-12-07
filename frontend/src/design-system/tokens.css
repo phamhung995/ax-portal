@@ -231,6 +231,11 @@
   --ds-on-banner-text: #f7f8f8;
   --ds-on-banner-text-muted: #a6abb3;
   --ds-on-banner-border: rgb(255 255 255 / .10);
+  /* Scrollbar tinh tế theo theme (khung cố định 07/12/2026): thumb đơn sắc
+   * alpha theo theme, track trong suốt — dùng cho mọi vùng cuộn trong card. */
+  --ds-scrollbar-thumb: rgb(255 255 255 / .18);
+  --ds-scrollbar-thumb-hover: rgb(255 255 255 / .30);
+  --ds-scrollbar-size: 10px;
   --ds-date-indicator-filter: invert(72%) sepia(48%) saturate(4300%) hue-rotate(142deg) brightness(102%) contrast(94%);
 }
 
@@ -326,5 +331,7 @@
   --ds-chart-3: #3f444c;
   --ds-chart-4: #6b7078;
   --ds-chart-5: #a8adb5;
+  --ds-scrollbar-thumb: rgb(0 0 0 / .18);
+  --ds-scrollbar-thumb-hover: rgb(0 0 0 / .30);
   --ds-date-indicator-filter: none;
 }

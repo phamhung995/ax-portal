@@ -8,6 +8,7 @@
   --nx-app-header-height: 56px;
   --nx-app-sidebar-width: 240px;
   --nx-app-sidebar-width-wide: 256px;
+  --nx-app-sidebar-width-collapsed: 64px;
   /* Compact list screens (search panels + their grids) — tighter scale than
      the design-system defaults. Tune here, not in individual views. */
   --nx-compact-table-cell-padding: 8px;
@@ -44,15 +45,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Màn AI News: ẩn scrollbar trang (vẫn scroll được) — class được gắn vào
-   <html> khi AiNewsView mount, gỡ khi unmount. */
-html.ainews-page {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge legacy */
-}
-html.ainews-page::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
-}
 
 /* Screen reader only */
 .visually-hidden {
@@ -481,4 +473,387 @@ input[type='checkbox']:disabled {
   font-size: var(--ds-text-size-title-page);
   margin-top: 0;
   margin-bottom: var(--ds-space-2);
+}
+
+/* ── Khung cố định, cuộn bên trong (07/12/2026) ────────────────────────────
+ * Card nội dung cố định theo viewport (AppShell .nx-shell 100dvh); trang/
+ * body không cuộn khi shell hiển thị. Mỗi loại màn (route meta.frame):
+ *  - dense (Skills/MCP/AI Tools/Users/Organizations/VOC/Translations):
+ *    3 vùng trong card — trên cố định (tab + tìm kiếm/bộ lọc + hành động),
+ *    giữa cuộn (bảng chiếm hết chiều cao còn lại, tiêu đề cột sticky),
+ *    dưới cố định (phân trang). Bộ lọc nâng cao thu gọn mặc định.
+ *  - split (AI News, Skill Market + chi tiết): hai cột cuộn riêng.
+ *  - light (Home/Settings/Introduction): cuộn cả vùng trong card.
+ * Quy tắc ở đây là app-level (trên design system) vì nó gắn các class cấu
+ * trúc dùng chung của màn quản lý (.search/.grid/*-pager) thành vùng. */
+html.nx-fixed-frame,
+html.nx-fixed-frame body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Scrollbar tinh tế theo theme cho mọi vùng cuộn trong card. */
+.nx-main-scroll,
+.nx-sidebar,
+.p-table-scroll,
+.map-columns,
+.map-column-list,
+.ainews .ai-news-list,
+.ainews .ainews-detail-scroll,
+.nx-main--split .feed-col,
+.nx-main--split .srd-main {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-scrollbar-thumb) transparent;
+}
+.nx-main-scroll::-webkit-scrollbar,
+.nx-sidebar::-webkit-scrollbar,
+.p-table-scroll::-webkit-scrollbar,
+.map-columns::-webkit-scrollbar,
+.map-column-list::-webkit-scrollbar,
+.ainews .ai-news-list::-webkit-scrollbar,
+.ainews .ainews-detail-scroll::-webkit-scrollbar,
+.nx-main--split .feed-col::-webkit-scrollbar,
+.nx-main--split .srd-main::-webkit-scrollbar {
+  width: var(--ds-scrollbar-size);
+  height: var(--ds-scrollbar-size);
+}
+.nx-main-scroll::-webkit-scrollbar-track,
+.nx-sidebar::-webkit-scrollbar-track,
+.p-table-scroll::-webkit-scrollbar-track,
+.map-columns::-webkit-scrollbar-track,
+.map-column-list::-webkit-scrollbar-track,
+.ainews .ai-news-list::-webkit-scrollbar-track,
+.ainews .ainews-detail-scroll::-webkit-scrollbar-track,
+.nx-main--split .feed-col::-webkit-scrollbar-track,
+.nx-main--split .srd-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nx-main-scroll::-webkit-scrollbar-thumb,
+.nx-sidebar::-webkit-scrollbar-thumb,
+.p-table-scroll::-webkit-scrollbar-thumb,
+.map-columns::-webkit-scrollbar-thumb,
+.map-column-list::-webkit-scrollbar-thumb,
+.ainews .ai-news-list::-webkit-scrollbar-thumb,
+.ainews .ainews-detail-scroll::-webkit-scrollbar-thumb,
+.nx-main--split .feed-col::-webkit-scrollbar-thumb,
+.nx-main--split .srd-main::-webkit-scrollbar-thumb {
+  background: var(--ds-scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.nx-main-scroll::-webkit-scrollbar-thumb:hover,
+.nx-sidebar::-webkit-scrollbar-thumb:hover,
+.p-table-scroll::-webkit-scrollbar-thumb:hover,
+.map-columns::-webkit-scrollbar-thumb:hover,
+.map-column-list::-webkit-scrollbar-thumb:hover,
+.ainews .ai-news-list::-webkit-scrollbar-thumb:hover,
+.ainews .ainews-detail-scroll::-webkit-scrollbar-thumb:hover,
+.nx-main--split .feed-col::-webkit-scrollbar-thumb:hover,
+.nx-main--split .srd-main::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+/* ── Màn bảng (dense): gốc màn là cột flex cao hết card ─────────────────── */
+.nx-main--dense .nx-main-scroll :is(.sm, .at, .um, .om, .fbm, .tm, .om-tab, .sys, .hr) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  margin-top: 0;
+}
+.nx-main--dense .nx-main-scroll .p-tabs {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.nx-main--dense .nx-main-scroll .p-tabpanel {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Vùng trên cố định: tab xem, tìm kiếm/bộ lọc, thanh công cụ. */
+.nx-main--dense .nx-main-scroll :is(.sm-view-tabs, .search, .tm-toolbar, .map-panel) {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.nx-main--dense .nx-main-scroll :is(.search, .tm-toolbar) {
+  padding: var(--ds-space-3);
+  gap: var(--ds-space-2);
+}
+.nx-main--dense .nx-main-scroll .search-grid {
+  gap: var(--ds-space-2) var(--ds-space-3);
+}
+/* Bộ lọc nâng cao: thu gọn mặc định, mở bằng nút trong hàng hành động. */
+.search-advanced {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ds-space-2) var(--ds-space-3);
+}
+@media (max-width: 1199px) {
+  .search-advanced {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 899px) {
+  .search-advanced {
+    grid-template-columns: 1fr;
+  }
+}
+.search-advanced-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  border: none;
+  background: none;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-color-text-secondary);
+  font: var(--ds-text-weight-medium) var(--ds-text-size-dense) var(--ds-font-sans);
+  cursor: pointer;
+}
+.search-advanced-toggle:hover {
+  color: var(--ds-color-text-primary);
+  background: var(--ds-list-item-hover-accent);
+}
+.search-advanced-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ds-color-accent);
+}
+.search-advanced-toggle svg {
+  transition: transform var(--ds-duration-fast) var(--ds-ease);
+}
+.search-advanced-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+/* Vùng giữa cuộn: panel bảng chiếm hết chiều cao còn lại. */
+.nx-main--dense .nx-main-scroll :is(.grid, .tm-grid) {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--ds-space-3);
+}
+/* Bọc bảng (div dblclick của Skills/MCP/AI Tools, .hr-table-wrap) co giãn
+   theo vùng giữa; empty state vẫn hiển thị bình thường. */
+.nx-main--dense .nx-main-scroll :is(.grid, .tm-grid) > div:not(:is(.sm-pager, .um-pager, .om-pager, .fbm-pager, .tm-pager, .sys-pager, .hr-pager, .map-columns)) {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nx-main--dense .nx-main-scroll .p-table-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.nx-main--dense .nx-main-scroll .p-table caption {
+  padding-bottom: var(--ds-space-2);
+}
+/* Tiêu đề cột dính khi cuộn bảng; nền đặc theo mặt panel để chữ dòng
+   không lộ qua. */
+.nx-main--dense .nx-main-scroll .p-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ds-color-surface);
+}
+/* Cột mô tả/tên co lại trong khung cố định để bảng 12 cột vừa card ở
+   1600px (trước đây tràn ngang, cột cuối bị cắt). */
+.nx-main--dense .nx-main-scroll .sm-truncate {
+  max-width: 170px;
+}
+.nx-main--dense .nx-main-scroll .sm-name-link {
+  max-width: 180px;
+}
+/* Vùng dưới cố định: phân trang luôn thấy, không cuộn theo bảng. */
+.nx-main--dense .nx-main-scroll :is(.sm-pager, .um-pager, .om-pager, .fbm-pager, .tm-pager, .sys-pager, .hr-pager) {
+  flex-shrink: 0;
+  margin-top: var(--ds-space-2);
+}
+.nx-main--dense .nx-main-scroll .p-pagination {
+  padding-top: 0;
+}
+/* Process Map: pipeline giai đoạn cuộn ngang khi hẹp; các cột giai đoạn
+   bên dưới mỗi cột cuộn dọc riêng, toàn cảnh cuộn ngang trong card. */
+.nx-main--dense .nx-main-scroll .map-panel {
+  padding: var(--ds-space-3);
+  overflow-x: auto;
+}
+.nx-main--dense .nx-main-scroll .map-pipeline {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(170px, 1fr);
+}
+.nx-main--dense .nx-main-scroll .map-columns {
+  flex: 1;
+  flex-direction: row;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  gap: var(--ds-space-3);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  padding-bottom: var(--ds-space-1);
+}
+.map-column {
+  flex: 1 0 260px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-input-background);
+}
+.map-column-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3);
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-text-primary);
+}
+.map-column-count {
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
+  color: var(--ds-color-text-muted);
+}
+.map-column-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-2);
+  padding: 0 var(--ds-space-2) var(--ds-space-2);
+}
+.map-column .sc-foot {
+  flex-wrap: wrap;
+}
+.map-column-empty {
+  padding: var(--ds-space-3);
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-size-dense);
+}
+/* Màn hình thấp (≤860px, laptop 768p): nén vùng trên + dòng bảng để vẫn
+   thấy tối thiểu ~8 dòng. Tiêu đề trang/nhãn trường ẩn trực quan nhưng
+   còn trong DOM cho trình đọc màn hình (breadcrumb GNB vẫn hiện tên màn);
+   caption bảng ẩn vì vùng bảng đã có aria-label tổng số. */
+@media (max-height: 860px) {
+  .nx-main--dense .nx-main-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .nx-main--dense .nx-main-scroll .sm-view-tab {
+    padding-top: var(--ds-space-1);
+    padding-bottom: var(--ds-space-1);
+  }
+  .nx-main--dense .nx-main-scroll .search :is(.p-label, .p-field > label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .nx-main--dense .nx-main-scroll .p-table caption {
+    display: none;
+  }
+  .nx-main--dense .nx-main-scroll .p-table th,
+  .nx-main--dense .nx-main-scroll .p-table td {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}
+@media (max-height: 760px) {
+  .nx-main--dense .nx-main-scroll :is(.sm, .at, .um, .om, .fbm, .tm, .om-tab, .sys, .hr) {
+    gap: var(--ds-space-2);
+  }
+  .nx-main--dense .nx-main-scroll :is(.search, .tm-toolbar, .grid, .tm-grid, .map-panel) {
+    padding: var(--ds-space-2);
+  }
+  .nx-main--dense .nx-main-scroll .map-stage-desc {
+    display: none;
+  }
+}
+
+/* ── Màn hai cột (split): mỗi cột cuộn riêng trong card ─────────────────── */
+.nx-main--split .nx-main-scroll :is(.ainews, .frm, .srd) {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.nx-main--split .nx-main-scroll .ainews {
+  gap: var(--ds-space-3);
+}
+.nx-main--split .nx-main-scroll :is(.frm-cols, .srd-cols) {
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+}
+.nx-main--split .nx-main-scroll .srd-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.nx-main--split .nx-main-scroll .srd-back {
+  flex-shrink: 0;
+}
+.nx-main--split .nx-main-scroll :is(.feed-col, .srd-main) {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: var(--ds-space-1);
+}
+.nx-main--split .nx-main-scroll .feed-col {
+  display: flex;
+  flex-direction: column;
+}
+.nx-main--split .nx-main-scroll .feed-col > :is(.composer, .toolbar) {
+  flex-shrink: 0;
+}
+/* Rail phải: cao hết cột, từng widget tự cuộn (không còn sticky theo trang). */
+.nx-main--split .nx-main-scroll .side-rail {
+  position: static;
+  height: 100%;
+  min-height: 0;
+}
+@media (max-width: 1199px) {
+  /* Hẹp: hai cột xếp dọc — cả vùng card cuộn như màn nhẹ để không mất
+     nội dung; rail nằm dưới feed. */
+  .nx-main--split .nx-main-scroll {
+    overflow-y: auto;
+  }
+  .nx-main--split .nx-main-scroll :is(.ainews, .frm, .srd, .frm-cols, .srd-cols, .srd-wrap) {
+    height: auto;
+  }
+  .nx-main--split .nx-main-scroll :is(.feed-col, .srd-main) {
+    overflow: visible;
+  }
+  .nx-main--split .nx-main-scroll .side-rail {
+    height: auto;
+  }
 }

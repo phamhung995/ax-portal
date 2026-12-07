@@ -446,8 +446,6 @@ watch(
 )
 
 onMounted(async () => {
-  // Ẩn scrollbar trang (vẫn scroll được) chỉ trong màn AI News
-  document.documentElement.classList.add('ainews-page')
   // View timer only accumulates while the tab is visible.
   document.addEventListener('visibilitychange', onViewVisibilityChange)
   await loadList()
@@ -456,7 +454,6 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
-  document.documentElement.classList.remove('ainews-page')
   document.removeEventListener('visibilitychange', onViewVisibilityChange)
   detailAbort?.abort()
   disposeComments()
@@ -744,9 +741,9 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-4);
-  /* Chiếm trọn vùng màn hình còn lại (trừ app header + padding main) —
-     2 card list/detail bên dưới tự stretch vừa khít màn hình. */
-  height: calc(100svh - var(--nx-app-header-height) - 2 * var(--ds-space-4));
+  /* Khung cố định: cao hết vùng trong card, 2 cột list/detail cuộn riêng. */
+  height: 100%;
+  min-height: 0;
 }
 
 .ainews-list-error {
@@ -1182,18 +1179,8 @@ onBeforeUnmount(() => {
 /* Like + comments (FR-15..FR-20) styles live in AiNewsComments.vue (shared
    between the block under the body and the comment sidebar). */
 
-/* Ẩn thanh scroll nhưng vẫn scroll được (body, list, detail scroll) */
-.ainews-body,
-.ai-news-list,
-.ainews-detail-scroll {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge legacy */
-}
-.ainews-body::-webkit-scrollbar,
-.ai-news-list::-webkit-scrollbar,
-.ainews-detail-scroll::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
-}
+/* Scrollbar hai cột: tinh tế theo theme, khai tập trung ở main.css
+   (trước đây ẩn scrollbar ở cả list/detail). */
 </style>
 
 <!-- Non-scoped: PrismDrawer teleport ra body nên scoped style không áp dụng

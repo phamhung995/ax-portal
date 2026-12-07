@@ -564,12 +564,11 @@ onBeforeUnmount(() => {
 /* side rail: 3 cards share exactly one screen height, each scrolls internally;
    sticky so the cards stay in view while the feed scrolls */
 .side-rail {
-  position: sticky;
-  top: calc(var(--nx-app-header-height) + var(--ds-space-4));
+  /* Khung cố định: rail cao hết cột trong card, widget tự cuộn. */
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto auto;
   gap: var(--ds-space-4);
-  height: calc(100vh - var(--nx-app-header-height) - 3 * var(--ds-space-4));
+  height: 100%;
   min-height: 480px;
 }
 /* Top Contributors: sized to exactly 5 rows */
