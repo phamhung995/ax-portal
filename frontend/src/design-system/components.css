@@ -123,7 +123,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-dialog--lg { width: min(720px, calc(100vw - 32px)); }
 .p-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-4); }
 .p-dialog h2 { font-size: var(--ds-text-size-title-dialog); font-weight: var(--ds-text-weight-semibold); line-height: var(--ds-text-lh-title-dialog); margin: var(--ds-space-2) 0 var(--ds-space-3); letter-spacing: var(--ds-tracking-heading); }
-.p-eyebrow { font: var(--ds-text-weight-medium) var(--ds-text-size-eyebrow)/1.4 var(--ds-font-mono); letter-spacing: var(--ds-tracking-eyebrow); text-transform: uppercase; color: var(--ds-color-text-tertiary); }
+.p-eyebrow { font: var(--ds-text-weight-medium) var(--ds-text-size-eyebrow)/1.4 var(--ds-font-mono); letter-spacing: var(--ds-tracking-eyebrow); text-transform: uppercase; color: var(--ds-color-text-muted); }
 .p-dialog-description { margin: 0 0 var(--ds-space-6); color: var(--ds-color-text-secondary); line-height: 1.6; font-size: var(--ds-text-size-body); }
 .p-dialog-body { display: grid; gap: var(--ds-space-5); }
 .p-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-2); margin-top: var(--ds-space-6); padding-top: var(--ds-space-5); border-top: 1px solid var(--ds-color-border); }
