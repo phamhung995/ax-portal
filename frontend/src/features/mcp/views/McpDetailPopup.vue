@@ -942,8 +942,8 @@ async function toggleSubscribe() {
 }
 .dtl-name {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-title-page);
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
   flex: 1;
   overflow: hidden;
@@ -951,12 +951,12 @@ async function toggleSubscribe() {
   white-space: nowrap;
 }
 .dtl-rating {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-secondary);
   white-space: nowrap;
 }
 .dtl-norating {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-header2 {
   display: flex;
@@ -965,14 +965,14 @@ async function toggleSubscribe() {
 }
 .dtl-scope {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-stat-icon {
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-1);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   cursor: default;
 }
 .dtl-stat-icon svg {
@@ -995,7 +995,7 @@ async function toggleSubscribe() {
   padding: 4px 10px;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-subscribe.is-subscribed {
   color: var(--ds-color-accent);
@@ -1012,7 +1012,7 @@ async function toggleSubscribe() {
   padding: 4px 10px;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-copy-link:hover {
   color: var(--ds-color-accent);
@@ -1022,14 +1022,14 @@ async function toggleSubscribe() {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-4);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .dtl-file {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .dtl-file-name {
@@ -1045,7 +1045,7 @@ async function toggleSubscribe() {
   cursor: pointer;
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1060,11 +1060,11 @@ async function toggleSubscribe() {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid rgb(94 106 210 / .4);
-  background: rgb(94 106 210 / .08);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--ds-color-accent) 8%, transparent);
   color: var(--ds-color-accent);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-caption);
+  font-weight: var(--ds-text-weight-semibold);
   padding: 4px 12px;
   border-radius: 20px;
   text-decoration: none;
@@ -1074,12 +1074,12 @@ async function toggleSubscribe() {
 }
 .dtl-file-download.is-all::before {
   content: '↓';
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   line-height: 1;
 }
 @media (hover: hover) {
   .dtl-file-download.is-all:hover {
-    background: rgb(94 106 210 / .18);
+    background: color-mix(in srgb, var(--ds-color-accent) 18%, transparent);
     border-color: var(--ds-color-accent);
     box-shadow: var(--ds-shadow-card);
   }
@@ -1095,9 +1095,9 @@ async function toggleSubscribe() {
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-badges {
   display: flex;
@@ -1106,7 +1106,7 @@ async function toggleSubscribe() {
   flex-wrap: wrap;
 }
 .dtl-badges-label {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--ds-color-text-muted);
@@ -1121,7 +1121,7 @@ async function toggleSubscribe() {
   align-items: center;
   padding: 2px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   white-space: nowrap;
 }
 .dtl-badge--cat {
@@ -1157,13 +1157,13 @@ async function toggleSubscribe() {
   color: var(--ds-color-text-primary);
 }
 .dtl-desc :deep(h1) {
-  font-size: 20px;
+  font-size: var(--ds-text-size-title-page);
 }
 .dtl-desc :deep(h2) {
-  font-size: 16px;
+  font-size: var(--ds-text-size-title-dialog);
 }
 .dtl-desc :deep(h3) {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .dtl-desc :deep(ul),
 .dtl-desc :deep(ol) {
@@ -1188,8 +1188,8 @@ async function toggleSubscribe() {
   overflow-x: auto;
 }
 .dtl-desc :deep(code) {
-  font-family: ui-monospace, monospace;
-  font-size: 13px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-desc :deep(pre code) {
   font-size: inherit;
@@ -1219,7 +1219,7 @@ async function toggleSubscribe() {
 }
 .dtl-desc :deep(th) {
   background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.04));
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .dtl-desc :deep(ul[data-type='taskList']) {
   list-style: none;
@@ -1255,7 +1255,7 @@ async function toggleSubscribe() {
   border: none;
   background: none;
   cursor: pointer;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-star);
   padding: 0;
   display: inline-flex;
 }
@@ -1267,7 +1267,7 @@ async function toggleSubscribe() {
 }
 .dtl-nocomments {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-comment-list {
   list-style: none;
@@ -1288,12 +1288,12 @@ async function toggleSubscribe() {
   margin-bottom: var(--ds-space-1);
 }
 .dtl-comment-user {
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .dtl-comment-time {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
 }
 .dtl-comment-delete {
@@ -1302,14 +1302,14 @@ async function toggleSubscribe() {
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-secondary);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .dtl-comment-delete:hover {
   color: var(--ds-color-danger);
 }
 .dtl-comment-content {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
   white-space: pre-wrap;
 }
@@ -1339,8 +1339,8 @@ async function toggleSubscribe() {
   gap: var(--ds-space-2);
 }
 .dtl-pending-title {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
 }
 .dtl-pending-meta {
@@ -1348,11 +1348,11 @@ async function toggleSubscribe() {
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--ds-space-4);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .dtl-pending-name {
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
 }
 .dtl-pending-desc {
@@ -1380,7 +1380,7 @@ async function toggleSubscribe() {
   gap: var(--ds-space-2);
 }
 .dtl-version--current {
-  border-color: rgb(94 106 210 / .4);
+  border-color: color-mix(in srgb, var(--ds-color-accent) 40%, transparent);
 }
 .dtl-version-head {
   display: flex;
@@ -1388,15 +1388,15 @@ async function toggleSubscribe() {
   gap: var(--ds-space-2);
 }
 .dtl-version-num {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
 }
 .dtl-version-meta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-4);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .dtl-version-files {
@@ -1417,7 +1417,7 @@ async function toggleSubscribe() {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 /* Bordered quick-view section (Files) */
@@ -1432,8 +1432,8 @@ async function toggleSubscribe() {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .dtl-mcpdeps-head .dtl-file-download.is-all {

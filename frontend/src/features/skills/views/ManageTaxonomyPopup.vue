@@ -373,8 +373,8 @@ function close() {
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
 }
 .mgt-dot {
@@ -383,14 +383,14 @@ function close() {
   border-radius: 50%;
 }
 .mgt-dot--cat {
-  background: var(--ds-color-violet-400, #828fff);
+  background: var(--ds-color-accent-hover);
 }
 .mgt-dot--stage {
   background: var(--ds-color-accent);
 }
 .mgt-count {
-  font-size: 11px;
-  font-weight: 400;
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-regular);
   color: var(--ds-color-text-muted);
 }
 .mgt-list {
@@ -409,7 +409,7 @@ function close() {
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
   padding: 7px 12px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   background: var(--ds-input-background);
 }
 .mgt-name {
@@ -432,17 +432,17 @@ function close() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
-  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-size-eyebrow);
+  color: var(--ds-color-text-secondary);
 }
 .mgt-order {
   width: 18px;
   text-align: center;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
 }
 .mgt-use {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
   white-space: nowrap;
 }
@@ -451,7 +451,7 @@ function close() {
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -466,14 +466,14 @@ function close() {
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   padding: 2px 6px;
   border-radius: 4px;
 }
 @media (hover: hover) {
   .mgt-edit:hover {
     color: var(--ds-color-accent);
-    background: rgb(94 106 210 / .08);
+    background: color-mix(in srgb, var(--ds-color-accent) 8%, transparent);
   }
 }
 .mgt-edit-form {
@@ -482,7 +482,7 @@ function close() {
 }
 .mgt-empty {
   color: var(--ds-color-text-muted);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .mgt-add {
   display: flex;
@@ -508,12 +508,12 @@ function close() {
 .mgt-add :deep(.p-button) {
   min-height: 38px;
   padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-semibold);
 }
 .mgt-locked {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
 }
 </style>

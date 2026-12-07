@@ -140,7 +140,7 @@ watch(
   width: var(--ds-control-height);
   height: var(--ds-control-height);
   text-align: center;
-  font: 20px var(--ds-font-mono);
+  font: var(--ds-text-size-title-page) var(--ds-font-mono);
   color: var(--ds-color-text-primary);
   background: var(--ds-input-background);
   border: 1px solid var(--ds-color-border);

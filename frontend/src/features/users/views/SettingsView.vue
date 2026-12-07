@@ -391,7 +391,7 @@ onMounted(load)
 }
 .settings-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 .settings-body {
@@ -417,7 +417,7 @@ onMounted(load)
   border: none;
   background: none;
   color: var(--ds-color-text-secondary);
-  font: 14px var(--ds-font-sans);
+  font: var(--ds-text-size-body) var(--ds-font-sans);
   padding: 10px var(--ds-space-3);
   border-radius: var(--ds-radius-sm);
   cursor: pointer;
@@ -453,7 +453,10 @@ onMounted(load)
 }
 .settings-content h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
+  line-height: var(--ds-text-lh-title-dialog);
+  color: var(--ds-color-title);
 }
 
 .profile-avatar {
@@ -480,7 +483,7 @@ onMounted(load)
   gap: var(--ds-space-1);
 }
 .name-counter {
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
 }
 .name-counter.is-warn {
@@ -493,8 +496,8 @@ onMounted(load)
 }
 .notif-desc {
   margin: 0 0 0 var(--ds-space-4);
-  font-size: 12px;
-  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-size-caption);
+  color: var(--ds-color-text-secondary);
 }
 
 .password-group {
@@ -503,7 +506,7 @@ onMounted(load)
 }
 .strength-label {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 

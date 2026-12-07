@@ -685,7 +685,7 @@ onMounted(() => {
 .sm-field {
   display: grid;
   gap: var(--ds-space-1);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   min-width: 0;
   align-content: start;
 }
@@ -700,7 +700,7 @@ onMounted(() => {
   background: var(--ds-input-background);
   min-height: 36px;
   box-sizing: border-box;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast);
 }
 @media (hover: hover) {
@@ -714,7 +714,7 @@ onMounted(() => {
 .sm-creator:focus-within {
   border-color: var(--ds-color-accent);
   background: var(--ds-input-focus-background);
-  box-shadow: 0 0 0 3px rgb(94 106 210 / .10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .sm-tag {
   display: inline-flex;
@@ -723,16 +723,16 @@ onMounted(() => {
   padding: 1px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .sm-tag-remove {
   border: none;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1;
   padding: 0;
 }
@@ -762,7 +762,7 @@ onMounted(() => {
   color: var(--ds-color-text-primary);
   min-height: 36px;
   box-sizing: border-box;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   cursor: pointer;
   transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast);
 }
@@ -807,7 +807,8 @@ onMounted(() => {
   padding: 0;
   color: var(--ds-color-text-primary);
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-medium);
+  font-weight: var(--ds-text-weight-semibold);
   cursor: pointer;
   text-align: left;
   display: inline-block;
@@ -831,7 +832,7 @@ onMounted(() => {
 }
 .at-tag-pill {
   display: inline-block;
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
   background: rgb(255 255 255 / .5);
   border: 1px solid var(--ds-color-border);
@@ -845,11 +846,11 @@ onMounted(() => {
 .at-dl-btn {
   min-height: 34px;
   padding: 0 var(--ds-space-3);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .grid-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .at-confirm-text {
   color: var(--ds-color-text-primary);
@@ -870,8 +871,8 @@ onMounted(() => {
   flex-shrink: 0;
 }
 .sm-pagesize-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-secondary);
 }
 .sm-pagesize :deep(.p-field) {
@@ -882,12 +883,12 @@ onMounted(() => {
 }
 .sm-pagesize :deep(.p-combobox) {
   width: 84px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .sm-pagesize :deep(.p-input-wrap),
 .sm-pagesize :deep(.p-input-wrap) input {
   min-height: 30px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0 var(--ds-space-2);
 }
 
@@ -908,13 +909,14 @@ onMounted(() => {
   cursor: pointer;
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .sm-view-tab:hover {
   color: var(--ds-color-text-primary);
 }
 .sm-view-tab.is-active {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-text-weight-medium);
   border-bottom-color: var(--ds-color-accent);
 }
 
@@ -971,7 +973,7 @@ onMounted(() => {
 }
 .map-stage.is-active {
   border-color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .1);
+  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
   box-shadow: var(--ds-shadow-card);
 }
 .map-stage.is-gap {
@@ -989,9 +991,9 @@ onMounted(() => {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ds-color-accent);
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-rank);
   border: 1px solid var(--ds-color-border-strong);
 }
 .map-stage.is-active .map-stage-num {
@@ -999,17 +1001,17 @@ onMounted(() => {
   color: var(--ds-color-space-950);
 }
 .map-stage-name {
-  font-weight: 600;
-  font-size: 20px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-title-dialog);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .map-stage-desc {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1.4;
-  color: var(--ds-color-text-muted);
+  color: var(--ds-color-text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1017,12 +1019,12 @@ onMounted(() => {
   min-height: 40px;
 }
 .map-stage-count {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-muted);
 }
 .map-stage-count-num {
-  font-size: 30px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-kpi);
+  font-weight: var(--ds-text-weight-semibold);
   line-height: 1;
   color: var(--ds-color-text-primary);
 }
@@ -1067,16 +1069,16 @@ onMounted(() => {
 }
 .sc-name {
   flex: 1;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--ds-color-accent);
+  font-weight: var(--ds-text-weight-medium);
+  font-size: var(--ds-text-size-body);
+  color: var(--ds-color-item-name);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .sc-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
   line-height: 1.5;
   display: -webkit-box;
@@ -1095,7 +1097,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   margin-top: auto;
   padding-top: 8px;

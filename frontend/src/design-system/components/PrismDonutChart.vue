@@ -10,7 +10,7 @@ const props = defineProps<{
   centerDetail?: boolean
   ariaLabel?: string
 }>()
-const COLORS = ['var(--ds-color-accent)', 'var(--ds-color-violet-400)', '#d0d6e0', '#8a8f98', '#62666d']
+const COLORS = ['var(--ds-color-accent)', 'var(--ds-color-accent-hover)', '#d0d6e0', '#8a8f98', '#62666d']
 const chart = computed(() => {
   const data = props.data ?? []
   const total = data.reduce((s, d) => s + (Number(d.value) || 0), 0) || 1
@@ -44,7 +44,7 @@ const centerDetailLines = computed(() => {
     <g :transform="`rotate(-90 ${chart.cx} ${chart.cx})`">
       <circle :cx="chart.cx" :cy="chart.cx" :r="chart.r" fill="none" class="p-donut-track" :stroke-width="chart.thickness" />
       <circle v-for="(s, i) in chart.segs" :key="i" :cx="chart.cx" :cy="chart.cx" :r="chart.r" fill="none"
-        :stroke="s.color" :stroke-width="chart.thickness" :stroke-dasharray="s.dash" :stroke-dashoffset="s.offset" class="p-donut-seg" />
+        :style="{ stroke: s.color }" :stroke-width="chart.thickness" :stroke-dasharray="s.dash" :stroke-dashoffset="s.offset" class="p-donut-seg" />
     </g>
     <template v-if="centerDetail">
       <text v-for="(line, i) in centerDetailLines" :key="i"

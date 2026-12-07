@@ -207,7 +207,7 @@ function confirmDiscard() {
 }
 .ud-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .ud-confirm-text {
   color: var(--ds-color-text-primary);
@@ -217,8 +217,8 @@ function confirmDiscard() {
   gap: var(--ds-space-2);
 }
 .ud-orgs-label {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-body);
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-secondary);
 }
 .ud-orgs-empty {

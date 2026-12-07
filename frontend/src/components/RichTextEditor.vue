@@ -567,7 +567,7 @@ onMounted(() => {
   border-radius: var(--ds-radius-sm);
   background: transparent;
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   cursor: pointer;
 }
 .rte-btn:hover:not(:disabled) {
@@ -597,7 +597,7 @@ onMounted(() => {
 .rte-count {
   padding: 2px var(--ds-space-3) 6px;
   text-align: right;
-  font: 11px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
 }
 .rte-count.is-over {
@@ -613,7 +613,7 @@ onMounted(() => {
   padding: 3px;
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-bg-primary, #171819);
+  background: var(--ds-color-bg-primary);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   z-index: 10;
 }
@@ -632,13 +632,13 @@ onMounted(() => {
   margin: var(--ds-space-3) 0 var(--ds-space-2);
 }
 .rte-content :deep(.ProseMirror h1) {
-  font-size: 20px;
+  font-size: var(--ds-text-size-title-page);
 }
 .rte-content :deep(.ProseMirror h2) {
-  font-size: 16px;
+  font-size: var(--ds-text-size-title-dialog);
 }
 .rte-content :deep(.ProseMirror h3) {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .rte-content :deep(.ProseMirror ul),
 .rte-content :deep(.ProseMirror ol) {
@@ -676,8 +676,8 @@ onMounted(() => {
   background: var(--ds-input-background);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
-  font-family: ui-monospace, monospace;
-  font-size: 13px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-size-dense);
   overflow-x: auto;
 }
 .rte-content :deep(.ProseMirror a) {
@@ -686,10 +686,10 @@ onMounted(() => {
 }
 .rte-content :deep(.ProseMirror .mention) {
   color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .12);
+  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
   border-radius: 3px;
   padding: 0 3px;
-  font-weight: 500;
+  font-weight: var(--ds-text-weight-medium);
   white-space: nowrap;
 }
 .rte-content :deep(.ProseMirror mark) {
@@ -757,7 +757,7 @@ onMounted(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(94 106 210 / .14);
+  background: color-mix(in srgb, var(--ds-color-accent) 14%, transparent);
   pointer-events: none;
   border: 1px solid var(--ds-color-accent);
 }
@@ -770,7 +770,7 @@ onMounted(() => {
 }
 .rte-content :deep(.ProseMirror th) {
   background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.04));
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .rte-content :deep(.ProseMirror .is-editor-empty:first-child::before) {
   content: attr(data-placeholder);

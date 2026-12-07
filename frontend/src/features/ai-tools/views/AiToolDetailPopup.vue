@@ -189,7 +189,7 @@ async function confirmDelete() {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-4);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .dtl-badges {
@@ -199,7 +199,7 @@ async function confirmDelete() {
   flex-wrap: wrap;
 }
 .dtl-badges-label {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--ds-color-text-muted);
@@ -214,7 +214,7 @@ async function confirmDelete() {
   align-items: center;
   padding: 2px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   white-space: nowrap;
 }
 .dtl-badge--cat {
@@ -238,9 +238,9 @@ async function confirmDelete() {
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-files {
   display: grid;
@@ -249,11 +249,11 @@ async function confirmDelete() {
 .dtl-file-download-btn {
   min-height: 34px;
   padding: 0 var(--ds-space-3);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-download-count {
   color: var(--ds-color-text-muted);
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   white-space: nowrap;
 }
 .dtl-divider {
@@ -265,7 +265,7 @@ async function confirmDelete() {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .dtl-file-name {
@@ -298,13 +298,13 @@ async function confirmDelete() {
   color: var(--ds-color-text-primary);
 }
 .dtl-desc :deep(h1) {
-  font-size: 20px;
+  font-size: var(--ds-text-size-title-page);
 }
 .dtl-desc :deep(h2) {
-  font-size: 16px;
+  font-size: var(--ds-text-size-title-dialog);
 }
 .dtl-desc :deep(h3) {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .dtl-desc :deep(ul),
 .dtl-desc :deep(ol) {
@@ -329,8 +329,8 @@ async function confirmDelete() {
   overflow-x: auto;
 }
 .dtl-desc :deep(code) {
-  font-family: ui-monospace, monospace;
-  font-size: 13px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-desc :deep(pre code) {
   font-size: inherit;
@@ -360,7 +360,7 @@ async function confirmDelete() {
 }
 .dtl-desc :deep(th) {
   background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.04));
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .dtl-desc :deep(ul[data-type='taskList']) {
   list-style: none;
@@ -385,7 +385,7 @@ async function confirmDelete() {
 }
 .dtl-empty {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-loading {
   color: var(--ds-color-text-secondary);

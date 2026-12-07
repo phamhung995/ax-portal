@@ -124,7 +124,7 @@ onBeforeUnmount(() => element.value?.close())
   background: rgb(255 255 255 / 0.06);
   color: var(--ds-color-text-muted);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1;
 }
 .app-promo-close:hover {
@@ -145,7 +145,7 @@ onBeforeUnmount(() => element.value?.close())
 }
 .app-promo-badge-new,
 .app-promo-badge-free {
-  font: 700 10.5px var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-mono);
   letter-spacing: 0.12em;
   padding: 3px 10px;
   border-radius: 10px;
@@ -159,12 +159,12 @@ onBeforeUnmount(() => element.value?.close())
   background: var(--ds-color-warning);
 }
 .app-promo-title {
-  font-size: 21px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-title-page);
+  font-weight: var(--ds-text-weight-semibold);
   line-height: 1.3;
 }
 .app-promo-sub {
-  font-size: 13.5px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   line-height: 1.55;
   max-width: 320px;
@@ -176,10 +176,10 @@ onBeforeUnmount(() => element.value?.close())
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 1px solid rgb(94 106 210 / 0.55);
-  background: rgb(94 106 210 / 0.2);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--ds-color-accent) 20%, transparent);
   color: var(--ds-color-text-primary);
-  font: 700 15px var(--ds-font-sans);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-title-dialog) var(--ds-font-sans);
   padding: 13px 24px;
   border-radius: var(--ds-radius-md);
   cursor: pointer;
@@ -190,7 +190,7 @@ onBeforeUnmount(() => element.value?.close())
   transform: translateY(-1px);
 }
 .app-promo-meta {
-  font: 11px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
 }
 .app-promo-foot {
@@ -205,7 +205,7 @@ onBeforeUnmount(() => element.value?.close())
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   cursor: pointer;
   user-select: none;

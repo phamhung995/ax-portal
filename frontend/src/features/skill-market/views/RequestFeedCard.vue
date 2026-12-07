@@ -208,7 +208,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
       {{ descExpanded ? t('app.skillMarket.less') : t('app.skillMarket.moreWord') }}
     </button>
     <div v-if="item.hashtags.length" class="card-tags">
-      <PrismBadge v-for="tag in item.hashtags" :key="tag" tone="info">#{{ tag }}</PrismBadge>
+      <PrismBadge v-for="tag in item.hashtags" :key="tag" tone="neutral">#{{ tag }}</PrismBadge>
     </div>
 
     <!-- Resolved skills (from resolved comments) -->
@@ -325,12 +325,12 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   transition: background var(--ds-duration-fast) ease, color var(--ds-duration-fast) ease;
 }
 .kebab-btn.is-open {
-  background: rgb(94 106 210 / .10);
+  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
   color: var(--ds-color-text-primary);
 }
 @media (hover: hover) {
   .kebab-btn:hover {
-    background: rgb(94 106 210 / .10);
+    background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
     color: var(--ds-color-text-primary);
   }
 }
@@ -353,7 +353,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   cursor: pointer;
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   padding: 8px 10px;
   border-radius: var(--ds-radius-sm);
   text-align: left;
@@ -362,7 +362,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 }
 @media (hover: hover) {
   .kebab-item:hover {
-    background: rgb(94 106 210 / .10);
+    background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
     color: var(--ds-color-text-primary);
   }
   .kebab-danger:hover {
@@ -378,8 +378,8 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   gap: 2px;
 }
 .card-name {
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-title-dialog);
 }
 .card-time-row {
   display: inline-flex;
@@ -387,14 +387,15 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   gap: var(--ds-space-2);
 }
 .card-time {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 .card-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
+  line-height: var(--ds-text-lh-title-dialog);
+  color: var(--ds-color-title);
 }
 .card-title-link {
   border: none;
@@ -419,7 +420,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 .card-desc {
   margin: 0;
   color: var(--ds-color-text-secondary);
-  font-size: 15px;
+  font-size: var(--ds-text-size-title-dialog);
   line-height: 1.6;
 }
 .card-desc :deep(p) {
@@ -449,7 +450,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   padding: 0;
   color: var(--ds-color-accent);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   cursor: pointer;
   justify-self: start;
 }
@@ -470,40 +471,40 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ds-color-success);
+  font-size: var(--ds-text-size-caption);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-text-secondary);
 }
 .resolved-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   padding: 3px 9px;
-  border: 1px solid rgb(39 166 68 / .30);
+  border: 1px solid var(--ds-color-badge-category-border);
   border-radius: 6px;
-  color: var(--ds-color-success);
-  background: rgb(39 166 68 / .07);
+  color: var(--ds-color-text-secondary);
+  background: var(--ds-color-badge-category-bg);
   cursor: pointer;
   white-space: nowrap;
   transition: border-color var(--ds-duration-fast) ease, background var(--ds-duration-fast) ease;
 }
 @media (hover: hover) {
   .resolved-chip:hover {
-    border-color: rgb(39 166 68 / .55);
-    background: rgb(39 166 68 / .14);
+    border-color: var(--ds-color-border-strong);
+    background: rgb(255 255 255 / .08);
   }
 }
 .resolved-more {
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
 }
 .resolved-by {
-  font: 11px var(--ds-font-sans);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
 }
 .resolved-status {
-  font: 10.5px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   padding: 1px 6px;
   border-radius: 10px;
   border: 1px solid var(--ds-color-border);
@@ -533,7 +534,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   align-items: center;
   justify-content: start;
   gap: var(--ds-space-1);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .attach-file-name {
@@ -548,7 +549,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   cursor: pointer;
   color: var(--ds-color-accent);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   flex-shrink: 0;
 }
 @media (hover: hover) {
@@ -574,8 +575,8 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   background: var(--ds-input-background);
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-semibold);
   cursor: pointer;
   padding: 6px 14px;
   transition: all var(--ds-duration-fast) ease;
@@ -588,11 +589,11 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 }
 .reaction.is-voted {
   color: var(--ds-color-accent);
-  border-color: rgb(94 106 210 / .42);
-  background: rgb(94 106 210 / .10);
+  border-color: color-mix(in srgb, var(--ds-color-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .reaction span {
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
 }
 
 /* ── Comments preview (read-only, compact — matches the detail view) ────── */
@@ -615,7 +616,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 }
 @media (hover: hover) {
   .comment-preview:hover {
-    background: rgb(94 106 210 / .04);
+    background: color-mix(in srgb, var(--ds-color-accent) 4%, transparent);
   }
 }
 .comment-preview.is-resolved {
@@ -637,24 +638,24 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   gap: var(--ds-space-2);
 }
 .comment-user {
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-dense);
 }
 .comment-time {
-  font-size: 11.5px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
 }
 .comment-resolved {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
-  color: var(--ds-color-success);
-  font-weight: 600;
+  font-size: var(--ds-text-size-eyebrow);
+  color: var(--ds-color-text-secondary);
+  font-weight: var(--ds-text-weight-semibold);
 }
 .comment-body {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   line-height: 1.5;
   overflow: hidden;
@@ -674,7 +675,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 .comment-body :deep(.mention),
 .comment-body :deep(span[data-type="mention"]) {
   color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .12);
+  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
   border-radius: 3px;
   padding: 0 3px;
 }
@@ -683,7 +684,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   background: none;
   color: var(--ds-color-accent);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   cursor: pointer;
   padding: 2px 0;
   text-align: left;

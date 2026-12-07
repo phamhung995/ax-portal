@@ -57,7 +57,7 @@ function select(index: number) {
   max-height: 220px;
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-bg-primary, #171819);
+  background: var(--ds-color-bg-primary);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   /* Ẩn thanh scroll nhưng vẫn scroll được (đồng bộ pattern .ainews-comments) */
   scrollbar-width: none; /* Firefox */
@@ -68,7 +68,7 @@ function select(index: number) {
 }
 .mention-suggestion-item {
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
   cursor: pointer;
 }
@@ -78,7 +78,7 @@ function select(index: number) {
 }
 .mention-suggestion-empty {
   padding: 6px 10px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted, var(--ds-color-text-secondary));
 }
 </style>

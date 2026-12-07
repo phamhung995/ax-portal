@@ -804,7 +804,7 @@ watch(
 .sm-field {
   display: grid;
   gap: var(--ds-space-1);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   min-width: 0;
   align-content: start;
 }
@@ -820,7 +820,7 @@ watch(
   /* 36px = 34px input + 2px border, matches .p-input-wrap in compact mode */
   min-height: 36px;
   box-sizing: border-box;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast);
 }
 @media (hover: hover) {
@@ -834,7 +834,7 @@ watch(
 .sm-creator:focus-within {
   border-color: var(--ds-color-accent);
   background: var(--ds-input-focus-background);
-  box-shadow: 0 0 0 3px rgb(94 106 210 / .10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .sm-tag {
   display: inline-flex;
@@ -843,16 +843,16 @@ watch(
   padding: 1px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .sm-tag-remove {
   border: none;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1;
   padding: 0;
 }
@@ -883,7 +883,7 @@ watch(
   /* 36px = 34px input + 2px border, matches .p-input-wrap in compact mode */
   min-height: 36px;
   box-sizing: border-box;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   cursor: pointer;
   transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast);
 }
@@ -928,6 +928,7 @@ watch(
   padding: 0;
   color: var(--ds-color-text-primary);
   font: inherit;
+  font-weight: var(--ds-text-weight-medium);
   cursor: pointer;
   text-align: left;
   display: inline-block;
@@ -950,15 +951,15 @@ watch(
   vertical-align: bottom;
 }
 .sm-rating {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-secondary);
 }
 .sm-norating {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .grid-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 .sm-pager {
@@ -977,8 +978,8 @@ watch(
   flex-shrink: 0;
 }
 .sm-pagesize-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-secondary);
 }
 /* The combobox has no label of its own — PrismFormField still renders an
@@ -991,19 +992,19 @@ watch(
 }
 .sm-pagesize :deep(.p-combobox) {
   width: 84px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .sm-pagesize :deep(.p-input-wrap),
 .sm-pagesize :deep(.p-input-wrap) input {
   min-height: 30px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0 var(--ds-space-2);
 }
 .sm-confirm-text {
   color: var(--ds-color-text-primary);
 }
 .sm-denied-title {
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
 }
 .sm-denied-list {
@@ -1043,17 +1044,18 @@ watch(
   cursor: pointer;
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .sm-view-tab:hover {
   color: var(--ds-color-text-primary);
 }
 .sm-view-tab.is-active {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-text-weight-medium);
   border-bottom-color: var(--ds-color-accent);
 }
 .sm-admin-tag {
-  font-size: 10px;
+  font-size: var(--ds-text-size-eyebrow);
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ds-color-text-muted);
@@ -1093,7 +1095,7 @@ watch(
 }
 .map-stage.is-active {
   border-color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .1);
+  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
   box-shadow: var(--ds-shadow-card);
 }
 .map-stage.is-gap {
@@ -1111,9 +1113,9 @@ watch(
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ds-color-accent);
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-rank);
   border: 1px solid var(--ds-color-border-strong);
 }
 .map-stage.is-active .map-stage-num {
@@ -1121,17 +1123,17 @@ watch(
   color: var(--ds-color-space-950);
 }
 .map-stage-name {
-  font-weight: 600;
-  font-size: 20px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-title-dialog);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .map-stage-desc {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1.4;
-  color: var(--ds-color-text-muted);
+  color: var(--ds-color-text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1139,12 +1141,12 @@ watch(
   min-height: 40px;
 }
 .map-stage-count {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-muted);
 }
 .map-stage-count-num {
-  font-size: 30px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-kpi);
+  font-weight: var(--ds-text-weight-semibold);
   line-height: 1;
   color: var(--ds-color-text-primary);
 }
@@ -1189,16 +1191,16 @@ watch(
 }
 .sc-name {
   flex: 1;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--ds-color-accent);
+  font-weight: var(--ds-text-weight-medium);
+  font-size: var(--ds-text-size-body);
+  color: var(--ds-color-item-name);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .sc-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
   line-height: 1.5;
   display: -webkit-box;
@@ -1217,7 +1219,7 @@ watch(
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   margin-top: auto;
   padding-top: 8px;
@@ -1225,7 +1227,7 @@ watch(
 }
 .sc-rating {
   margin-left: auto;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-secondary);
 }
 .sc-norating {
   margin-left: auto;

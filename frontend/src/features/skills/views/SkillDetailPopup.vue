@@ -1376,8 +1376,8 @@ async function toggleSubscribe() {
 }
 .dtl-name {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-title-page);
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
   flex: 1;
   overflow: hidden;
@@ -1385,12 +1385,12 @@ async function toggleSubscribe() {
   white-space: nowrap;
 }
 .dtl-rating {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-secondary);
   white-space: nowrap;
 }
 .dtl-norating {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 /* 2026-11-07 (Option A): header card — name + status + actions on row 1,
    scope/system/creator/dates/stats/rating on row 2. */
@@ -1420,14 +1420,14 @@ async function toggleSubscribe() {
 }
 .dtl-scope {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-stat-icon {
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-1);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   cursor: default;
 }
 .dtl-stat-icon svg {
@@ -1450,7 +1450,7 @@ async function toggleSubscribe() {
   padding: 4px 10px;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-subscribe.is-subscribed {
   color: var(--ds-color-accent);
@@ -1467,7 +1467,7 @@ async function toggleSubscribe() {
   padding: 4px 10px;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-copy-link:hover {
   color: var(--ds-color-accent);
@@ -1481,7 +1481,7 @@ async function toggleSubscribe() {
   gap: 14px;
   flex-wrap: wrap;
   padding: 14px 18px;
-  border: 1px solid rgb(94 106 210 / .45);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 45%, transparent);
   border-radius: var(--ds-radius-md);
   background: var(--ds-surface-tint);
   cursor: pointer;
@@ -1505,22 +1505,22 @@ async function toggleSubscribe() {
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: rgb(94 106 210 / 0.2);
-  border: 1px solid rgb(94 106 210 / .5);
+  background: color-mix(in srgb, var(--ds-color-accent) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 50%, transparent);
   color: var(--ds-color-text-primary);
 }
 .dtl-hero-slogan {
   flex: 1;
   min-width: 160px;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
   letter-spacing: .01em;
   color: var(--ds-color-text-primary);
 }
 .dtl-hero-sub {
   display: block;
-  font-size: 12px;
-  font-weight: 400;
+  font-size: var(--ds-text-size-caption);
+  font-weight: var(--ds-text-weight-regular);
   letter-spacing: 0;
   color: var(--ds-color-text-secondary);
   margin-top: 2px;
@@ -1535,8 +1535,8 @@ async function toggleSubscribe() {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-semibold);
   white-space: nowrap;
   padding: 4px 10px;
   border-radius: 999px;
@@ -1545,7 +1545,7 @@ async function toggleSubscribe() {
   color: var(--ds-color-text-secondary);
 }
 .dtl-hero-chip svg {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-icon);
 }
 .dtl-hero-chip b {
   color: var(--ds-color-text-primary);
@@ -1554,10 +1554,10 @@ async function toggleSubscribe() {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 700 14px var(--ds-font-sans);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-body) var(--ds-font-sans);
   cursor: pointer;
-  border: 1px solid rgb(94 106 210 / .55);
-  background: rgb(94 106 210 / 0.2);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--ds-color-accent) 20%, transparent);
   color: var(--ds-color-text-primary);
   padding: 10px 20px;
   border-radius: 10px;
@@ -1620,8 +1620,8 @@ async function toggleSubscribe() {
   min-width: 0;
 }
 .dtl-side-label {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-semibold);
   text-transform: uppercase;
   letter-spacing: .05em;
   color: var(--ds-color-text-muted);
@@ -1637,14 +1637,14 @@ async function toggleSubscribe() {
 }
 /* Sidebar "Download All" pill — a touch smaller than the default. */
 .dtl-overview-side .dtl-file-download.is-all {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   padding: 2px 10px;
   gap: 5px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 .dtl-overview-side .dtl-file-download.is-all::before {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 /* 2026-11-07: compact tab bar — the default PrismTabs tab is 44px tall with
    16px font + 24px panel padding; too heavy for a popup. Tighten it here
@@ -1654,12 +1654,12 @@ async function toggleSubscribe() {
   padding-top: 0;
 }
 .dtl :deep(.p-tablist > button) {
-  font-size: 13.5px;
+  font-size: var(--ds-text-size-dense);
   min-height: 32px;
   padding-bottom: var(--ds-space-2);
 }
 .dtl :deep(.p-tab-count) {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
 }
 .dtl :deep(.p-tabpanel) {
   padding-top: var(--ds-space-3);
@@ -1668,7 +1668,7 @@ async function toggleSubscribe() {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .dtl-file-name {
@@ -1684,7 +1684,7 @@ async function toggleSubscribe() {
   cursor: pointer;
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1699,11 +1699,11 @@ async function toggleSubscribe() {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid rgb(94 106 210 / .4);
-  background: rgb(94 106 210 / .08);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--ds-color-accent) 8%, transparent);
   color: var(--ds-color-accent);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-caption);
+  font-weight: var(--ds-text-weight-semibold);
   padding: 4px 12px;
   border-radius: 20px;
   text-decoration: none;
@@ -1713,12 +1713,12 @@ async function toggleSubscribe() {
 }
 .dtl-file-download.is-all::before {
   content: '↓';
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   line-height: 1;
 }
 @media (hover: hover) {
   .dtl-file-download.is-all:hover {
-    background: rgb(94 106 210 / .18);
+    background: color-mix(in srgb, var(--ds-color-accent) 18%, transparent);
     border-color: var(--ds-color-accent);
     box-shadow: var(--ds-shadow-card);
   }
@@ -1734,9 +1734,9 @@ async function toggleSubscribe() {
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-badges {
   display: flex;
@@ -1745,7 +1745,7 @@ async function toggleSubscribe() {
   flex-wrap: wrap;
 }
 .dtl-badges-label {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--ds-color-text-muted);
@@ -1760,7 +1760,7 @@ async function toggleSubscribe() {
   align-items: center;
   padding: 2px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   white-space: nowrap;
 }
 .dtl-badge--cat {
@@ -1774,9 +1774,9 @@ async function toggleSubscribe() {
   border: 1px solid var(--ds-color-border);
 }
 .dtl-badge--cowork {
-  color: var(--ds-color-success, #4ade80);
-  background: rgb(74 222 128 / .07);
-  border: 1px solid rgb(74 222 128 / .24);
+  color: var(--ds-color-badge-category);
+  background: var(--ds-color-badge-category-bg);
+  border: 1px solid var(--ds-color-badge-category-border);
 }
 .dtl-desc {
   /* flex: 1 fills the .dtl-overview-main column (grid-stretched to the
@@ -1806,13 +1806,13 @@ async function toggleSubscribe() {
   color: var(--ds-color-text-primary);
 }
 .dtl-desc :deep(h1) {
-  font-size: 20px;
+  font-size: var(--ds-text-size-title-page);
 }
 .dtl-desc :deep(h2) {
-  font-size: 16px;
+  font-size: var(--ds-text-size-title-dialog);
 }
 .dtl-desc :deep(h3) {
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .dtl-desc :deep(ul),
 .dtl-desc :deep(ol) {
@@ -1837,8 +1837,8 @@ async function toggleSubscribe() {
   overflow-x: auto;
 }
 .dtl-desc :deep(code) {
-  font-family: ui-monospace, monospace;
-  font-size: 13px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-desc :deep(pre code) {
   font-size: inherit;
@@ -1868,7 +1868,7 @@ async function toggleSubscribe() {
 }
 .dtl-desc :deep(th) {
   background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.04));
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .dtl-desc :deep(ul[data-type='taskList']) {
   list-style: none;
@@ -1904,7 +1904,7 @@ async function toggleSubscribe() {
   border: none;
   background: none;
   cursor: pointer;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-star);
   padding: 0;
   display: inline-flex;
 }
@@ -1922,7 +1922,7 @@ async function toggleSubscribe() {
 }
 .dtl-nocomments {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-comment-list {
   list-style: none;
@@ -1941,8 +1941,8 @@ async function toggleSubscribe() {
 }
 /* Own comments get a subtle accent border so they stand out. */
 .dtl-comment.is-own {
-  border-color: var(--ds-color-accent, #5e6ad2);
-  border-color: rgb(94 106 210 / .45);
+  border-color: var(--ds-color-accent);
+  border-color: color-mix(in srgb, var(--ds-color-accent) 45%, transparent);
 }
 .dtl-comment > .p-avatar {
   flex-shrink: 0;
@@ -1961,16 +1961,16 @@ async function toggleSubscribe() {
   flex-wrap: wrap;
 }
 .dtl-comment-user {
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .dtl-comment-time {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
 }
 .dtl-comment-edited {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted, var(--ds-color-text-secondary));
   font-style: italic;
 }
@@ -2001,7 +2001,7 @@ async function toggleSubscribe() {
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 2px 6px;
   border-radius: var(--ds-radius-sm);
 }
@@ -2010,14 +2010,14 @@ async function toggleSubscribe() {
   background: var(--ds-list-item-hover-accent);
 }
 .dtl-comment-like.is-liked {
-  color: var(--ds-color-accent, #5e6ad2);
+  color: var(--ds-color-accent);
 }
 .dtl-comment-linkbtn {
   border: none;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 2px 4px;
   border-radius: var(--ds-radius-sm);
 }
@@ -2030,7 +2030,7 @@ async function toggleSubscribe() {
 }
 .dtl-comment-content {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
   white-space: pre-wrap;
   word-break: break-word;
@@ -2076,13 +2076,13 @@ async function toggleSubscribe() {
 }
 .dtl-comments-empty-title {
   margin: 0;
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
 }
 .dtl-comments-empty-hint {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-comment-form {
   margin-top: var(--ds-space-4);
@@ -2116,12 +2116,12 @@ async function toggleSubscribe() {
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-pending-share-type {
   flex: none;
   min-width: 70px;
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-secondary);
 }
 .dtl-pending-share-target {
@@ -2136,8 +2136,8 @@ async function toggleSubscribe() {
   gap: var(--ds-space-2);
 }
 .dtl-pending-title {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
 }
 .dtl-pending-meta {
@@ -2145,11 +2145,11 @@ async function toggleSubscribe() {
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--ds-space-4);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .dtl-pending-name {
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
 }
 .dtl-pending-desc {
@@ -2183,7 +2183,7 @@ async function toggleSubscribe() {
   gap: var(--ds-space-2);
 }
 .dtl-version--current {
-  border-color: rgb(94 106 210 / .4);
+  border-color: color-mix(in srgb, var(--ds-color-accent) 40%, transparent);
 }
 .dtl-version-head {
   display: flex;
@@ -2191,15 +2191,15 @@ async function toggleSubscribe() {
   gap: var(--ds-space-2);
 }
 .dtl-version-num {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
 }
 .dtl-version-meta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-4);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .dtl-version-files {
@@ -2220,7 +2220,7 @@ async function toggleSubscribe() {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 /* v1.33 (FR-MCP-015): MCP name link in the quick-view section */
@@ -2230,23 +2230,24 @@ async function toggleSubscribe() {
   padding: 0;
   cursor: pointer;
   font: inherit;
-  color: var(--ds-color-accent);
+  font-weight: var(--ds-text-weight-medium);
+  color: var(--ds-color-item-name);
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 300px;
 }
-@media (hover: hover) { .mcp-name-link:hover { text-decoration: underline; } }
+@media (hover: hover) { .mcp-name-link:hover { color: var(--ds-color-link); text-decoration: underline; } }
 .dtl-mcp-warn {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-warning);
 }
 .dtl-mcp-deleted-badge {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ds-color-danger, #ff8fa3);
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-danger);
   border: 1px solid rgb(255 143 163 / .4);
   background: rgb(255 143 163 / .08);
   padding: 1px 8px;
@@ -2257,9 +2258,9 @@ async function toggleSubscribe() {
 /* 2026-11-08: "not approved" status badge (warning tone, same shape as the
    deleted badge) — flags unapproved MCP dependencies next to their name. */
 .dtl-mcp-status-badge {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ds-color-warning, #e5a100);
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-warning);
   border: 1px solid rgb(251 191 36 / .4);
   background: rgb(251 191 36 / .08);
   padding: 1px 8px;
@@ -2270,7 +2271,7 @@ async function toggleSubscribe() {
 .dtl-mcp-warn-list {
   margin: 0 0 var(--ds-space-2);
   padding-left: 22px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
   display: grid;
   gap: var(--ds-space-1);
@@ -2287,8 +2288,8 @@ async function toggleSubscribe() {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .dtl-mcpdeps-head .dtl-mcpdeps-title {

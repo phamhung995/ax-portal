@@ -155,33 +155,33 @@ function onPage(p: number) {
 .su {
   display: grid;
   gap: var(--ds-space-3);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .su-error {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 /* Compact popup controls — match the compact search panels (34px / 13px). */
 .su :deep(.p-field) {
   gap: var(--ds-space-1);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .su :deep(.p-input-wrap),
 .su :deep(.p-input-wrap) input {
   min-height: 34px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .su :deep(.p-button) {
   min-height: 34px;
   padding: 0 var(--ds-space-3);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .su :deep(.p-table) {
   white-space: normal;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .su :deep(.p-table th) {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .su :deep(.p-table td),
 .su :deep(.p-table th) {
@@ -195,6 +195,6 @@ function onPage(p: number) {
   word-break: break-word;
 }
 .su :deep(.p-pagination) {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 </style>

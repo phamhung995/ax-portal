@@ -558,7 +558,7 @@ watch(() => props.justSent, () => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   white-space: nowrap;
 }
@@ -566,7 +566,7 @@ watch(() => props.justSent, () => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   cursor: pointer;
   background: none;
@@ -587,7 +587,7 @@ watch(() => props.justSent, () => {
 }
 .ainews-like-count {
   font-family: var(--ds-font-mono);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 
 .ainews-divider {
@@ -608,7 +608,7 @@ watch(() => props.justSent, () => {
   align-items: center;
   gap: 6px;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-secondary);
 }
 /* Sort toggle — sits right of the comment count */
@@ -621,7 +621,7 @@ watch(() => props.justSent, () => {
   border-radius: 999px;
   background: none;
   color: var(--ds-color-text-secondary);
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   cursor: pointer;
   transition: background .15s ease, color .15s ease;
 }
@@ -656,7 +656,7 @@ watch(() => props.justSent, () => {
   border-radius: 4px;
   background: none;
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
@@ -667,7 +667,7 @@ watch(() => props.justSent, () => {
 }
 .ainews-sort-menu button.is-active {
   color: var(--ds-color-accent);
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .ainews-comment-form {
   display: flex;
@@ -712,7 +712,7 @@ watch(() => props.justSent, () => {
   border-radius: var(--ds-radius-sm);
   background: rgb(255 255 255 / .25);
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   cursor: text;
   margin-top: 12px;
   transition: border-color .15s ease, background .15s ease;
@@ -722,7 +722,7 @@ watch(() => props.justSent, () => {
   background: rgb(255 255 255 / .35);
 }
 .ainews-form-label {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 /* FR-23: RichTextEditor occupies the full form width */
@@ -740,13 +740,13 @@ watch(() => props.justSent, () => {
 }
 .ainews-muted {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-muted);
   padding: 12px 0;
 }
 .ainews-muted-sm {
   margin: 2px 0 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 
@@ -796,16 +796,16 @@ watch(() => props.justSent, () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   flex-wrap: wrap;
 }
 .ainews-comment-user {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-caption);
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
 }
 .ainews-comment-date {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 .ainews-comment-actions {
@@ -823,7 +823,7 @@ watch(() => props.justSent, () => {
   border-radius: 4px;
   background: none;
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   cursor: pointer;
 }
 .ainews-vote-btn:hover:not(:disabled) {
@@ -845,7 +845,7 @@ watch(() => props.justSent, () => {
   border-radius: 4px;
   background: none;
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   cursor: pointer;
 }
 .ainews-link-btn:hover {
@@ -859,7 +859,7 @@ watch(() => props.justSent, () => {
 }
 .ainews-comment-content {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   word-break: break-word;
 }
@@ -894,7 +894,7 @@ watch(() => props.justSent, () => {
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
   font-family: var(--ds-font-mono);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   overflow-x: auto;
 }
 .ainews-comment-content :deep(blockquote) {
@@ -912,7 +912,7 @@ watch(() => props.justSent, () => {
 .ainews-comment-content :deep(td) {
   border: 1px solid var(--ds-color-border);
   padding: 3px 8px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .ainews-comment-content :deep(mark) {
   background: rgb(250 204 21 / .35);
@@ -921,15 +921,15 @@ watch(() => props.justSent, () => {
 .ainews-comment-content :deep(.mention),
 .ainews-comment-content :deep(span[data-type="mention"]) {
   color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .12);
+  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
   border-radius: 3px;
   padding: 0 3px;
-  font-weight: 500;
+  font-weight: var(--ds-text-weight-medium);
   white-space: nowrap;
 }
 .ainews-tombstone {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   font-style: italic;
   color: var(--ds-color-text-muted);
 }
@@ -963,7 +963,7 @@ watch(() => props.justSent, () => {
 @keyframes ainews-comment-flash {
   0% {
     box-shadow: 0 0 0 2px var(--ds-color-accent);
-    background: rgb(94 106 210 / .18);
+    background: color-mix(in srgb, var(--ds-color-accent) 18%, transparent);
   }
   100% {
     box-shadow: 0 0 0 2px transparent;

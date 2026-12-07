@@ -270,24 +270,24 @@ function timeAgo(iso: string): string {
   gap: 8px;
 }
 .comment-user {
-  font-weight: 600;
-  font-size: 13.5px;
+  font-weight: var(--ds-text-weight-semibold);
+  font-size: var(--ds-text-size-dense);
 }
 .comment-time {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 .comment-resolved {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-success);
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .comment-body {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-secondary);
   line-height: 1.55;
 }
@@ -305,7 +305,7 @@ function timeAgo(iso: string): string {
 .comment-body :deep(.mention),
 .comment-body :deep(span[data-type="mention"]) {
   color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .12);
+  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
   border-radius: 3px;
   padding: 0 3px;
 }
@@ -319,12 +319,12 @@ function timeAgo(iso: string): string {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   padding: 3px 9px;
-  border: 1px solid rgb(94 106 210 / .24);
+  border: 1px solid var(--ds-color-badge-category-border);
   border-radius: 6px;
-  color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .07);
+  color: var(--ds-color-item-name);
+  background: var(--ds-color-badge-category-bg);
   white-space: nowrap;
 }
 button.skill-chip {
@@ -333,13 +333,13 @@ button.skill-chip {
 }
 @media (hover: hover) {
   button.skill-chip:hover {
-    border-color: rgb(94 106 210 / .5);
-    background: rgb(94 106 210 / .14);
+    border-color: color-mix(in srgb, var(--ds-color-accent) 50%, transparent);
+    background: color-mix(in srgb, var(--ds-color-accent) 14%, transparent);
   }
 }
 .resolve-btn {
   color: var(--ds-color-success);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   min-height: 32px;
   padding: 0 var(--ds-space-3);
 }
@@ -360,19 +360,19 @@ button.skill-chip {
   background: none;
   color: var(--ds-color-text-muted);
   font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-caption);
+  font-weight: var(--ds-text-weight-semibold);
   cursor: pointer;
   padding: 4px 10px;
   border-radius: var(--ds-radius-sm);
   transition: background var(--ds-duration-fast) ease, color var(--ds-duration-fast) ease;
 }
 .comment-action .n {
-  font: 11px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
 }
 @media (hover: hover) {
   .comment-action:hover {
-    background: rgb(94 106 210 / .08);
+    background: color-mix(in srgb, var(--ds-color-accent) 8%, transparent);
     color: var(--ds-color-text-primary);
   }
 }
@@ -396,7 +396,7 @@ button.skill-chip {
   transition: border-color var(--ds-duration-fast) ease, box-shadow var(--ds-duration-fast) ease;
 }
 .reply-form:focus-within {
-  border-color: rgb(94 106 210 / .42);
+  border-color: color-mix(in srgb, var(--ds-color-accent) 42%, transparent);
   box-shadow: var(--ds-shadow-card);
 }
 /* Merge the tiptap editor into the form (drop its own border/bg) */
@@ -408,7 +408,7 @@ button.skill-chip {
   min-height: 44px;
   max-height: 160px;
   overflow-y: auto;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .reply-actions {
   display: flex;
@@ -419,7 +419,7 @@ button.skill-chip {
    (16px / 10px 18px) is too large for the 14px comment composer. */
 .reply-actions :deep(.p-button) {
   padding: 5px 12px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   min-height: 30px;
 }
 /* Reply / edit form enter-leave */

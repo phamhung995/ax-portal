@@ -122,7 +122,7 @@ function close() {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-4);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .mf-screenshot img {
@@ -139,19 +139,19 @@ function close() {
 }
 .mf-resolution-label {
   margin: 0 0 var(--ds-space-1);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
 }
 .mf-resolution-note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   white-space: pre-wrap;
 }
 .mf-pending {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 </style>

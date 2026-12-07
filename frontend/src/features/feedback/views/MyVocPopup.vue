@@ -159,7 +159,7 @@ function openDetail(item: FeedbackItem) {
   cursor: pointer;
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .voc-tab:hover {
   color: var(--ds-color-text-primary);
@@ -182,9 +182,9 @@ function openDetail(item: FeedbackItem) {
   margin: 0;
   padding: var(--ds-space-3);
   border-radius: var(--ds-radius-sm);
-  border: 1px solid var(--ds-color-danger, #e5534b);
-  color: var(--ds-color-danger, #e5534b);
-  font-size: 13px;
+  border: 1px solid var(--ds-color-danger);
+  color: var(--ds-color-danger);
+  font-size: var(--ds-text-size-dense);
 }
 .voc-items {
   list-style: none;
@@ -216,7 +216,7 @@ function openDetail(item: FeedbackItem) {
 }
 .voc-item-text {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -224,7 +224,7 @@ function openDetail(item: FeedbackItem) {
   overflow: hidden;
 }
 .voc-item-date {
-  font: 11px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
 }
 </style>

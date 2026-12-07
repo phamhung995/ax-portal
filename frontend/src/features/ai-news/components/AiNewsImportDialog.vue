@@ -144,7 +144,7 @@ async function onImport() {
 }
 .ainews-import-error {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--color-danger, #e5534b);
 }
 .ainews-import-results {
@@ -160,7 +160,7 @@ async function onImport() {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
@@ -184,7 +184,7 @@ async function onImport() {
 }
 .ainews-import-result-status {
   flex-shrink: 0;
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .ainews-import-result-error {
   flex-shrink: 0;

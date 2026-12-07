@@ -655,7 +655,7 @@ const errorColumns = computed(() => [
 }
 .grid-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 .om-pager {
@@ -674,18 +674,18 @@ const errorColumns = computed(() => [
   flex-shrink: 0;
 }
 .om-pagesize-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-secondary);
 }
 .om-pagesize :deep(.p-combobox) {
   width: 84px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .om-pagesize :deep(.p-input-wrap),
 .om-pagesize :deep(.p-input-wrap) input {
   min-height: 30px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0 var(--ds-space-2);
 }
 
@@ -702,7 +702,7 @@ const errorColumns = computed(() => [
   background: none;
   padding: 0;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-accent);
   cursor: pointer;
 }
@@ -711,11 +711,11 @@ const errorColumns = computed(() => [
 }
 .om-import-ready {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .om-status {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .om-status .is-error {
@@ -734,7 +734,7 @@ const errorColumns = computed(() => [
   display: flex;
   gap: var(--ds-space-4);
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .om-import-summary .is-success {
   color: var(--ds-color-success);

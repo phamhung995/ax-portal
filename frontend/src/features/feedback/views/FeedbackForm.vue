@@ -149,7 +149,7 @@ async function onSubmit() {
 }
 .fb-intro {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .fb-type {
@@ -163,7 +163,7 @@ async function onSubmit() {
   border-radius: var(--ds-radius-sm);
   background: transparent;
   color: var(--ds-color-text-secondary);
-  font: 13px var(--ds-font-sans);
+  font: var(--ds-text-size-dense) var(--ds-font-sans);
   cursor: pointer;
 }
 .fb-type-btn:hover {
@@ -188,7 +188,7 @@ async function onSubmit() {
   border-radius: var(--ds-radius-sm);
   background: none;
   color: var(--ds-color-text-secondary);
-  font: 13px var(--ds-font-sans);
+  font: var(--ds-text-size-dense) var(--ds-font-sans);
   cursor: pointer;
   justify-self: start;
 }
@@ -222,7 +222,7 @@ async function onSubmit() {
   cursor: pointer;
 }
 .fb-shot-name {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted, var(--ds-color-text-secondary));
   max-width: 320px;
   overflow: hidden;

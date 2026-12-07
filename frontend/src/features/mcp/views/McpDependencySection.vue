@@ -340,7 +340,7 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   background: var(--ds-input-background);
   color: var(--ds-color-text-primary);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--ds-text-size-title-dialog);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -353,7 +353,7 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   outline: none;
   border-color: var(--ds-color-accent);
   background: var(--ds-input-focus-background);
-  box-shadow: 0 0 0 3px rgb(94 106 210 / .10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .mcp-dep-input-btn.is-readonly {
   cursor: default;
@@ -381,7 +381,7 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
 }
 /* v1.25 (Q-18 exception) → v1.30: chip border theo status cho MỌI chip
    (APPROVED = success/mint, PENDING = warning, REJECTED = danger, DRAFT = neutral) */
@@ -406,12 +406,12 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
 }
 .mcp-chip-version {
   color: var(--ds-color-text-muted);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 /* 2026-11-05: deleted MCP badge on the chip (replaces the status dot) */
 .mcp-chip-deleted {
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-danger);
   border: 1px solid rgb(255 143 163 / .4);
   background: rgb(255 143 163 / .08);
@@ -425,7 +425,7 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1;
   padding: 0;
 }
@@ -455,12 +455,12 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   border-left: 3px solid var(--ds-color-warning);
   border-radius: var(--ds-radius-sm);
   background: rgb(251 191 36 / .08);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   line-height: 1.5;
 }
 .mcp-pending-banner-label {
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
 }
 .mcp-pending-banner-list {
@@ -472,7 +472,7 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   padding: 0;
   cursor: pointer;
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-accent);
 }
 @media (hover: hover) { .mcp-pending-banner-link:hover { text-decoration: underline; } }

@@ -393,7 +393,7 @@ watch(
 .fbm-field {
   display: grid;
   gap: var(--ds-space-1);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   min-width: 0;
   align-content: start;
 }
@@ -407,7 +407,7 @@ watch(
   /* 36px = 34px input + 2px border, matches .p-input-wrap in compact mode */
   min-height: 36px;
   box-sizing: border-box;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   background: var(--ds-input-background);
   color: var(--ds-color-text-primary);
   cursor: pointer;
@@ -422,7 +422,7 @@ watch(
 .fbm-creator:focus-within {
   border-color: var(--ds-color-accent);
   background: var(--ds-input-focus-background);
-  box-shadow: 0 0 0 3px rgb(94 106 210 / .10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .fbm-creator-placeholder {
   color: var(--ds-color-text-secondary);
@@ -480,12 +480,12 @@ watch(
   gap: 2px;
 }
 .fbm-user-email {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted, var(--ds-color-text-secondary));
 }
 .grid-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 .fbm-pager {
@@ -504,8 +504,8 @@ watch(
   flex-shrink: 0;
 }
 .fbm-pagesize-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-secondary);
 }
 /* The combobox has no label of its own — PrismFormField still renders an
@@ -518,12 +518,12 @@ watch(
 }
 .fbm-pagesize :deep(.p-combobox) {
   width: 84px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .fbm-pagesize :deep(.p-input-wrap),
 .fbm-pagesize :deep(.p-input-wrap) input {
   min-height: 30px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0 var(--ds-space-2);
 }
 </style>

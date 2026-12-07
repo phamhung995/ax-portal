@@ -96,6 +96,12 @@ const breadcrumbLabel = computed(() => {
   return ''
 })
 
+// Page title (hệ vai trò chữ 07/12/2026): tiêu đề trang 20/500 tập trung ở
+// AppShell theo breadcrumb để mọi màn đồng nhất. Home dùng lời chào làm tiêu
+// đề, chi tiết Skill Market có tiêu đề riêng, Introduction không có breadcrumb.
+const showPageTitle = computed(() =>
+  Boolean(breadcrumbLabel.value) && route.path !== '/home' && !/^\/skill-market\/.+/.test(route.path))
+
 function isActive(item: { to: string }): boolean {
   if (item.to === '/home') return route.path === '/home'
   return route.path.startsWith(item.to)
@@ -632,6 +638,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
       <div v-if="isNarrow && sidebarOpen" class="nx-scrim" @click="sidebarOpen = false"></div>
 
       <main class="nx-main" :class="{ 'nx-main--intro': isIntroduction }">
+        <h1 v-if="showPageTitle" class="p-title-page">{{ breadcrumbLabel }}</h1>
         <RouterView v-slot="{ Component }">
           <Transition name="nx-route" mode="out-in">
             <component :is="Component" />
@@ -700,7 +707,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   border: none;
   background: none;
   cursor: pointer;
-  font: 600 13px var(--ds-font-sans);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-dense) var(--ds-font-sans);
   letter-spacing: 0.14em;
   color: var(--ds-color-text-primary);
   padding: var(--ds-space-2);
@@ -717,7 +724,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 600 12px var(--ds-font-sans);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-caption) var(--ds-font-sans);
   letter-spacing: 0.04em;
   color: var(--ds-color-text-secondary);
   padding: 5px 12px;
@@ -755,7 +762,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   }
 }
 .nx-breadcrumb-current {
-  font: 13px var(--ds-font-sans);
+  font: var(--ds-text-size-dense) var(--ds-font-sans);
   color: var(--ds-color-text-secondary);
 }
 
@@ -794,7 +801,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   padding: 0 4px;
   display: grid;
   place-items: center;
-  font: 700 10px var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-mono);
   color: var(--ds-color-space-950);
   background: var(--ds-color-accent);
   border-radius: 9px;
@@ -837,7 +844,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   border: none;
   background: none;
   border-radius: var(--ds-radius-sm);
-  font: 500 13px var(--ds-font-sans);
+  font: var(--ds-text-weight-medium) var(--ds-text-size-dense) var(--ds-font-sans);
   color: var(--ds-color-text-primary);
   cursor: pointer;
   text-align: left;
@@ -870,13 +877,13 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   justify-content: space-between;
   padding: var(--ds-space-3) var(--ds-space-4);
   border-bottom: 1px solid var(--ds-color-border);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .nx-bell-markall {
   border: none;
   background: none;
   color: var(--ds-color-accent);
-  font: 12px var(--ds-font-sans);
+  font: var(--ds-text-size-caption) var(--ds-font-sans);
   cursor: pointer;
 }
 .nx-bell-markall:hover {
@@ -912,18 +919,18 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 }
 .nx-bell-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-body);
   color: var(--ds-color-text-primary);
 }
 .nx-bell-time {
-  font: 11px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
 }
 .nx-bell-empty {
   padding: var(--ds-space-6);
   text-align: center;
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 .nx-user {
@@ -934,7 +941,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   border-radius: var(--ds-radius-sm);
 }
 .nx-user-name {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   max-width: 160px;
   overflow: hidden;
@@ -979,7 +986,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   border-radius: var(--ds-radius-sm);
   background: none;
   color: var(--ds-color-text-secondary);
-  font: 14px var(--ds-font-sans);
+  font: var(--ds-text-size-body) var(--ds-font-sans);
   cursor: pointer;
   transition: background var(--ds-duration-fast) var(--ds-ease),
     color var(--ds-duration-fast) var(--ds-ease);
@@ -1011,7 +1018,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 .nx-nav-group-label {
   margin: var(--ds-space-3) 0 var(--ds-space-1);
   padding: 0 var(--ds-space-3);
-  font: 10px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ds-color-text-muted);
@@ -1025,7 +1032,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 }
 .nx-nav-tag {
   margin-left: auto;
-  font: 10px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ds-color-text-muted);

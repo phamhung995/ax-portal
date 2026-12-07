@@ -80,7 +80,6 @@ function resetSearch() {
   loadList()
 }
 
-const DOT_TONES = ['accent', 'violet', 'success', 'warning', 'teal', 'rose']
 
 // Grid sort mode (newest / most liked / most commented). Applied client-side
 // on the already-fetched items — no extra API call needed.
@@ -587,7 +586,7 @@ onBeforeUnmount(() => {
             v-for="(item, idx) in gridSortedItems"
             :key="item.newsId"
             class="ai-news-item"
-            :class="[`ai-news--${DOT_TONES[idx % DOT_TONES.length]}`, { selected: item.newsId === selectedId }]"
+            :class="{ selected: item.newsId === selectedId }"
             :aria-current="item.newsId === selectedId ? 'true' : undefined"
             role="button"
             tabindex="0"
@@ -771,7 +770,7 @@ onBeforeUnmount(() => {
   border: 0;
   background: none;
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   cursor: pointer;
   text-align: left;
 }
@@ -780,7 +779,7 @@ onBeforeUnmount(() => {
   color: var(--ds-color-text-primary);
 }
 .ainews-search-toggle > svg:first-child {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-icon);
   flex-shrink: 0;
 }
 .ainews-search-chevron {
@@ -789,10 +788,10 @@ onBeforeUnmount(() => {
   color: var(--ds-color-text-muted);
 }
 .ainews-search-badge {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .1);
-  border: 1px solid rgb(94 106 210 / .25);
+  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 25%, transparent);
   border-radius: 999px;
   padding: 1px 8px;
   white-space: nowrap;
@@ -874,7 +873,7 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background: none;
   color: var(--ds-color-text-secondary);
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -905,7 +904,7 @@ onBeforeUnmount(() => {
   border-radius: 4px;
   background: none;
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
@@ -916,7 +915,7 @@ onBeforeUnmount(() => {
 }
 .ainews-grid-sort-menu button.is-active {
   color: var(--ds-color-accent);
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 /* Danh sách: tự cuộn trong card khi nhiều item */
 .ai-news-list {
@@ -998,6 +997,7 @@ onBeforeUnmount(() => {
 }
 .ai-news-item::after {
   content: '';
+  background: var(--ds-color-timeline-dot);
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -1014,26 +1014,14 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
 }
-.ai-news--accent .ai-news-dot { border-color: var(--ds-color-accent); box-shadow: none; }
-.ai-news--accent::after { background: var(--ds-color-accent); }
-.ai-news--violet .ai-news-dot { border-color: var(--ds-color-violet-400); box-shadow: none; }
-.ai-news--violet::after { background: var(--ds-color-violet-400); }
-.ai-news--success .ai-news-dot { border-color: var(--ds-color-success); box-shadow: none; }
-.ai-news--success::after { background: var(--ds-color-success); }
-.ai-news--warning .ai-news-dot { border-color: var(--ds-color-warning); box-shadow: none; }
-.ai-news--warning::after { background: var(--ds-color-warning); }
-.ai-news--teal .ai-news-dot { border-color: var(--ds-color-teal-400); box-shadow: none; }
-.ai-news--teal::after { background: var(--ds-color-teal-400); }
-.ai-news--rose .ai-news-dot { border-color: var(--ds-color-rose-300); box-shadow: none; }
-.ai-news--rose::after { background: var(--ds-color-rose-300); }
 .ai-news-body {
   min-width: 0;
 }
 .ai-news-title {
   display: block;
   margin: 0;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-body);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-primary);
   cursor: pointer;
   text-decoration: none;
@@ -1047,7 +1035,7 @@ onBeforeUnmount(() => {
 }
 .ai-news-desc {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   line-height: 1.5;
 }
@@ -1062,7 +1050,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
 }
 /* Item đang được chọn (highlight) */
@@ -1151,8 +1139,8 @@ onBeforeUnmount(() => {
 }
 .ainews-detail-title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
   line-height: 1.35;
   color: var(--ds-color-text-primary);
   white-space: nowrap;
@@ -1164,7 +1152,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   margin-bottom: 10px;
 }
@@ -1179,15 +1167,15 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 4px;
   font-family: var(--ds-font-mono);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 .ainews-sender {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--ds-color-accent);
-  font-weight: 500;
+  color: var(--ds-color-text-secondary);
+  font-weight: var(--ds-text-weight-medium);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1197,7 +1185,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 5px;
   font-family: var(--ds-font-mono);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   flex-shrink: 0;
 }
@@ -1214,7 +1202,7 @@ onBeforeUnmount(() => {
   border-radius: var(--ds-radius-md);
   background: #fff; /* the .mht's default page background (white) */
   color: #000;      /* email default text is black; inline styles override */
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1.65;
   padding: 20px 22px;
   overflow-x: auto;
@@ -1245,7 +1233,7 @@ onBeforeUnmount(() => {
 }
 .ainews-muted {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-muted);
   padding: 12px 0;
 }

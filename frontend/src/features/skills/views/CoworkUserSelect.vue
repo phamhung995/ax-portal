@@ -269,7 +269,7 @@ watch(open, (v) => {
   background: var(--ds-input-background);
   color: var(--ds-color-text-primary);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -282,7 +282,7 @@ watch(open, (v) => {
   outline: none;
   border-color: var(--ds-color-accent);
   background: var(--ds-input-focus-background);
-  box-shadow: 0 0 0 3px rgb(94 106 210 / .10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .cws-input-btn.is-disabled {
   opacity: .6;
@@ -299,38 +299,38 @@ watch(open, (v) => {
 .cws-hint {
   margin: 0;
   color: var(--ds-color-text-muted);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .cws-p {
   display: grid;
   gap: var(--ds-space-3);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .cws-error {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 /* Compact popup controls — match the compact search panels (34px / 13px). */
 .cws-p :deep(.p-field) {
   gap: var(--ds-space-1);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .cws-p :deep(.p-input-wrap),
 .cws-p :deep(.p-input-wrap) input {
   min-height: 34px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .cws-p :deep(.p-button) {
   min-height: 34px;
   padding: 0 var(--ds-space-3);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .cws-p :deep(.p-table) {
   white-space: normal;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .cws-p :deep(.p-table th) {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .cws-p :deep(.p-table td),
 .cws-p :deep(.p-table th) {
@@ -344,7 +344,7 @@ watch(open, (v) => {
   word-break: break-word;
 }
 .cws-p :deep(.p-pagination) {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 /* Selected list */
 .cws-selected {
@@ -354,7 +354,7 @@ watch(open, (v) => {
   border-top: 1px solid var(--ds-color-border);
 }
 .cws-selected-label {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--ds-color-text-muted);
@@ -373,9 +373,9 @@ watch(open, (v) => {
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .cws-chip-remove {
   display: inline-flex;
@@ -389,6 +389,6 @@ watch(open, (v) => {
 .cws-selected-empty {
   margin: 0;
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 </style>

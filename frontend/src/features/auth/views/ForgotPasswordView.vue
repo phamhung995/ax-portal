@@ -148,18 +148,18 @@ async function onResend() {
 }
 .auth-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-title-page);
+  font-weight: var(--ds-text-weight-medium);
 }
 .auth-subtitle {
   margin: -8px 0 0;
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-body);
 }
 .auth-register {
   margin: 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .linklike {

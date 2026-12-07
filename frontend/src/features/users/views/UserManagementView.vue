@@ -381,12 +381,13 @@ onMounted(() => {
   border: none;
   background: none;
   padding: 0;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-item-name);
   font: inherit;
   cursor: pointer;
   text-align: left;
 }
 .um-name-link:hover {
+  color: var(--ds-color-link);
   text-decoration: underline;
 }
 .um-truncate {
@@ -399,7 +400,7 @@ onMounted(() => {
 }
 .grid-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 .um-pager {
@@ -418,8 +419,8 @@ onMounted(() => {
   flex-shrink: 0;
 }
 .um-pagesize-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-secondary);
 }
 /* The combobox has no label of its own — PrismFormField still renders an
@@ -432,12 +433,12 @@ onMounted(() => {
 }
 .um-pagesize :deep(.p-combobox) {
   width: 84px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .um-pagesize :deep(.p-input-wrap),
 .um-pagesize :deep(.p-input-wrap) input {
   min-height: 30px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0 var(--ds-space-2);
 }
 </style>

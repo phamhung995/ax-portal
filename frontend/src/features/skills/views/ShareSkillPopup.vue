@@ -443,7 +443,7 @@ function shareStatusBadge(s: SkillShareItem): { label: string; tone: 'warning' |
   padding: var(--ds-space-2) var(--ds-space-3);
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   border-bottom: 2px solid transparent;
 }
@@ -457,11 +457,11 @@ function shareStatusBadge(s: SkillShareItem): { label: string; tone: 'warning' |
 }
 .ss-hint {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .ss-status {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-muted);
 }
 .ss-user-list {
@@ -484,7 +484,7 @@ function shareStatusBadge(s: SkillShareItem): { label: string; tone: 'warning' |
   border-radius: var(--ds-radius-sm);
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   text-align: left;
 }
 .ss-user:hover {
@@ -496,7 +496,7 @@ function shareStatusBadge(s: SkillShareItem): { label: string; tone: 'warning' |
 }
 .ss-user-knox {
   color: var(--ds-color-text-muted);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .ss-chips {
   display: flex;
@@ -512,9 +512,9 @@ function shareStatusBadge(s: SkillShareItem): { label: string; tone: 'warning' |
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .ss-chip-remove {
   display: inline-flex;
@@ -540,8 +540,8 @@ function shareStatusBadge(s: SkillShareItem): { label: string; tone: 'warning' |
 }
 .ss-current-title {
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-body);
+  font-weight: var(--ds-text-weight-semibold);
 }
 .ss-confirm-text {
   color: var(--ds-color-text-primary);

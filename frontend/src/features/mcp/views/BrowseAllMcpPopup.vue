@@ -469,7 +469,7 @@ const columns = computed(() => [
   gap: var(--ds-space-4);
 }
 .bm :deep(.p-tablist > button) {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   min-height: 34px;
   padding: 0 0 var(--ds-space-2);
 }
@@ -482,12 +482,12 @@ const columns = computed(() => [
    component, out of reach of plain scoped selectors.
    v1.40: search box lives inside the Approved tab panel. */
 .bm .p-field {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .bm .p-field :deep(.p-input-wrap),
 .bm .p-field :deep(.p-input-wrap input) {
   min-height: 34px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .bm-grid {
   /* Row click = select (whole row is a target). */
@@ -534,14 +534,14 @@ const columns = computed(() => [
   white-space: nowrap;
 }
 .bm-rating {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-secondary);
 }
 .bm-norating {
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .bm-selected-tag {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   padding: 1px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
@@ -550,7 +550,7 @@ const columns = computed(() => [
 }
 .bm-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 /* 2026-11-05: multi-select draft chips (Cowork pattern) */
 .bm-selected {
@@ -560,7 +560,7 @@ const columns = computed(() => [
   border-top: 1px solid var(--ds-color-border);
 }
 .bm-selected-label {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--ds-color-text-muted);
@@ -579,9 +579,9 @@ const columns = computed(() => [
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .bm-chip-remove {
   display: inline-flex;
@@ -615,6 +615,7 @@ const columns = computed(() => [
   padding: 0;
   cursor: pointer;
   font: inherit;
+  font-weight: var(--ds-text-weight-medium);
   font-size: inherit;
   color: var(--ds-color-text-primary);
 }
@@ -631,13 +632,13 @@ const columns = computed(() => [
   padding: var(--ds-space-1) var(--ds-space-2);
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-accent);
   border-radius: var(--ds-radius-sm);
 }
 @media (hover: hover) {
   .bm-show-more:hover {
-    background: rgb(94 106 210 / .12);
+    background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
   }
 }
 </style>

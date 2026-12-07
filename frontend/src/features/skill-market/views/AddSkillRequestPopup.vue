@@ -400,7 +400,7 @@ function confirmDiscard() {
   min-width: 0;
 }
 .add-count {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
   white-space: nowrap;
 }
@@ -417,7 +417,7 @@ function confirmDiscard() {
 }
 .add-suggest-title {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   overflow-wrap: anywhere;
 }
 .add-suggest-list {
@@ -433,16 +433,16 @@ function confirmDiscard() {
 }
 .add-suggest-meta {
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .add-suggest-hint {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
 }
 .add-suggest-loading {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
 }
 .add-field {
@@ -450,8 +450,8 @@ function confirmDiscard() {
   gap: var(--ds-space-2);
 }
 .add-attach-hint {
-  font-weight: 400;
-  font-size: 12px;
+  font-weight: var(--ds-text-weight-regular);
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 .add-attach-drop {
@@ -469,11 +469,11 @@ function confirmDiscard() {
   transition: all var(--ds-duration-fast) var(--ds-ease);
 }
 .add-attach-drop svg {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-icon);
 }
 .add-attach-drop small {
   color: var(--ds-color-text-muted);
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
 }
 @media (hover: hover) {
   .add-attach-drop:hover {
@@ -486,7 +486,7 @@ function confirmDiscard() {
 }
 .add-attach-drop.is-dragover {
   border-color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .08);
+  background: color-mix(in srgb, var(--ds-color-accent) 8%, transparent);
 }
 .add-attach-files {
   display: grid;
@@ -500,7 +500,7 @@ function confirmDiscard() {
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
   background: var(--ds-input-background);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .add-attach-file-name {
   flex: 1;
@@ -510,7 +510,7 @@ function confirmDiscard() {
   white-space: nowrap;
 }
 .add-attach-file-size {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   font-family: var(--ds-font-mono);
   flex-shrink: 0;
@@ -548,16 +548,16 @@ function confirmDiscard() {
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .add-tag-remove {
   border: none;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1;
   padding: 0;
 }

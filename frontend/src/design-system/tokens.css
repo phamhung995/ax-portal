@@ -22,13 +22,8 @@
   --ds-color-surface-2: #171819;
   --ds-color-surface-3: #1c1c1d;
   --ds-color-surface-4: #212224;
-  --ds-color-indigo-700: #5e6ad2;
-  --ds-color-cyan-400: #5e6ad2;
-  --ds-color-teal-400: #5e6ad2;
-  --ds-color-violet-400: #828fff; /* spec primary-hover; kept name for compat, no second hue */
-  --ds-color-mint-300: #27a644;
-  --ds-color-rose-300: #e5534b;
-  --ds-color-amber-300: #e5a100;
+  /* Alias màu trá hình (cyan/teal/violet/mint/rose/amber) đã xoá 07/12/2026
+   * trong đợt hệ vai trò màu — chỉ còn màu ngữ nghĩa + token vai trò bên dưới. */
   --ds-space-1: 4px;
   --ds-space-2: 8px;
   --ds-space-3: 12px;
@@ -123,4 +118,41 @@
   --ds-list-item-background: transparent;
   --ds-list-item-hover-accent: rgb(255 255 255 / .04);
   --ds-list-item-border: var(--ds-color-accent);
+  /* ── Hệ vai trò chữ + màu (07/12/2026, user duyệt) ──────────────────────
+   * Mỗi vai trò một cỡ/weight/màu/line-height duy nhất trên mọi màn.
+   * Thang cỡ: 11/12/13/14/16/20/28 — cấm 15/17/18/21/22/24/30 và cỡ lẻ .5.
+   * Màu: indigo chỉ là "bấm được hoặc đang chọn" (hover/focus/active/link
+   * hành động); tên mục/tiêu đề/số liệu/icon trang trí dùng thang đơn sắc. */
+  --ds-text-size-eyebrow: 11px;
+  --ds-text-size-caption: 12px;
+  --ds-text-size-dense: 13px;
+  --ds-text-size-body: 14px;
+  --ds-text-size-title-dialog: 16px;
+  --ds-text-size-title-page: 20px;
+  --ds-text-size-kpi: 28px;
+  --ds-text-weight-regular: 400;
+  --ds-text-weight-medium: 500;
+  --ds-text-weight-semibold: 600;
+  --ds-text-lh-title-page: 1.3;
+  --ds-text-lh-title-dialog: 1.35;
+  --ds-text-lh-title-section: 1.4;
+  --ds-text-lh-title-item: 1.4;
+  --ds-text-lh-body: 1.5;
+  --ds-text-lh-dense: 1.45;
+  --ds-text-lh-caption: 1.5;
+  --ds-text-lh-button: 1.2;
+  --ds-text-lh-kpi: 1.15;
+  /* Token vai trò màu */
+  --ds-color-title: var(--ds-color-text-primary);
+  --ds-color-item-name: var(--ds-color-text-primary);
+  --ds-color-link: var(--ds-color-accent);
+  --ds-color-stat: var(--ds-color-text-primary);
+  --ds-color-stat-sub: var(--ds-color-text-muted);
+  --ds-color-icon: var(--ds-color-text-muted);
+  --ds-color-rank: var(--ds-color-text-muted);
+  --ds-color-timeline-dot: var(--ds-color-text-muted);
+  --ds-color-badge-category: var(--ds-color-text-secondary);
+  --ds-color-badge-category-bg: rgb(255 255 255 / .06);
+  --ds-color-badge-category-border: var(--ds-color-border);
+  --ds-color-star: var(--ds-color-warning);
 }

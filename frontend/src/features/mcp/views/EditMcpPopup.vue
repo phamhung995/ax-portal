@@ -476,7 +476,7 @@ function confirmDiscard() {
   color: var(--ds-color-text-secondary);
 }
 .edt-count {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
   white-space: nowrap;
 }
@@ -507,16 +507,16 @@ function confirmDiscard() {
   padding: 2px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .edt-tag-remove {
   border: none;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1;
   padding: 0;
 }
@@ -556,7 +556,7 @@ function confirmDiscard() {
   cursor: pointer;
   color: var(--ds-color-danger);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .edt-file-drop {
   display: grid;
@@ -582,17 +582,17 @@ function confirmDiscard() {
 }
 .edt-file-meta {
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .edt-file-empty {
   margin: 0;
   color: var(--ds-color-text-secondary);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .edt-file-locked {
   margin: 0;
   color: var(--ds-color-text-muted);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .edt-confirm-text {
   color: var(--ds-color-text-primary);

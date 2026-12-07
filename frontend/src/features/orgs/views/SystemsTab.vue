@@ -554,10 +554,10 @@ onMounted(() => {
 }
 .grid-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .sys-status {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .sys-status .is-error {
@@ -587,18 +587,18 @@ onMounted(() => {
   flex-shrink: 0;
 }
 .sys-pagesize-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-secondary);
 }
 .sys-pagesize :deep(.p-combobox) {
   width: 84px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .sys-pagesize :deep(.p-input-wrap),
 .sys-pagesize :deep(.p-input-wrap) input {
   min-height: 30px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0 var(--ds-space-2);
 }
 .sys-import-body {
@@ -607,14 +607,14 @@ onMounted(() => {
 }
 .sys-import-ready {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .sys-import-summary {
   display: flex;
   gap: var(--ds-space-4);
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .sys-import-summary .is-error {
   color: var(--ds-color-danger);

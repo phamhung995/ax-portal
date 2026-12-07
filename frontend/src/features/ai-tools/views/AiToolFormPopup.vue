@@ -315,7 +315,7 @@ async function onSave() {
   padding: var(--ds-space-2) var(--ds-space-3);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
-  background: rgb(94 106 210 / .04);
+  background: color-mix(in srgb, var(--ds-color-accent) 4%, transparent);
   margin-bottom: var(--ds-space-2);
 }
 .atf-existing-file-name {
@@ -323,7 +323,7 @@ async function onSave() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-primary);
 }
 .atf-existing-file-remove {
@@ -331,7 +331,7 @@ async function onSave() {
   background: none;
   color: var(--ds-color-danger);
   border-radius: var(--ds-radius-sm);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 2px 10px;
   cursor: pointer;
   transition: background var(--ds-duration-fast), border-color var(--ds-duration-fast);
@@ -357,7 +357,7 @@ async function onSave() {
 .atf-tags:focus-within {
   border-color: var(--ds-color-accent);
   background: var(--ds-input-focus-background);
-  box-shadow: 0 0 0 3px rgb(94 106 210 / .10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .atf-tag {
   display: inline-flex;
@@ -366,16 +366,16 @@ async function onSave() {
   padding: 1px var(--ds-space-2);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  background: rgb(94 106 210 / .06);
+  background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .atf-tag-remove {
   border: none;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
   line-height: 1;
   padding: 0;
 }

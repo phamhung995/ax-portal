@@ -40,7 +40,7 @@ const rules = computed(() => [
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 .policy-item.is-ok {

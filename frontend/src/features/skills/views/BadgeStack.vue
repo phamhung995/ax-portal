@@ -10,7 +10,7 @@ const props = defineProps<{
   tone: 'category' | 'stage'
 }>()
 
-const toneMap = { category: 'neutral', stage: 'info' } as const
+const toneMap = { category: 'neutral', stage: 'neutral' } as const
 const shown = () => props.items.slice(0, 2)
 const extra = () => Math.max(0, props.items.length - 2)
 </script>
@@ -40,7 +40,7 @@ const extra = () => Math.max(0, props.items.length - 2)
 }
 .bs-more {
   color: var(--ds-color-text-muted);
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   cursor: default;
 }
 .bs-empty {

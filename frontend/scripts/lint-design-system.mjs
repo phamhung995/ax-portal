@@ -85,10 +85,41 @@ function walk(dir, out = []) {
   return out
 }
 
+// ── Hệ vai trò chữ + màu (07/12/2026) ─────────────────────────────────────
+// Chữ: thang cỡ duy nhất 11/12/13/14/16/20/28 qua token --ds-text-size-*
+// hoặc class vai trò .p-title-*/.p-body/.p-caption/...; cấm hard-code cỡ,
+// cỡ lẻ .5, font-family ngoài token, weight 700/800/bold (nhấn dùng 600).
+// Màu: indigo chỉ là "bấm được hoặc đang chọn"; cấm rgb/hex indigo thô và
+// alias trá hình ngoài tokens.css; cấm accent cho selector tên mục/tiêu đề/
+// số liệu ngoài hover/focus/active/selected; cấm success/warning trang trí
+// cho KPI/số liệu.
+// Ngoại lệ có lý do (không để sót ngầm):
+// - PrismColorPicker: preset là dữ liệu màu hex người dùng chọn, không phải
+//   màu giao diện — phải giữ hex để parse hue/saturation.
+// - PrismAvatar/PrismAvatarGroup: fontSize tỉ lệ theo kích thước avatar
+//   (chữ cái đầu tên), không phải vai trò chữ nội dung.
+// - .kpi-value--warning: số việc cần xử lý (chờ duyệt) chỉ vàng khi > 0,
+//   binding điều kiện trong HomeView — màu mang ý nghĩa, không trang trí.
+// - Sao đánh giá (.p-star-fill, .dtl-star, chart-kpi-star): vàng là quy ước sao.
+// - Delta tăng/giảm (.p-stat-delta--up/down): xanh/đỏ là hướng biến động, có nghĩa.
+const ROLE_EXCEPTIONS = new Set(['PrismAvatar.vue', 'PrismAvatarGroup.vue', 'PrismColorPicker.vue'])
+const ROLE_BANNED = [
+  ['hard-code font-size (dùng token --ds-text-size-* / class vai trò)', /font-size:\s*[\d.]+(px|em|rem)/],
+  ['hard-code font shorthand size (dùng token vai trò)', /\bfont:\s*(?:\d{3}\s+)?[\d.]+px/],
+  ['hard-code font-family (dùng --ds-font-sans/mono)', /font-family:(?!\s*(var\(|inherit))/],
+  ['weight 700/800/bold (nhấn dùng 600 qua token)', /font-weight:\s*(700|800|bold)\b|\bfont:\s*(700|800|bold)\s/],
+  ['raw indigo rgb (dùng --ds-color-accent / color-mix)', /rgb\(94[\s,]+106[\s,]+210|rgba\(94,/],
+  ['raw indigo hex (dùng --ds-color-accent)', /#5e6ad2/i],
+  ['alias màu trá hình (dùng màu ngữ nghĩa/vai trò)', /--ds-color-(cyan|teal|violet|mint|rose|amber|indigo)-\d+/],
+  ['inline fontSize px (dùng class vai trò)', /fontSize:\s*['"`]?[\d.]+px/],
+]
+
 let violations = 0
 for (const file of walk(SRC)) {
-  if (SKIP_FILES.has(file.split('/').pop())) continue
-  const lines = readFileSync(file, 'utf8').split('\n')
+  const base = file.split('/').pop()
+  if (SKIP_FILES.has(base)) continue
+  const content = readFileSync(file, 'utf8')
+  const lines = content.split('\n')
   lines.forEach((line, i) => {
     for (const [label, re] of BANNED) {
       if (re.test(line)) {
@@ -96,7 +127,34 @@ for (const file of walk(SRC)) {
         violations++
       }
     }
+    if (base !== 'tokens.css' && !ROLE_EXCEPTIONS.has(base)) {
+      for (const [label, re] of ROLE_BANNED) {
+        if (re.test(line)) {
+          console.error(`${relative(process.cwd(), file)}:${i + 1}: ${label}`)
+          violations++
+        }
+      }
+    }
   })
+  // Accent/saturated colour by selector role (rule-level, not line-level).
+  if (base !== 'tokens.css') {
+    for (const m of content.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const selector = m[1].trim().split('\n').pop().trim()
+      const body = m[2]
+      const interactive = /hover|focus|active|selected|is-on|checked|link|subscribed|voted|liked|own|today|current|dragover/i.test(selector)
+      if (!interactive && /color:\s*var\(--ds-color-accent\)/.test(body)
+          && /(name|title|rating|kpi|stat|rank)/i.test(selector)) {
+        console.error(`${relative(process.cwd(), file)}: accent cho tên/tiêu đề/số liệu ngoài trạng thái tương tác — ${selector}`)
+        violations++
+      }
+      if (/color:\s*var\(--ds-color-(success|warning)\)/.test(body)
+          && /(kpi|stat-value|stat-number)/i.test(selector)
+          && !/kpi-value--warning|star/i.test(selector)) {
+        console.error(`${relative(process.cwd(), file)}: màu bão hoà trang trí cho KPI/số liệu — ${selector}`)
+        violations++
+      }
+    }
+  }
 }
 
 if (violations > 0) {

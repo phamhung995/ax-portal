@@ -221,13 +221,13 @@ const columns = computed(() => [
 }
 .bu-file {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 .bu-counts {
   display: flex;
   gap: var(--ds-space-5);
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .bu-counts .is-success {
   color: var(--ds-color-success);

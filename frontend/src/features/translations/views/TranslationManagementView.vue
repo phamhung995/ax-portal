@@ -390,7 +390,7 @@ onMounted(load)
   border: none;
   background: none;
   outline: none;
-  font: 13px var(--ds-font-sans);
+  font: var(--ds-text-size-dense) var(--ds-font-sans);
   color: var(--ds-color-text-primary);
   padding: 8px 0;
 }
@@ -423,7 +423,7 @@ onMounted(load)
 }
 .tm-error-text {
   color: var(--ds-color-danger);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 .tm-key {
@@ -431,7 +431,7 @@ onMounted(load)
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   color: var(--ds-color-text-primary);
 }
 
@@ -446,7 +446,7 @@ onMounted(load)
   background: none;
   border-radius: var(--ds-radius-sm);
   padding: 4px 6px;
-  font: 13px var(--ds-font-sans);
+  font: var(--ds-text-size-dense) var(--ds-font-sans);
   color: var(--ds-color-text-primary);
   cursor: text;
 }
@@ -462,7 +462,7 @@ onMounted(load)
   border: 1px solid var(--ds-color-accent);
   border-radius: var(--ds-radius-sm);
   background: var(--ds-surface-base, transparent);
-  font: 13px var(--ds-font-sans);
+  font: var(--ds-text-size-dense) var(--ds-font-sans);
   color: var(--ds-color-text-primary);
   padding: 4px 6px;
   outline: none;
@@ -473,7 +473,7 @@ onMounted(load)
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   color: var(--ds-color-text-secondary);
 }
 
@@ -507,8 +507,8 @@ onMounted(load)
   flex-shrink: 0;
 }
 .tm-pagesize-label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-dense);
+  font-weight: var(--ds-text-weight-medium);
   color: var(--ds-color-text-secondary);
 }
 .tm-pagesize :deep(.p-field) {
@@ -519,12 +519,12 @@ onMounted(load)
 }
 .tm-pagesize :deep(.p-combobox) {
   width: 84px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
 }
 .tm-pagesize :deep(.p-input-wrap),
 .tm-pagesize :deep(.p-input-wrap) input {
   min-height: 30px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   padding: 0 var(--ds-space-2);
 }
 </style>

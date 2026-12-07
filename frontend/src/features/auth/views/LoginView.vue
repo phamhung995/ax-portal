@@ -97,15 +97,15 @@ async function onSubmit() {
 }
 .auth-brand {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--ds-text-size-title-page);
+  font-weight: var(--ds-text-weight-medium);
   letter-spacing: 0.12em;
   text-align: center;
 }
 .auth-subtitle {
   margin: -8px 0 0;
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-body);
 }
 .auth-links {
   display: flex;
@@ -115,7 +115,7 @@ async function onSubmit() {
 .auth-register {
   margin: 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 </style>

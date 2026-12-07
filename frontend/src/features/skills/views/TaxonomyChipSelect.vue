@@ -69,7 +69,7 @@ function toggle(optionId: number) {
   background: none;
   color: var(--ds-color-text-secondary);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   cursor: pointer;
   transition: border-color var(--ds-duration-fast) var(--ds-ease),
     color var(--ds-duration-fast) var(--ds-ease),
@@ -82,15 +82,15 @@ function toggle(optionId: number) {
 .tcs-chip--stage.is-active {
   border-color: var(--ds-color-accent);
   color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .1);
+  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .tcs-chip--category.is-active {
-  border-color: var(--ds-color-violet-400, #828fff);
-  color: var(--ds-color-violet-400, #828fff);
-  background: rgb(94 106 210 / .1);
+  border-color: var(--ds-color-accent-hover);
+  color: var(--ds-color-accent-hover);
+  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
 }
 .tcs-ph {
   color: var(--ds-color-text-muted);
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 </style>

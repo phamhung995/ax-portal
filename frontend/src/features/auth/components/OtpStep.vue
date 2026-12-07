@@ -91,7 +91,7 @@ onBeforeUnmount(stopTimer)
 }
 .otp-timer {
   margin: 0;
-  font: 13px var(--ds-font-mono);
+  font: var(--ds-text-size-dense) var(--ds-font-mono);
   color: var(--ds-color-text-secondary);
 }
 .otp-timer.is-expired {

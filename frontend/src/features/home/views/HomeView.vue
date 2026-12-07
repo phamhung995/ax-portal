@@ -162,7 +162,6 @@ async function loadNews() {
   }
 }
 
-const NEWS_DOT_TONES = ['accent', 'violet', 'success', 'warning', 'teal', 'rose']
 function openNews(item: AiNewsItem) {
   router.push({ path: '/ai-news', query: { news: String(item.newsId) } })
 }
@@ -172,7 +171,7 @@ type ChartPeriod = '1m' | '3m' | '6m' | '1y'
 type ChartDimension = 'group' | 'part'
 
 const CHART_PERIODS: ChartPeriod[] = ['1m', '3m', '6m', '1y']
-const CHART_COLORS = ['#5e6ad2', '#828fff', '#d0d6e0', '#8a8f98', '#62666d', '#5e6ad2', '#828fff', '#d0d6e0']
+const CHART_COLORS = ['var(--ds-color-accent)', 'var(--ds-color-accent-hover)', '#d0d6e0', '#8a8f98', '#62666d', 'var(--ds-color-accent)', 'var(--ds-color-accent-hover)', '#d0d6e0']
 
 const chartPeriod = ref<ChartPeriod>('1y')
 const chartDimension = ref<ChartDimension>('group')
@@ -736,7 +735,7 @@ onBeforeUnmount(() => {
           <!-- Greeting + inline quick actions (Home SRS §5.3/§5.4) -->
           <div class="greeting-row">
             <div class="greeting">
-              <h2 class="greeting-title">{{ t('home.hello', { name: auth.user?.userName ?? '' }) }}</h2>
+              <h1 class="greeting-title p-title-page">{{ t('home.hello', { name: auth.user?.userName ?? '' }) }}</h1>
               <p v-if="orgParts" class="greeting-meta">{{ orgParts }}</p>
             </div>
           </div>
@@ -787,27 +786,27 @@ onBeforeUnmount(() => {
             <template v-else-if="summary">
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me' })">
                 <span class="kpi-label">{{ t('home.kpi.mySkills') }}</span>
-                <span class="kpi-value kpi-value--accent">{{ summary.mySkills }}</span>
+                <span class="kpi-value">{{ summary.mySkills }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'APPROVED' })">
                 <span class="kpi-label">{{ t('home.kpi.published') }}</span>
-                <span class="kpi-value kpi-value--success">{{ summary.myPublished }}</span>
+                <span class="kpi-value">{{ summary.myPublished }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'PENDING_APPROVAL' })">
                 <span class="kpi-label">{{ t('home.kpi.pending') }}</span>
-                <span class="kpi-value kpi-value--warning">{{ summary.myPendingApproval }}</span>
+                <span class="kpi-value" :class="summary.myPendingApproval > 0 ? 'kpi-value--warning' : 'kpi-value--neutral'">{{ summary.myPendingApproval }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'APPROVED', sortBy: 'viewCount' })">
                 <span class="kpi-label">{{ t('home.kpi.totalViews') }}</span>
-                <span class="kpi-value kpi-value--violet">{{ summary.myTotalViews }}</span>
+                <span class="kpi-value">{{ summary.myTotalViews }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'APPROVED', sortBy: 'avgRating' })">
                 <span class="kpi-label">{{ t('home.kpi.avgRating') }}</span>
-                <span class="kpi-value kpi-value--sm" :class="hasRating ? 'kpi-value--amber' : 'kpi-value--neutral'">{{ ratingDisplay }}</span>
+                <span class="kpi-value kpi-value--sm" :class="hasRating ? '' : 'kpi-value--neutral'">{{ ratingDisplay }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ subscribed: '1' })">
                 <span class="kpi-label">{{ t('home.kpi.subscribed') }}</span>
-                <span class="kpi-value kpi-value--teal">{{ summary.subscribedSkills }}</span>
+                <span class="kpi-value">{{ summary.subscribedSkills }}</span>
               </button>
             </template>
           </section>
@@ -838,7 +837,7 @@ onBeforeUnmount(() => {
                   <li v-for="(s, i) in community.hot" :key="s.skillId">
                     <button type="button" class="skill-row" @click="openSkill(s)">
                       <span class="row-main">
-                        <span class="skill-rank">{{ i + 1 }}</span>
+                        <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
                         <span class="skill-name" :title="s.skillName">{{ s.skillName }}</span>
                       </span>
                       <span v-if="s.categories.length || s.stages.length" class="skill-tags">
@@ -869,7 +868,7 @@ onBeforeUnmount(() => {
                   <li v-for="(s, i) in community.trending" :key="s.skillId">
                     <button type="button" class="skill-row" @click="openSkill(s)">
                       <span class="row-main">
-                        <span class="skill-rank">{{ i + 1 }}</span>
+                        <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
                         <span class="skill-name" :title="s.skillName">{{ s.skillName }}</span>
                       </span>
                       <span v-if="s.categories.length || s.stages.length" class="skill-tags">
@@ -906,7 +905,7 @@ onBeforeUnmount(() => {
                   <li v-for="(s, i) in community.new" :key="s.skillId">
                     <button type="button" class="skill-row" @click="openSkill(s)">
                       <span class="row-main">
-                        <span class="skill-rank">{{ i + 1 }}</span>
+                        <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
                         <span class="skill-name" :title="s.skillName">{{ s.skillName }}</span>
                       </span>
                       <span v-if="s.categories.length || s.stages.length" class="skill-tags">
@@ -958,7 +957,7 @@ onBeforeUnmount(() => {
                 <li v-for="(r, i) in requests" :key="r.id">
                   <button type="button" class="skill-row" @click="openRequest(r)">
                     <span class="row-main">
-                      <span class="skill-rank">{{ i + 1 }}</span>
+                      <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
                       <span class="skill-name" :title="r.title">{{ r.title }}</span>
                     </span>
                     <span class="row-meta">
@@ -1001,7 +1000,6 @@ onBeforeUnmount(() => {
                   v-for="(n, idx) in news"
                   :key="n.newsId"
                   class="home-ainews-item"
-                  :class="`home-ainews--${NEWS_DOT_TONES[idx % NEWS_DOT_TONES.length]}`"
                 >
                   <span class="home-ainews-dot" aria-hidden="true"></span>
                   <div class="home-ainews-body">
@@ -1113,7 +1111,7 @@ onBeforeUnmount(() => {
   gap: 10px;
 }
 .chart-filter-label {
-  font-size: 12px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-muted);
   text-transform: uppercase;
   letter-spacing: .4px;
@@ -1127,7 +1125,7 @@ onBeforeUnmount(() => {
 }
 .chart-filter-bar .seg button {
   padding: 6px 14px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   font-family: inherit;
   background: transparent;
   color: var(--ds-color-text-secondary);
@@ -1135,9 +1133,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .chart-filter-bar .seg button.active {
-  background: rgb(94 106 210 / .15);
+  background: color-mix(in srgb, var(--ds-color-accent) 15%, transparent);
   color: var(--ds-color-accent);
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 .chart-filter-bar .seg button:disabled {
   opacity: .5;
@@ -1155,7 +1153,7 @@ onBeforeUnmount(() => {
   gap: 10px;
 }
 .chart-group-combo :deep(label) {
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   text-transform: uppercase;
   letter-spacing: .4px;
@@ -1166,7 +1164,7 @@ onBeforeUnmount(() => {
 }
 .chart-group-combo :deep(.p-input-wrap input) {
   min-height: 30px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .chart-group-combo :deep(.p-combobox-caret) {
   width: 24px;
@@ -1195,23 +1193,27 @@ onBeforeUnmount(() => {
   gap: 4px;
 }
 .chart-kpi-label {
-  font-size: 11px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
   text-transform: uppercase;
   letter-spacing: .4px;
 }
 .chart-kpi-value {
-  font-size: 22px;
-  font-weight: 700;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-size-kpi);
+  font-weight: var(--ds-text-weight-medium);
+  line-height: var(--ds-text-lh-kpi);
+  color: var(--ds-color-stat);
   font-variant-numeric: tabular-nums;
 }
 .chart-kpi-star {
   margin-left: 4px;
-  font-size: 16px;
+  font-size: var(--ds-text-size-title-dialog);
   color: var(--ds-color-warning);
 }
 .chart-kpi-sub {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
 }
 /* 4 mini bar charts */
@@ -1228,11 +1230,11 @@ onBeforeUnmount(() => {
 }
 .chart-mini-card :deep(h3) {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--ds-text-size-body);
 }
 .chart-mini-suffix {
-  font-size: 12px;
-  font-weight: 400;
+  font-size: var(--ds-text-size-caption);
+  font-weight: var(--ds-text-weight-regular);
   color: var(--ds-color-text-muted);
 }
 /* App-level column chart (PrismBarChart cannot truncate x-axis labels):
@@ -1256,8 +1258,8 @@ onBeforeUnmount(() => {
   gap: 4px;
 }
 .mini-col-value {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-semibold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1280,9 +1282,9 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-secondary);
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
 }
 /* Radar grid */
 .chart-radar-frame {
@@ -1290,7 +1292,7 @@ onBeforeUnmount(() => {
 }
 .chart-radar-frame :deep(h3) {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--ds-text-size-title-dialog);
 }
 /* 3 radars per row; an odd last row is centered; cells in the same row
    stretch to equal height (flex default align-items: stretch). */
@@ -1326,9 +1328,9 @@ onBeforeUnmount(() => {
   margin-left: -24%;
 }
 .chart-radar-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ds-color-text);
+  font-size: var(--ds-text-size-title-dialog);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-text-primary);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1351,7 +1353,7 @@ onBeforeUnmount(() => {
   grid-template-columns: 1fr 64px;
   gap: 6px;
   align-items: center;
-  font-size: 10px;
+  font-size: var(--ds-text-size-eyebrow);
   margin-bottom: 4px;
 }
 .radar-mrow .radar-ml {
@@ -1361,7 +1363,7 @@ onBeforeUnmount(() => {
   text-overflow: ellipsis;
 }
 .radar-mrow .radar-mv {
-  font-weight: 600;
+  font-weight: var(--ds-text-weight-semibold);
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1422,13 +1424,10 @@ onBeforeUnmount(() => {
 }
 .greeting-title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ds-color-text-primary);
 }
 .greeting-meta {
   margin: 2px 0 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 
@@ -1436,7 +1435,7 @@ onBeforeUnmount(() => {
   /* compact single-line alert (Home SRS §5.5) */
   padding: 5px 12px;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   margin-bottom: 10px;
   align-items: center;
 }
@@ -1450,12 +1449,12 @@ onBeforeUnmount(() => {
   gap: 12px;
 }
 .compact-banner :deep(strong) {
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 .compact-banner :deep(.p-button) {
   min-height: 28px;
   padding: 4px 12px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
 }
 
 /* KPI region — 6 cards, one row (Home SRS §5.6 rule 7) */
@@ -1488,22 +1487,21 @@ onBeforeUnmount(() => {
   box-shadow: var(--ds-shadow-card);
 }
 .kpi-label {
-  font-size: 12px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-size-eyebrow);
+  font-weight: var(--ds-text-weight-medium);
+  letter-spacing: var(--ds-tracking-eyebrow);
+  text-transform: uppercase;
   color: var(--ds-color-text-muted);
 }
 .kpi-value {
-  font: 700 18px var(--ds-font-mono);
-  color: var(--ds-color-text-primary);
+  font: var(--ds-text-weight-medium) var(--ds-text-size-kpi)/var(--ds-text-lh-kpi) var(--ds-font-mono);
+  color: var(--ds-color-stat);
 }
 .kpi-value--sm {
-  font-size: 16px;
+  font-size: var(--ds-text-size-title-dialog);
 }
-.kpi-value--accent { color: var(--ds-color-accent); }
-.kpi-value--success { color: var(--ds-color-success); }
 .kpi-value--warning { color: var(--ds-color-warning); }
-.kpi-value--violet { color: var(--ds-color-violet-400); }
-.kpi-value--amber { color: var(--ds-color-amber-300); }
-.kpi-value--teal { color: var(--ds-color-teal-400); }
 .kpi-value--neutral { color: var(--ds-color-text-muted); }
 
 .region-error {
@@ -1517,7 +1515,7 @@ onBeforeUnmount(() => {
 }
 .region-error p {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
 }
 
@@ -1547,15 +1545,18 @@ onBeforeUnmount(() => {
 }
 .community-card :deep(h3) {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--ds-text-size-body);
+  font-weight: var(--ds-text-weight-semibold);
+  line-height: var(--ds-text-lh-title-section);
+  color: var(--ds-color-title);
 }
 .card-title-icon {
   vertical-align: -2px;
   margin-right: 6px;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-icon);
 }
 .card-sub {
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   color: var(--ds-color-text-muted);
   white-space: nowrap;
 }
@@ -1581,7 +1582,7 @@ onBeforeUnmount(() => {
 }
 @media (hover: hover) {
   .skill-row:hover {
-    background: rgb(94 106 210 / .045);
+    background: color-mix(in srgb, var(--ds-color-accent) 4.5%, transparent);
   }
 }
 .skill-row .row-main {
@@ -1590,9 +1591,9 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 .skill-row .row-main .skill-name {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--ds-color-accent);
+  font-weight: var(--ds-text-weight-medium);
+  font-size: var(--ds-text-size-body);
+  color: var(--ds-color-item-name);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1603,7 +1604,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   margin-left: 28px;
   flex-wrap: wrap;
@@ -1616,11 +1617,13 @@ onBeforeUnmount(() => {
   height: 20px;
   border-radius: 6px;
   flex-shrink: 0;
-  font: 700 12px var(--ds-font-mono);
-  color: var(--ds-color-accent);
-  background: rgb(94 106 210 / .1);
-  border: 1px solid rgb(94 106 210 / .25);
+  font: var(--ds-text-weight-medium) var(--ds-text-size-caption) var(--ds-font-mono);
+  color: var(--ds-color-rank);
 }
+.skill-rank.is-top {
+  color: var(--ds-color-text-primary);
+}
+@media (hover: hover) { .skill-row:hover .skill-name { color: var(--ds-color-link); text-decoration: underline; } }
 .skill-name {
   flex: 1;
   min-width: 0;
@@ -1634,7 +1637,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 /* Category / stage chips under the skill name (compact, max 2 each). */
@@ -1651,7 +1654,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   padding: 1px 7px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: var(--ds-text-size-eyebrow);
   line-height: 16px;
   color: var(--ds-color-text-secondary);
   background: rgb(154 157 166 / .08);
@@ -1702,6 +1705,7 @@ onBeforeUnmount(() => {
 }
 .home-ainews-item::after {
   content: '';
+  background: var(--ds-color-timeline-dot);
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -1718,18 +1722,6 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
 }
-.home-ainews--accent .home-ainews-dot { border-color: var(--ds-color-accent); box-shadow: none; }
-.home-ainews--accent::after { background: var(--ds-color-accent); }
-.home-ainews--violet .home-ainews-dot { border-color: var(--ds-color-violet-400); box-shadow: none; }
-.home-ainews--violet::after { background: var(--ds-color-violet-400); }
-.home-ainews--success .home-ainews-dot { border-color: var(--ds-color-success); box-shadow: none; }
-.home-ainews--success::after { background: var(--ds-color-success); }
-.home-ainews--warning .home-ainews-dot { border-color: var(--ds-color-warning); box-shadow: none; }
-.home-ainews--warning::after { background: var(--ds-color-warning); }
-.home-ainews--teal .home-ainews-dot { border-color: var(--ds-color-teal-400); box-shadow: none; }
-.home-ainews--teal::after { background: var(--ds-color-teal-400); }
-.home-ainews--rose .home-ainews-dot { border-color: var(--ds-color-rose-300); box-shadow: none; }
-.home-ainews--rose::after { background: var(--ds-color-rose-300); }
 .home-ainews-body {
   min-width: 0;
 }
@@ -1740,8 +1732,8 @@ onBeforeUnmount(() => {
   padding: 0;
   border: none;
   background: none;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--ds-text-size-body);
+  font-weight: var(--ds-text-weight-medium);
   font-family: inherit;
   color: var(--ds-color-text-primary);
   cursor: pointer;
@@ -1760,7 +1752,7 @@ onBeforeUnmount(() => {
 }
 .home-ainews-desc {
   margin: 3px 0 0;
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
   line-height: 1.4;
   overflow: hidden;
@@ -1768,7 +1760,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .skill-date {
-  font: 11px var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
   flex-shrink: 0;
 }
@@ -1776,7 +1768,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font: 12px var(--ds-font-mono);
+  font: var(--ds-text-size-caption) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
   flex-shrink: 0;
 }
@@ -1807,13 +1799,13 @@ onBeforeUnmount(() => {
 }
 .bottom-card :deep(h3) {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--ds-text-size-title-dialog);
 }
 .view-all-link {
   border: none;
   background: none;
   color: var(--ds-color-accent);
-  font-size: 12px;
+  font-size: var(--ds-text-size-caption);
   cursor: pointer;
 }
 .view-all-link:hover {
@@ -1845,12 +1837,12 @@ onBeforeUnmount(() => {
 }
 .home-chart-group-panel .p-combobox-list li {
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   border-radius: var(--ds-radius-sm);
 }
 .home-chart-group-panel .p-combobox-empty {
   padding: 8px 10px;
-  font-size: 13px;
+  font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-muted);
 }
 </style>
