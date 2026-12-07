@@ -127,9 +127,12 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-dialog-description { margin: 0 0 var(--ds-space-6); color: var(--ds-color-text-secondary); line-height: 1.6; font-size: var(--ds-text-size-body); }
 .p-dialog-body { display: grid; gap: var(--ds-space-5); }
 .p-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-2); margin-top: var(--ds-space-6); padding-top: var(--ds-space-5); border-top: 1px solid var(--ds-color-border); }
-.p-dialog.p-drawer--right, .p-dialog.p-drawer--left { height: 100dvh; max-height: 100dvh; border-radius: 0; width: min(420px, calc(100vw - 16px)); }
-.p-drawer--right { margin: 0 0 0 auto; border-top: 0; border-right: 0; border-bottom: 0; }
-.p-drawer--left { margin: 0 auto 0 0; border-top: 0; border-left: 0; border-bottom: 0; }
+/* Drawer là panel NỔI như card nội dung chính: lề 8px quanh, bo góc xl
+   16px, viền hairline đủ bốn cạnh, bóng mềm — không dán phẳng vào mép
+   màn hình (user chốt 07/12/2026). */
+.p-dialog.p-drawer--right, .p-dialog.p-drawer--left { height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); border-radius: var(--ds-radius-xl); width: min(420px, calc(100vw - 24px)); }
+.p-drawer--right { margin: 8px 8px 8px auto; }
+.p-drawer--left { margin: 8px auto 8px 8px; }
 /* Drawer trượt từ cạnh của nó (không fade/scale như dialog giữa màn) */
 .p-drawer--right[open] { animation: p-drawer-in-right var(--ds-duration-normal) var(--ds-ease); }
 .p-drawer--left[open] { animation: p-drawer-in-left var(--ds-duration-normal) var(--ds-ease); }

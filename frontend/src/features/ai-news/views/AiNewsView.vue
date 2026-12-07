@@ -1188,9 +1188,10 @@ onBeforeUnmount(() => {
      vào <dialog>. Class `ainews-comments-drawer` được forward lên <dialog>
      (PrismDrawer/PrismDialog nhận prop `class`). -->
 <style>
-/* FR-22: comment sidebar — rộng hơn drawer mặc định (420px → 768px) */
+/* FR-22: comment sidebar — rộng hơn drawer mặc định (420px → 768px);
+   trừ lề nổi 8px + khoảng backdrop tối thiểu phía trái. */
 .ainews-comments-drawer {
-  width: min(768px, calc(100vw - 16px));
+  width: min(768px, calc(100vw - 24px));
 }
 /* Flex column layout ONLY when the dialog is open — without [open],
    display:flex would override the UA's display:none for closed <dialog>,
