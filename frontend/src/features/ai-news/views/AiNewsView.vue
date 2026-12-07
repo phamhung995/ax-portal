@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Calendar, ChevronDown, ChevronLeft, ChevronUp, Eye, Heart, Mail, MessageCircle, Search, Upload } from 'lucide-vue-next'
+import { Calendar, ChevronDown, ChevronLeft, ChevronUp, Eye, Heart, Mail, MessageCircle, Search, Upload, X } from 'lucide-vue-next'
 import PrismAlert from '@/design-system/components/PrismAlert.vue'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismCard from '@/design-system/components/PrismCard.vue'
 import PrismDatePicker from '@/design-system/components/PrismDatePicker.vue'
-import PrismDrawer from '@/design-system/components/PrismDrawer.vue'
 import PrismEmptyState from '@/design-system/components/PrismEmptyState.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismSkeleton from '@/design-system/components/PrismSkeleton.vue'
@@ -357,6 +356,25 @@ const {
   dispose: disposeComments,
 } = useAiNewsComments(selectedId)
 
+// Khung chat nằm TRONG card AI News (07/12/2026): tính năng chỉ thuộc tab
+// này nên panel nổi trong thẻ bao quanh tab, không phủ toàn màn hình.
+// Mở: focus nút đóng; đóng: trả focus về nút mở; Escape đóng panel.
+const openCommentsBtn = ref<HTMLButtonElement | null>(null)
+const chatCloseBtn = ref<HTMLButtonElement | null>(null)
+function onChatEscape(event: KeyboardEvent) {
+  if (event.key === 'Escape') commentsDrawerOpen.value = false
+}
+watch(commentsDrawerOpen, async (open) => {
+  if (open) {
+    document.addEventListener('keydown', onChatEscape)
+    await nextTick()
+    chatCloseBtn.value?.focus()
+  } else {
+    document.removeEventListener('keydown', onChatEscape)
+    openCommentsBtn.value?.focus()
+  }
+})
+
 // FR-07: links inside the email body open in a new tab (target=_blank rel=noopener).
 function onBodyLinkClick(event: MouseEvent) {
   const anchor = (event.target as HTMLElement).closest('a')
@@ -615,6 +633,7 @@ onBeforeUnmount(() => {
           </h3>
           <!-- FR-22: open the comment sidebar (right drawer) -->
           <button
+            ref="openCommentsBtn"
             type="button"
             class="ainews-open-comments"
             :aria-label="t('aiNews.openComments')"
@@ -702,16 +721,42 @@ onBeforeUnmount(() => {
       </PrismCard>
     </div>
 
-    <!-- FR-22: comment sidebar (right drawer) — shares state with the block
-         under the body, so both stay in sync. -->
-    <PrismDrawer
-      v-model="commentsDrawerOpen"
-      placement="right"
-      dialog-class="ainews-comments-drawer"
-      :title="t('aiNews.commentCount', { n: commentCount })"
-    >
+    <!-- FR-22: khung chat — panel nổi TRONG card AI News (bo góc xl, lề
+         theo padding card), chia sẻ state với khối bình luận dưới body.
+         Scrim chỉ phủ trong card; bấm scrim/Escape/nút đóng để đóng. -->
+    <Transition name="ainews-chat-scrim">
+      <div
+        v-if="commentsDrawerOpen"
+        class="ainews-chat-scrim"
+        aria-hidden="true"
+        @click="commentsDrawerOpen = false"
+      ></div>
+    </Transition>
+    <Transition name="ainews-chat-panel">
+      <aside
+        v-if="commentsDrawerOpen"
+        class="ainews-chat-panel"
+        role="dialog"
+        aria-modal="false"
+        :aria-label="t('aiNews.commentCount', { n: commentCount })"
+      >
+        <header class="ainews-chat-header">
+          <h2 class="p-title-dialog ainews-chat-title">
+            {{ t('aiNews.commentCount', { n: commentCount }) }}
+          </h2>
+          <button
+            ref="chatCloseBtn"
+            type="button"
+            class="p-icon-button ainews-chat-close"
+            :aria-label="t('app.common.close')"
+            @click="commentsDrawerOpen = false"
+          >
+            <X :size="18" aria-hidden="true" />
+          </button>
+        </header>
+        <div class="ainews-chat-body">
       <AiNewsComments
-        v-if="commentsDrawerOpen && selectedId != null && detail && (detailState === 'ok' || detailState === 'empty')"
+        v-if="selectedId != null && detail && (detailState === 'ok' || detailState === 'empty')"
         v-model:comment-text="commentText"
         v-model:reply-to="replyTo"
         v-model:reply-text="replyText"
@@ -732,12 +777,15 @@ onBeforeUnmount(() => {
         @delete="onDelete"
         @like="onLike"
       />
-    </PrismDrawer>
+        </div>
+      </aside>
+    </Transition>
   </div>
 </template>
 
 <style scoped>
 .ainews {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-4);
@@ -1182,43 +1230,94 @@ onBeforeUnmount(() => {
 
 /* Scrollbar hai cột: tinh tế theo theme, khai tập trung ở main.css
    (trước đây ẩn scrollbar ở cả list/detail). */
-</style>
 
-<!-- Non-scoped: PrismDrawer teleport ra body nên scoped style không áp dụng
-     vào <dialog>. Class `ainews-comments-drawer` được forward lên <dialog>
-     (PrismDrawer/PrismDialog nhận prop `class`). -->
-<style>
-/* FR-22: comment sidebar — rộng hơn drawer mặc định (420px → 768px);
-   trừ lề nổi 8px + khoảng backdrop tối thiểu phía trái. */
-.ainews-comments-drawer {
-  width: min(768px, calc(100vw - 24px));
+/* ── Khung chat trong card (FR-22) ─────────────────────────────────────
+   Panel nổi trong thẻ bao quanh tab AI News: bo góc xl 16px, viền
+   hairline, bóng mềm, nền dialog token — cùng ngôn ngữ khối nổi của
+   card chính. Scrim chỉ phủ phần nội dung trong card. */
+.ainews-chat-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: var(--ds-dialog-scrim);
+  border-radius: var(--ds-radius-lg);
 }
-/* Flex column layout ONLY when the dialog is open — without [open],
-   display:flex would override the UA's display:none for closed <dialog>,
-   making the drawer visible even when commentsDrawerOpen is false. */
-.ainews-comments-drawer[open] {
+.ainews-chat-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  width: min(768px, calc(100% - 24px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: var(--ds-dialog-background);
+  border: 1px solid var(--ds-dialog-border);
+  border-radius: var(--ds-radius-xl);
+  box-shadow: var(--ds-shadow-panel);
 }
-/* Bỏ nhãn "PRISM / DRAWER" trong header của comment sidebar */
-.ainews-comments-drawer .p-eyebrow {
-  display: none;
-}
-/* Header cố định */
-.ainews-comments-drawer .p-dialog-header {
+.ainews-chat-header {
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4) var(--ds-space-6);
+  border-bottom: 1px solid var(--ds-color-border);
 }
-/* Body là scroll container duy nhất — override display:grid → block
-   (grid breaks position:sticky children). */
-.ainews-comments-drawer .p-dialog-body {
-  flex: 1 1 0;
+.ainews-chat-title {
+  margin: 0;
+}
+.ainews-chat-close {
+  width: 32px;
+  min-height: 32px;
+}
+.ainews-chat-body {
+  flex: 1;
   min-height: 0;
   overflow-y: auto;
-  display: block;
+  padding: var(--ds-space-4) var(--ds-space-6) var(--ds-space-6);
   scroll-behavior: smooth;
-  contain: layout paint;
   overscroll-behavior: contain;
-  /* Scrollbar tinh tế theo DS: khai ở main.css cùng các vùng cuộn khác. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-scrollbar-thumb) transparent;
+}
+.ainews-chat-body::-webkit-scrollbar {
+  width: var(--ds-scrollbar-size);
+  height: var(--ds-scrollbar-size);
+}
+.ainews-chat-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ainews-chat-body::-webkit-scrollbar-thumb {
+  background: var(--ds-scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.ainews-chat-body::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+/* Panel trượt từ cạnh phải của card; scrim mờ dần (motion DS) */
+.ainews-chat-panel-enter-active {
+  transition: transform var(--ds-duration-normal) var(--ds-ease), opacity var(--ds-duration-normal) var(--ds-ease);
+}
+.ainews-chat-panel-leave-active {
+  transition: transform var(--ds-duration-fast) var(--ds-ease), opacity var(--ds-duration-fast) var(--ds-ease);
+}
+.ainews-chat-panel-enter-from,
+.ainews-chat-panel-leave-to {
+  opacity: 0;
+  transform: translateX(32px);
+}
+.ainews-chat-scrim-enter-active,
+.ainews-chat-scrim-leave-active {
+  transition: opacity var(--ds-duration-normal) var(--ds-ease);
+}
+.ainews-chat-scrim-enter-from,
+.ainews-chat-scrim-leave-to {
+  opacity: 0;
 }
 </style>
