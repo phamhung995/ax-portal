@@ -171,7 +171,7 @@ type ChartPeriod = '1m' | '3m' | '6m' | '1y'
 type ChartDimension = 'group' | 'part'
 
 const CHART_PERIODS: ChartPeriod[] = ['1m', '3m', '6m', '1y']
-const CHART_COLORS = ['var(--ds-color-accent)', 'var(--ds-color-accent-hover)', '#d0d6e0', '#8a8f98', '#62666d', 'var(--ds-color-accent)', 'var(--ds-color-accent-hover)', '#d0d6e0']
+const CHART_COLORS = ['var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)', 'var(--ds-chart-4)', 'var(--ds-chart-5)', 'var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)']
 
 const chartPeriod = ref<ChartPeriod>('1y')
 const chartDimension = ref<ChartDimension>('group')
@@ -1049,8 +1049,13 @@ onBeforeUnmount(() => {
   height: 120px;
   max-height: 120px;
   z-index: 0;
+  /* Light mode (07/12/2026): banner robot giữ khung tối như "màn hình"
+     riêng ở cả hai theme (iframe tự vẽ nền tối), chỉ đóng khung bằng
+     viền + bóng token để không cắt gắt với card nội dung sáng. */
   border: 0;
-  background: #08090a;
+  border-bottom: 1px solid var(--ds-color-border);
+  box-shadow: var(--ds-shadow-panel);
+  background: var(--ds-banner-background);
   /* The height is set at runtime by syncBannerHeight() — without a
      transition the iframe jumps from the CSS fallback (180–230px) to the
      KPI-anchored height in one frame, and the robot visibly resizes
@@ -1182,7 +1187,7 @@ onBeforeUnmount(() => {
    border only — so the home banner stays clearly visible through them. */
 .chart-filter-bar,
 .chart-kpi {
-  background: rgb(255 255 255 / .05);
+  background: var(--ds-overlay-05);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: none;
@@ -1311,7 +1316,7 @@ onBeforeUnmount(() => {
   padding: 10px 12px;
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-md);
-  background: rgb(255 255 255 / .3);
+  background: var(--ds-color-surface-2);
 }
 /* Let the radar SVG fill the cell width and ZOOM it: the design-system
    viewBox is 2:1 (wide) to leave room for the left/right axis labels, so
@@ -1371,7 +1376,7 @@ onBeforeUnmount(() => {
 .radar-mtrack {
   grid-column: 1 / 3;
   height: 3px;
-  background: rgb(255 255 255 / .6);
+  background: color-mix(in srgb, var(--ds-color-text-muted) 35%, transparent);
   border-radius: 2px;
   overflow: hidden;
   margin-top: -1px;
@@ -1541,7 +1546,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 8px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgb(154 157 166 / .1);
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-color-text-muted) 10%, transparent);
 }
 .community-card :deep(h3) {
   margin: 0;
@@ -1572,7 +1577,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 12px 16px;
   border: none;
-  border-bottom: 1px solid rgb(154 157 166 / .07);
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-color-text-muted) 7%, transparent);
   background: none;
   cursor: pointer;
   text-align: left;
@@ -1657,18 +1662,18 @@ onBeforeUnmount(() => {
   font-size: var(--ds-text-size-eyebrow);
   line-height: 16px;
   color: var(--ds-color-text-secondary);
-  background: rgb(154 157 166 / .08);
-  border: 1px solid rgb(154 157 166 / .18);
+  background: color-mix(in srgb, var(--ds-color-text-muted) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ds-color-text-muted) 18%, transparent);
 }
 .skill-tag--cat {
   color: var(--ds-color-text-secondary);
-  background: rgb(154 157 166 / .08);
-  border-color: rgb(154 157 166 / .18);
+  background: color-mix(in srgb, var(--ds-color-text-muted) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ds-color-text-muted) 18%, transparent);
 }
 .skill-tag--stage {
   color: var(--ds-color-text-secondary);
-  background: rgb(154 157 166 / .08);
-  border-color: rgb(154 157 166 / .18);
+  background: color-mix(in srgb, var(--ds-color-text-muted) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ds-color-text-muted) 18%, transparent);
 }
 .skill-tag--more {
   color: var(--ds-color-text-muted);
@@ -1795,7 +1800,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 8px;
   padding: 14px 16px;
-  border-bottom: 1px solid rgb(154 157 166 / .1);
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-color-text-muted) 10%, transparent);
 }
 .bottom-card :deep(h3) {
   margin: 0;
@@ -1829,7 +1834,7 @@ onBeforeUnmount(() => {
   --ds-surface-blur: var(--ds-dialog-blur);
   border-color: var(--ds-color-border-strong);
   border-radius: var(--ds-radius-md);
-  box-shadow: 0 8px 28px rgb(0 0 0 / .45), var(--ds-shadow-glow);
+  box-shadow: 0 8px 28px var(--ds-scrim-45), var(--ds-shadow-glow);
 }
 .home-chart-group-panel .p-combobox-list {
   padding: 6px;

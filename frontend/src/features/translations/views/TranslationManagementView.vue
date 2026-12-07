@@ -461,7 +461,7 @@ onMounted(load)
   width: 100%;
   border: 1px solid var(--ds-color-accent);
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-surface-base, transparent);
+  background: var(--ds-input-background);
   font: var(--ds-text-size-dense) var(--ds-font-sans);
   color: var(--ds-color-text-primary);
   padding: 4px 6px;

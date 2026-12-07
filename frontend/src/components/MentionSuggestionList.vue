@@ -57,8 +57,8 @@ function select(index: number) {
   max-height: 220px;
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-bg-primary);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  background: var(--ds-dialog-background);
+  box-shadow: 0 6px 20px var(--ds-scrim-40);
   /* Ẩn thanh scroll nhưng vẫn scroll được (đồng bộ pattern .ainews-comments) */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE/Edge legacy */
@@ -73,7 +73,7 @@ function select(index: number) {
   cursor: pointer;
 }
 .mention-suggestion-item.is-selected {
-  background: var(--ds-color-accent-soft, rgba(56, 189, 248, 0.16));
+  background: var(--ds-color-accent-soft);
   color: var(--ds-color-accent);
 }
 .mention-suggestion-empty {

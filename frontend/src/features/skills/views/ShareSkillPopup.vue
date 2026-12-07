@@ -488,7 +488,7 @@ function shareStatusBadge(s: SkillShareItem): { label: string; tone: 'warning' |
   text-align: left;
 }
 .ss-user:hover {
-  background: var(--ds-color-bg-hover, rgba(128, 128, 128, 0.08));
+  background: var(--ds-overlay-08);
 }
 .ss-user.is-selected {
   border-color: var(--ds-color-accent);

@@ -56,7 +56,7 @@
   --ds-ease-out: cubic-bezier(.16, 1, .3, 1);
   /* Layers — 3-tier z-index:
    * 0 = background + sidebar (bậc mặt phẳng riêng #0c0d0e + viền phải trắng 7%)
-   * 10 = main content card (viền trắng 10%, bo 16px, bóng mềm)
+   * 10 = main content card (viền 8% theo theme, bo 16px, bóng mềm)
    * 50 = AI assistant floating panel (highest, no backdrop) */
   --ds-z-background: 0;
   --ds-z-sidebar: 0;
@@ -94,8 +94,13 @@
    * (card chính, dialog, panel nổi, toast). --ds-shadow-card giữ none vì
    * nhiều component dùng nó làm placeholder "không bóng". */
   --ds-shadow-card: none;
-  --ds-shadow-main: inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 64px rgba(0, 0, 0, .45);
+  /* 07/12/2026 (đợt light mode): bóng card chính hạ .45 → .35 và viền card
+   * chính .10 → .08 (token --ds-color-main-border) — user phản ánh phân
+   * tầng GNB/sidebar/nội dung ở dark cũng chia cắt gắt; thang sáng vốn đã
+   * nhỏ (canvas→sidebar 1.02, canvas→main 1.12) nên chỉ làm mềm viền/bóng. */
+  --ds-shadow-main: inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 64px rgba(0, 0, 0, .35);
   --ds-shadow-panel: inset 0 1px 0 rgba(255, 255, 255, .05), 0 16px 48px rgba(0, 0, 0, .5);
+  --ds-shadow-paper: 0 8px 24px rgb(0 0 0 / .35);
   --ds-shadow-glass: var(--ds-shadow-card);
   --ds-shadow-glow: none;
   --ds-focus-ring: 2px solid var(--ds-color-accent);
@@ -155,4 +160,159 @@
   --ds-color-badge-category-bg: rgb(255 255 255 / .06);
   --ds-color-badge-category-border: var(--ds-color-border);
   --ds-color-star: var(--ds-color-warning);
+  /* ── Phân tầng vùng + overlay theo theme (07/12/2026, đợt light mode) ────
+   * GNB/header, sidebar, card nội dung tách bằng bậc mặt phẳng nhỏ +
+   * hairline + bóng mềm ở CẢ hai theme; mọi giá trị ghi cứng cũ trong
+   * AppShell/components.css/view đã chuyển về các token này.
+   * Overlay = lớp phủ đơn sắc theo theme (dark: trắng alpha, light: đen
+   * alpha cùng %) cho hover/active/nền phụ/viền phụ — cấm ghi trắng/đen
+   * alpha trực tiếp ngoài file này (lint gác). Scrim = đen alpha cho
+   * backdrop + bóng đổ (light nhẹ hơn nhiều). */
+  --ds-color-sidebar: #0c0d0e;
+  --ds-color-sidebar-border: rgb(255 255 255 / .07);
+  --ds-color-header: rgb(8 9 10 / .82);
+  --ds-color-header-border: rgb(255 255 255 / .07);
+  --ds-color-main-background: var(--ds-color-surface);
+  --ds-color-main-border: rgb(255 255 255 / .08);
+  --ds-color-on-accent: #ffffff;
+  --ds-color-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --ds-color-mark: rgb(250 204 21 / .35);
+  --ds-input-border: var(--ds-color-border);
+  --ds-dialog-border: var(--ds-color-border-strong);
+  --ds-button-secondary-border: rgb(255 255 255 / .11);
+  --ds-button-secondary-hover-background: #1c1c1d;
+  --ds-button-secondary-hover-border: rgb(255 255 255 / .16);
+  --ds-color-hover: rgb(255 255 255 / .06);
+  --ds-color-active: rgb(255 255 255 / .08);
+  --ds-overlay-02: rgb(255 255 255 / .02);
+  --ds-overlay-04: rgb(255 255 255 / .04);
+  --ds-overlay-05: rgb(255 255 255 / .05);
+  --ds-overlay-06: rgb(255 255 255 / .06);
+  --ds-overlay-08: rgb(255 255 255 / .08);
+  --ds-overlay-10: rgb(255 255 255 / .10);
+  --ds-overlay-12: rgb(255 255 255 / .12);
+  --ds-overlay-15: rgb(255 255 255 / .15);
+  --ds-overlay-16: rgb(255 255 255 / .16);
+  --ds-overlay-18: rgb(255 255 255 / .18);
+  --ds-overlay-25: rgb(255 255 255 / .25);
+  --ds-overlay-30: rgb(255 255 255 / .30);
+  --ds-overlay-35: rgb(255 255 255 / .35);
+  --ds-overlay-50: rgb(255 255 255 / .50);
+  --ds-overlay-60: rgb(255 255 255 / .60);
+  --ds-scrim-35: rgb(0 0 0 / .35);
+  --ds-scrim-40: rgb(0 0 0 / .40);
+  --ds-scrim-45: rgb(0 0 0 / .45);
+  --ds-scrim-50: rgb(0 0 0 / .50);
+  --ds-scrim-55: rgb(0 0 0 / .55);
+  --ds-scrim-60: rgb(0 0 0 / .60);
+  /* Biểu đồ: thang xám theo theme (dark sáng dần, light đậm dần) */
+  --ds-chart-1: var(--ds-color-accent);
+  --ds-chart-2: var(--ds-color-accent-hover);
+  --ds-chart-3: #d0d6e0;
+  --ds-chart-4: #8a8f98;
+  --ds-chart-5: #62666d;
+  /* Khung đặc biệt giữ nguyên ở cả hai theme: email AI News là tờ giấy
+   * trắng; banner robot Home là "màn hình" tối riêng, chỉ đóng khung
+   * viền/bóng theo token. */
+  --ds-email-background: #ffffff;
+  --ds-email-text: #000000;
+  --ds-banner-background: #08090a;
+  --ds-date-indicator-filter: invert(72%) sepia(48%) saturate(4300%) hue-rotate(142deg) brightness(102%) contrast(94%);
+}
+
+/* ── LIGHT MODE (07/12/2026) ───────────────────────────────────────────────
+ * Gương của thang dark: canvas xám rất nhẹ, sidebar lùi một bậc, card nội
+ * dung trắng nhất; phân tách bằng chênh sắc độ nhỏ (canvas→sidebar 1.07,
+ * canvas→main 1.10, sidebar→main 1.18) + hairline đen 7–13% + bóng mềm
+ * nhẹ — không khối màu tương phản gắt. Bỏ highlight cạnh trên trắng.
+ * Chữ: primary/secondary/muted đạt WCAG AA trên card trắng và sidebar
+ * (muted #646972 thay #6b7078 dự kiến vì trên sidebar chỉ 4.22 → 4.68);
+ * tertiary chỉ placeholder/disabled. Accent đậm hơn (#4f5ac4, 5.85 trên
+ * trắng); hover accent ĐẬM hơn ở light (ngược dark). Nút primary pill
+ * gần đen chữ trắng — đảo ngược nút trắng ngà của dark. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ds-color-space-950: #ffffff;
+  --ds-color-space-900: #f0f0f2;
+  --ds-color-space-800: #ffffff;
+  --ds-color-surface-1: #f0f0f2;
+  --ds-color-surface-2: #f4f4f5;
+  --ds-color-surface-3: #fafafa;
+  --ds-color-surface-4: #ffffff;
+  --ds-color-canvas: #f4f4f5;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-text-primary: #17181c;
+  --ds-color-text-secondary: #4b4f57;
+  --ds-color-text-muted: #646972;
+  --ds-color-text-tertiary: #9a9ea6;
+  --ds-color-inverse-canvas: #17181c;
+  --ds-color-inverse-surface-1: #2c2e33;
+  --ds-color-inverse-surface-2: #2c2e33;
+  --ds-color-inverse-ink: #ffffff;
+  --ds-color-brand-secure: #4f5ac4;
+  --ds-color-accent: #4f5ac4;
+  --ds-color-accent-hover: #3f49ad;
+  --ds-color-accent-focus: #4f5ac4;
+  --ds-color-success: #1e7e3c;
+  --ds-color-danger: #c93a33;
+  --ds-color-warning: #9a6a00;
+  --ds-color-border: rgb(0 0 0 / .08);
+  --ds-color-border-strong: rgb(0 0 0 / .13);
+  --ds-color-border-tertiary: rgb(0 0 0 / .18);
+  --ds-shadow-main: 0 12px 32px rgb(0 0 0 / .08);
+  --ds-shadow-panel: 0 16px 48px rgb(0 0 0 / .14);
+  --ds-shadow-paper: 0 8px 24px rgb(0 0 0 / .08);
+  --ds-button-primary-background: #17181c;
+  --ds-button-primary-color: #ffffff;
+  --ds-button-primary-hover-background: #000000;
+  --ds-button-primary-active-background: #2c2e33;
+  --ds-button-secondary-background: #ffffff;
+  --ds-input-background: #ffffff;
+  --ds-input-hover-background: #ffffff;
+  --ds-input-focus-background: #ffffff;
+  --ds-dialog-background: #ffffff;
+  --ds-dialog-scrim: rgb(0 0 0 / .32);
+  --ds-toast-background: #ffffff;
+  --ds-list-item-hover-accent: rgb(0 0 0 / .04);
+  --ds-color-badge-category-bg: rgb(0 0 0 / .05);
+  --ds-color-sidebar: #ececee;
+  --ds-color-sidebar-border: rgb(0 0 0 / .07);
+  --ds-color-header: rgb(244 244 245 / .85);
+  --ds-color-header-border: rgb(0 0 0 / .07);
+  --ds-color-main-background: #ffffff;
+  --ds-color-main-border: rgb(0 0 0 / .08);
+  --ds-color-mark: rgb(250 204 21 / .45);
+  --ds-input-border: rgb(0 0 0 / .13);
+  --ds-dialog-border: rgb(0 0 0 / .10);
+  --ds-button-secondary-border: rgb(0 0 0 / .11);
+  --ds-button-secondary-hover-background: #f4f4f5;
+  --ds-button-secondary-hover-border: rgb(0 0 0 / .16);
+  --ds-color-hover: rgb(0 0 0 / .05);
+  --ds-color-active: rgb(0 0 0 / .07);
+  --ds-overlay-02: rgb(0 0 0 / .02);
+  --ds-overlay-04: rgb(0 0 0 / .04);
+  --ds-overlay-05: rgb(0 0 0 / .05);
+  --ds-overlay-06: rgb(0 0 0 / .06);
+  --ds-overlay-08: rgb(0 0 0 / .08);
+  --ds-overlay-10: rgb(0 0 0 / .10);
+  --ds-overlay-12: rgb(0 0 0 / .12);
+  --ds-overlay-15: rgb(0 0 0 / .15);
+  --ds-overlay-16: rgb(0 0 0 / .16);
+  --ds-overlay-18: rgb(0 0 0 / .18);
+  --ds-overlay-25: rgb(0 0 0 / .25);
+  --ds-overlay-30: rgb(0 0 0 / .30);
+  --ds-overlay-35: rgb(0 0 0 / .35);
+  --ds-overlay-50: rgb(0 0 0 / .50);
+  --ds-overlay-60: rgb(0 0 0 / .60);
+  --ds-scrim-35: rgb(0 0 0 / .16);
+  --ds-scrim-40: rgb(0 0 0 / .18);
+  --ds-scrim-45: rgb(0 0 0 / .20);
+  --ds-scrim-50: rgb(0 0 0 / .30);
+  --ds-scrim-55: rgb(0 0 0 / .32);
+  --ds-scrim-60: rgb(0 0 0 / .36);
+  --ds-chart-3: #3f444c;
+  --ds-chart-4: #6b7078;
+  --ds-chart-5: #a8adb5;
+  --ds-date-indicator-filter: none;
 }

@@ -1293,7 +1293,7 @@ watch(
   color: var(--ds-color-text-muted);
   margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid rgb(255 255 255 / .08);
+  border-top: 1px solid var(--ds-overlay-08);
 }
 .sc-rating {
   margin-left: auto;

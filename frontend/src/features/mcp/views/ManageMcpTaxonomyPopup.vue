@@ -458,7 +458,7 @@ function close() {
 @media (hover: hover) {
   .mgt-del:hover {
     color: var(--ds-color-danger);
-    background: rgb(229 83 75 / .08);
+    background: color-mix(in srgb, var(--ds-color-danger) 8%, transparent);
   }
 }
 .mgt-edit {

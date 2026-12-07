@@ -219,12 +219,12 @@ async function confirmDelete() {
 }
 .dtl-badge--cat {
   color: var(--ds-color-text-secondary);
-  background: rgb(255 255 255 / .06);
+  background: var(--ds-overlay-06);
   border: 1px solid var(--ds-color-border);
 }
 .dtl-badge--stage {
   color: var(--ds-color-text-secondary);
-  background: rgb(255 255 255 / .06);
+  background: var(--ds-overlay-06);
   border: 1px solid var(--ds-color-border);
 }
 .dtl-hashtags {
@@ -336,7 +336,7 @@ async function confirmDelete() {
   font-size: inherit;
 }
 .dtl-desc :deep(mark) {
-  background: rgba(250, 204, 21, 0.35);
+  background: var(--ds-color-mark);
   color: inherit;
   border-radius: 2px;
 }
@@ -359,7 +359,7 @@ async function confirmDelete() {
   text-align: left;
 }
 .dtl-desc :deep(th) {
-  background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.04));
+  background: var(--ds-overlay-04);
   font-weight: var(--ds-text-weight-semibold);
 }
 .dtl-desc :deep(ul[data-type='taskList']) {

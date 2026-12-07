@@ -834,7 +834,7 @@ onMounted(() => {
   display: inline-block;
   font: var(--ds-text-size-caption) var(--ds-font-mono);
   color: var(--ds-color-text-muted);
-  background: rgb(255 255 255 / .5);
+  background: var(--ds-color-badge-category-bg);
   border: 1px solid var(--ds-color-border);
   border-radius: 999px;
   padding: 1px 8px;
@@ -1101,6 +1101,6 @@ onMounted(() => {
   color: var(--ds-color-text-muted);
   margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid rgb(255 255 255 / .08);
+  border-top: 1px solid var(--ds-overlay-08);
 }
 </style>

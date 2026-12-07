@@ -103,6 +103,24 @@ function walk(dir, out = []) {
 // - Sao đánh giá (.p-star-fill, .dtl-star, chart-kpi-star): vàng là quy ước sao.
 // - Delta tăng/giảm (.p-stat-delta--up/down): xanh/đỏ là hướng biến động, có nghĩa.
 const ROLE_EXCEPTIONS = new Set(['PrismAvatar.vue', 'PrismAvatarGroup.vue', 'PrismColorPicker.vue'])
+
+// ── Light mode (07/12/2026): cấm màu ghi cứng ngoài tokens.css ───────────
+// Mọi màu giao diện phải qua token --ds-* (block dark :root + light
+// :root[data-theme='light']) hoặc color-mix từ token ngữ nghĩa; ghi cứng
+// hex / trắng-đen alpha / rgb màu thô sẽ sai ở một trong hai theme.
+// Ngoại lệ có lý do (không để sót ngầm):
+// - PrismColorPicker: preset là dữ liệu màu người dùng chọn (ROLE_EXCEPTIONS).
+// - RichTextEditor/imageCompress: ctx.fillStyle '#fff' làm phẳng ảnh JPEG
+//   trên canvas — màu của ảnh xuất ra, không phải màu giao diện.
+// - Khung email AI News + banner robot Home: đã token hoá
+//   (--ds-email-*/--ds-banner-background) nên không cần ngoại lệ nữa.
+const COLOR_EXCEPTIONS = new Set(['PrismColorPicker.vue', 'RichTextEditor.vue', 'imageCompress.ts'])
+const COLOR_BANNED = [
+  ['hex ghi cứng ngoài tokens.css (dùng token --ds-*)', /#[0-9a-fA-F]{3,8}\b/],
+  ['trắng/đen alpha ghi cứng (dùng --ds-overlay-*/--ds-scrim-*)', /rgba?\(\s*(255|0)[\s,/]/],
+  ['rgb màu thô (dùng token ngữ nghĩa + color-mix)', /rgba?\(\s*\d+[\s,]+\d+[\s,]+\d+/],
+  ['token màu cũ --color-* (dùng --ds-color-*)', /var\(--color-/],
+]
 const ROLE_BANNED = [
   ['hard-code font-size (dùng token --ds-text-size-* / class vai trò)', /font-size:\s*[\d.]+(px|em|rem)/],
   ['hard-code font shorthand size (dùng token vai trò)', /\bfont:\s*(?:\d{3}\s+)?[\d.]+px/],
@@ -125,6 +143,15 @@ for (const file of walk(SRC)) {
       if (re.test(line)) {
         console.error(`${relative(process.cwd(), file)}:${i + 1}: ${label}`)
         violations++
+      }
+    }
+    if (base !== 'tokens.css' && !COLOR_EXCEPTIONS.has(base)
+        && !/^\s*(\/\/|\/\*|\*)/.test(line)) {
+      for (const [label, re] of COLOR_BANNED) {
+        if (re.test(line)) {
+          console.error(`${relative(process.cwd(), file)}:${i + 1}: ${label}`)
+          violations++
+        }
       }
     }
     if (base !== 'tokens.css' && !ROLE_EXCEPTIONS.has(base)) {
@@ -161,4 +188,4 @@ if (violations > 0) {
   console.error(`\nlint:design-system: ${violations} violation(s) — old design system remnants found.`)
   process.exit(1)
 }
-console.log('lint:design-system: clean — no old design system remnants in frontend/src.')
+console.log('lint:design-system: clean — no old design system remnants, no hard-coded colours outside tokens.css.')

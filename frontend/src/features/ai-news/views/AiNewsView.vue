@@ -479,7 +479,7 @@ onBeforeUnmount(() => {
         <Search :size="15" aria-hidden="true" />
         <span v-if="!searchOpen">{{ t('aiNews.openAdvanceSearch') }}</span>
         <span v-else class="ainews-search-toggle-title">{{ t('aiNews.advanceSearch') }}</span>
-        <span v-if="activeFilterCount > 0" class="ainews-search-badge">
+        <span v-if="activeFilterCount > 0" class="p-badge-category">
           {{ t('aiNews.filtersActive', { n: activeFilterCount }) }}
         </span>
         <ChevronUp v-if="searchOpen" :size="16" aria-hidden="true" class="ainews-search-chevron" />
@@ -542,17 +542,17 @@ onBeforeUnmount(() => {
           <div v-if="!listLoading && items.length" class="ainews-grid-sort">
             <button
               type="button"
-              class="ainews-grid-sort-btn"
+              class="p-menu-button"
               :aria-expanded="gridSortMenuOpen"
               @click="gridSortMenuOpen = !gridSortMenuOpen"
             >
               <span>{{ gridSort === 'newest' ? t('aiNews.gridSortNewest') : gridSort === 'likes' ? t('aiNews.gridSortLikes') : t('aiNews.gridSortComments') }}</span>
               <ChevronDown :size="13" aria-hidden="true" />
             </button>
-            <div v-if="gridSortMenuOpen" class="ainews-grid-sort-menu" @click.away="gridSortMenuOpen = false">
-              <button type="button" :class="{ 'is-active': gridSort === 'newest' }" @click="gridSort = 'newest'; gridSortMenuOpen = false">{{ t('aiNews.gridSortNewest') }}</button>
-              <button type="button" :class="{ 'is-active': gridSort === 'likes' }" @click="gridSort = 'likes'; gridSortMenuOpen = false">{{ t('aiNews.gridSortLikes') }}</button>
-              <button type="button" :class="{ 'is-active': gridSort === 'comments' }" @click="gridSort = 'comments'; gridSortMenuOpen = false">{{ t('aiNews.gridSortComments') }}</button>
+            <div v-if="gridSortMenuOpen" class="p-menu" role="menu" @click.away="gridSortMenuOpen = false">
+              <button type="button" class="p-menu-item" :class="{ 'is-active': gridSort === 'newest' }" @click="gridSort = 'newest'; gridSortMenuOpen = false">{{ t('aiNews.gridSortNewest') }}</button>
+              <button type="button" class="p-menu-item" :class="{ 'is-active': gridSort === 'likes' }" @click="gridSort = 'likes'; gridSortMenuOpen = false">{{ t('aiNews.gridSortLikes') }}</button>
+              <button type="button" class="p-menu-item" :class="{ 'is-active': gridSort === 'comments' }" @click="gridSort = 'comments'; gridSortMenuOpen = false">{{ t('aiNews.gridSortComments') }}</button>
             </div>
           </div>
         </template>
@@ -613,7 +613,7 @@ onBeforeUnmount(() => {
       <!-- Detail pane -->
       <PrismCard class="ainews-detail-card" :aria-busy="detailLoading || undefined">
         <template #header>
-          <h3 class="ainews-detail-title" :title="headerTitle">
+          <h3 class="p-title-dialog ainews-detail-title" :title="headerTitle">
             {{ headerTitle || t('aiNews.selectNews') }}
           </h3>
           <!-- FR-22: open the comment sidebar (right drawer) -->
@@ -756,8 +756,8 @@ onBeforeUnmount(() => {
 /* ── Advanced search box (collapsible) ───────────────────────────────────── */
 .ainews-search {
   border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-md);
-  background: rgb(255 255 255 / .25);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-surface-1);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -775,7 +775,7 @@ onBeforeUnmount(() => {
   text-align: left;
 }
 .ainews-search-toggle:hover {
-  background: rgb(154 157 166 / .08);
+  background: var(--ds-color-hover);
   color: var(--ds-color-text-primary);
 }
 .ainews-search-toggle > svg:first-child {
@@ -787,27 +787,18 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   color: var(--ds-color-text-muted);
 }
-.ainews-search-badge {
-  font-size: var(--ds-text-size-eyebrow);
-  color: var(--ds-color-accent);
-  background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ds-color-accent) 25%, transparent);
-  border-radius: 999px;
-  padding: 1px 8px;
-  white-space: nowrap;
-}
 .ainews-search-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 4px 14px 14px;
-  border-top: 1px solid rgb(154 157 166 / .1);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-4);
+  border-top: 1px solid var(--ds-color-border);
 }
 /* Hàng 1: 4 search box chia đều 1 hàng (Title, Sender, From, To) */
 .ainews-search-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--ds-space-3);
 }
 /* Hàng 2: nút Reset/Search — căn phải */
 .ainews-search-actions {
@@ -837,7 +828,7 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
   grid-template-rows: 1fr;
-  gap: 14px;
+  gap: var(--ds-space-4);
   flex: 1 1 auto;
   min-height: 0;
   align-items: stretch;
@@ -864,59 +855,8 @@ onBeforeUnmount(() => {
   position: relative;
   flex-shrink: 0;
 }
-.ainews-grid-sort-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border: 1px solid rgb(154 157 166 / .2);
-  border-radius: 999px;
-  background: none;
-  color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-eyebrow);
-  cursor: pointer;
-  white-space: nowrap;
-}
-.ainews-grid-sort-btn:hover {
-  background: rgb(154 157 166 / .12);
-  color: var(--ds-color-text-primary);
-}
-.ainews-grid-sort-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 4px;
-  min-width: 130px;
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
-  background: rgb(255 255 255 / .98);
-  box-shadow: 0 6px 20px rgb(0 0 0 / .4);
-}
-.ainews-grid-sort-menu button {
-  display: block;
-  width: 100%;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-caption);
-  text-align: left;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.ainews-grid-sort-menu button:hover {
-  background: rgb(154 157 166 / .12);
-  color: var(--ds-color-text-primary);
-}
-.ainews-grid-sort-menu button.is-active {
-  color: var(--ds-color-accent);
-  font-weight: var(--ds-text-weight-semibold);
-}
+/* Sort dropdown dùng class menu chung của DS (.p-menu-button/.p-menu/
+   .p-menu-item trong components.css) — bản tự chế nền trắng đã xoá. */
 /* Danh sách: tự cuộn trong card khi nhiều item */
 .ai-news-list {
   flex: 1 1 auto;
@@ -1010,7 +950,7 @@ onBeforeUnmount(() => {
   height: 18px;
   border-radius: 50%;
   border: 2px solid var(--ds-color-border-strong);
-  background: var(--ds-color-space-900);
+  background: var(--ds-color-surface-1);
   display: grid;
   place-items: center;
 }
@@ -1035,9 +975,9 @@ onBeforeUnmount(() => {
 }
 .ai-news-desc {
   margin: 4px 0 0;
-  font-size: var(--ds-text-size-dense);
-  color: var(--ds-color-text-secondary);
-  line-height: 1.5;
+  font-size: var(--ds-text-size-caption);
+  color: var(--ds-color-text-muted);
+  line-height: var(--ds-text-lh-caption);
 }
 /* Like + comment stats badges on list items */
 .ai-news-stats {
@@ -1050,7 +990,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: var(--ds-text-size-eyebrow);
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 /* Item đang được chọn (highlight) */
@@ -1137,24 +1077,22 @@ onBeforeUnmount(() => {
   contain: layout paint;
   overscroll-behavior: contain;
 }
+/* Vai trò chữ: .p-title-dialog; ở đây chỉ thêm kẹp tối đa 2 dòng. */
 .ainews-detail-title {
   margin: 0;
-  font-size: var(--ds-text-size-title-dialog);
-  font-weight: var(--ds-text-weight-semibold);
-  line-height: 1.35;
-  color: var(--ds-color-text-primary);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .ainews-meta-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: var(--ds-text-size-dense);
-  color: var(--ds-color-text-secondary);
-  margin-bottom: 10px;
+  gap: var(--ds-space-3);
+  font-size: var(--ds-text-size-caption);
+  color: var(--ds-color-text-muted);
+  margin-bottom: var(--ds-space-3);
 }
 .ainews-meta-right {
   display: inline-flex;
@@ -1197,14 +1135,17 @@ onBeforeUnmount(() => {
    fit the detail pane. No background/color overrides are forced here.
    Không giới hạn chiều cao riêng — body mở đầy đủ theo chiều cao nội dung,
    cuộn chung với detail pane; scroll xuống dưới cùng sẽ thấy comments. */
+/* Khung email giữ trắng chủ đích như tờ giấy ở cả hai theme, đóng khung
+   bằng viền + bóng token (--ds-email-* / --ds-shadow-paper). */
 .ainews-body {
-  border: 1px solid var(--ds-color-border);
+  border: 1px solid var(--ds-color-border-strong);
   border-radius: var(--ds-radius-md);
-  background: #fff; /* the .mht's default page background (white) */
-  color: #000;      /* email default text is black; inline styles override */
+  box-shadow: var(--ds-shadow-paper);
+  background: var(--ds-email-background);
+  color: var(--ds-email-text);
   font-size: var(--ds-text-size-body);
   line-height: 1.65;
-  padding: 20px 22px;
+  padding: var(--ds-space-5) var(--ds-space-6);
   overflow-x: auto;
   word-break: break-word;
 }

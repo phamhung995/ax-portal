@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Building2, Check, Inbox, Info, Languages, LayoutGrid, Lightbulb, LogOut, Menu, MonitorSmartphone, Newspaper, Settings, Users, X, Sparkles, Wrench, Plug } from 'lucide-vue-next'
+import { Bell, Building2, Check, Inbox, Info, Languages, LayoutGrid, Lightbulb, LogOut, Menu, MonitorSmartphone, Moon, Newspaper, Settings, Sun, Users, X, Sparkles, Wrench, Plug } from 'lucide-vue-next'
 import PrismAmbientBackground from '@/design-system/components/PrismAmbientBackground.vue'
 import PrismAvatar from '@/design-system/components/PrismAvatar.vue'
 import PrismDropdownMenu from '@/design-system/components/PrismDropdownMenu.vue'
@@ -11,6 +11,7 @@ const AppPromoPopup = defineAsyncComponent(() => import('@/components/AppPromoPo
 const MyVocPopup = defineAsyncComponent(() => import('@/features/feedback/views/MyVocPopup.vue'))
 const MyFeedbackPopup = defineAsyncComponent(() => import('@/features/feedback/views/MyFeedbackPopup.vue'))
 import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
 import { useI18nStore, LANGUAGES, type AppLang } from '@/stores/i18n'
 import { isIntroductionEnabled } from '@/config/introduction'
 import { notificationApi } from '@/features/notification/api'
@@ -20,6 +21,7 @@ import { toastError } from '@/lib/toast'
 import type { NotificationItem } from '@/features/notification/types'
 
 const auth = useAuthStore()
+const themeStore = useThemeStore()
 const i18n = useI18nStore()
 const route = useRoute()
 const router = useRouter()
@@ -474,6 +476,19 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
       </nav>
 
       <div class="nx-header-actions">
+        <!-- Chuyển theme sáng/tối (DS v2.0 light mode) — lựa chọn lưu
+             localStorage, mặc định dark. Icon mặt trời khi đang dark
+             (bấm để sang sáng), mặt trăng khi đang light. -->
+        <button
+          type="button"
+          class="p-icon-button nx-theme-button"
+          :aria-label="i18n.t(themeStore.theme === 'light' ? 'app.header.themeDark' : 'app.header.themeLight')"
+          :title="i18n.t(themeStore.theme === 'light' ? 'app.header.themeDark' : 'app.header.themeLight')"
+          :aria-pressed="themeStore.theme === 'light'"
+          @click="themeStore.toggleTheme()"
+        >
+          <component :is="themeStore.theme === 'light' ? Moon : Sun" :size="20" />
+        </button>
         <button
           type="button"
           class="p-icon-button nx-promo-button"
@@ -681,9 +696,10 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   align-items: center;
   gap: var(--ds-space-4);
   padding: 0 var(--ds-space-4);
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
-  /* Header dính nền mờ blur nhẹ như linear.app */
-  background: rgba(8, 9, 10, .82);
+  border-bottom: 1px solid var(--ds-color-header-border);
+  /* Header dính nền mờ blur nhẹ như linear.app; màu theo theme qua token
+     (dark: canvas .82, light: canvas sáng .85) + hairline 7%. */
+  background: var(--ds-color-header);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -768,6 +784,17 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 
 .nx-bell {
   position: relative;
+}
+.nx-theme-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ds-radius-sm);
+}
+.nx-theme-button:hover {
+  background: var(--ds-list-item-hover-accent);
+  color: var(--ds-color-text-primary);
 }
 .nx-promo-button {
   width: 40px;
@@ -959,9 +986,11 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   width: var(--nx-app-sidebar-width);
   flex-shrink: 0;
   padding: var(--ds-space-4) var(--ds-space-3);
-  /* Sidebar một bậc mặt phẳng riêng + viền phải trắng 7% để tách lớp rõ */
-  border-right: 1px solid rgba(255, 255, 255, .07);
-  background: #0c0d0e;
+  /* Sidebar một bậc mặt phẳng riêng + hairline phải 7% (token theo
+     theme: dark trắng 7%, light đen 7%) — tách vùng
+     bằng chênh sắc độ nhỏ + viền, không khối tương phản gắt. */
+  border-right: 1px solid var(--ds-color-sidebar-border);
+  background: var(--ds-color-sidebar);
   position: sticky;
   top: var(--nx-app-header-height);
   height: calc(100vh - var(--nx-app-header-height));
@@ -1049,8 +1078,11 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   /* v2.0 Linear layer 1: the main content is ONE elevated card. */
   z-index: var(--ds-z-main, 10);
   margin: 14px;
-  background: var(--ds-color-surface);
-  border: 1px solid rgba(255, 255, 255, .10);
+  /* Card nội dung: bậc mặt phẳng cao nhất của vùng (dark xám đậm,
+     light trắng) + hairline 8% + bóng mềm token — cùng công thức
+     phân tầng ở cả hai theme. */
+  background: var(--ds-color-main-background);
+  border: 1px solid var(--ds-color-main-border);
   border-radius: 16px;
   box-shadow: var(--ds-shadow-main);
 }
@@ -1063,7 +1095,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   position: fixed;
   inset: var(--nx-app-header-height) 0 0 0;
   z-index: 45;
-  background: rgb(0 0 0 / 0.5);
+  background: var(--ds-scrim-50);
 }
 
 @media (max-width: 1199px) {
@@ -1075,7 +1107,8 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
     z-index: 46;
     transform: translateX(-100%);
     transition: transform var(--ds-duration-normal) var(--ds-ease);
-    background: #0c0d0e;
+    background: var(--ds-color-sidebar);
+    box-shadow: var(--ds-shadow-panel);
   }
   .nx-sidebar.is-open {
     transform: translateX(0);

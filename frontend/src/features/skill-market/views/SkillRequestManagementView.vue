@@ -464,9 +464,9 @@ onBeforeUnmount(() => {
 }
 .search-input {
   width: 100%;
-  border: 1px solid var(--ds-color-border);
-  /* v2.0 Linear: flat dark input, no purple tint, no blur. */
-  background: rgb(8 9 10 / .55);
+  border: 1px solid var(--ds-input-border);
+  /* v2.0 Linear: input phẳng theo theme, không tint tím, không blur. */
+  background: var(--ds-input-background);
   color: var(--ds-color-text-primary);
   font: inherit;
   font-size: var(--ds-text-size-body);
@@ -481,7 +481,7 @@ onBeforeUnmount(() => {
 }
 .search-input:focus {
   border-color: color-mix(in srgb, var(--ds-color-accent) 42%, transparent);
-  background: rgb(8 9 10 / .72);
+  background: var(--ds-input-focus-background);
   box-shadow: var(--ds-shadow-card);
 }
 .search-wrap:focus-within .search-icon {
@@ -509,7 +509,7 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   border: none;
-  background: rgb(255 255 255 / .06);
+  background: var(--ds-overlay-06);
   color: var(--ds-color-text-muted);
   font-size: var(--ds-text-size-body);
   line-height: 1;
@@ -520,7 +520,7 @@ onBeforeUnmount(() => {
 }
 @media (hover: hover) {
   .search-clear:hover {
-    background: rgb(255 255 255 / .12);
+    background: var(--ds-overlay-12);
     color: var(--ds-color-text-primary);
   }
 }

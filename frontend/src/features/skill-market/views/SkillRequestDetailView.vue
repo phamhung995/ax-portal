@@ -801,7 +801,7 @@ onBeforeUnmount(() => {
 }
 .srd-skel {
   border-radius: var(--ds-radius-sm);
-  background: rgb(255 255 255 / .12);
+  background: var(--ds-overlay-12);
   background-size: 200% 100%;
   animation: srd-shimmer 1.4s ease-in-out infinite;
 }
@@ -956,7 +956,7 @@ onBeforeUnmount(() => {
     color: var(--ds-color-text-primary);
   }
   .srd-kebab-danger:hover {
-    background: rgb(229 83 75 / .12);
+    background: color-mix(in srgb, var(--ds-color-danger) 12%, transparent);
     color: var(--ds-color-danger);
   }
 }
@@ -1059,7 +1059,7 @@ onBeforeUnmount(() => {
 @media (hover: hover) {
   .resolved-chip:hover {
     border-color: var(--ds-color-border-strong);
-    background: rgb(255 255 255 / .08);
+    background: var(--ds-overlay-08);
   }
 }
 .resolved-more {
@@ -1079,15 +1079,15 @@ onBeforeUnmount(() => {
 }
 .resolved-status.is-success {
   color: var(--ds-color-success);
-  border-color: rgb(39 166 68 / .35);
+  border-color: color-mix(in srgb, var(--ds-color-success) 35%, transparent);
 }
 .resolved-status.is-warning {
   color: var(--ds-color-warning);
-  border-color: rgb(229 161 0 / .35);
+  border-color: color-mix(in srgb, var(--ds-color-warning) 35%, transparent);
 }
 .resolved-status.is-danger {
   color: var(--ds-color-danger);
-  border-color: rgb(229 83 75 / .35);
+  border-color: color-mix(in srgb, var(--ds-color-danger) 35%, transparent);
 }
 
 /* Action bar: flat icon buttons (variant B) */

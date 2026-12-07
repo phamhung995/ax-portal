@@ -103,11 +103,11 @@ onBeforeUnmount(() => element.value?.close())
   padding: 0;
   border: 1px solid var(--ds-color-border-strong);
   border-radius: var(--ds-radius-lg);
-  box-shadow: var(--ds-shadow-glass), 0 24px 64px rgb(0 0 0 / 0.5);
+  box-shadow: var(--ds-shadow-glass), 0 24px 64px var(--ds-scrim-50);
   background: var(--ds-dialog-background);
 }
 .app-promo::backdrop {
-  background: rgb(0 0 0 / 0.55);
+  background: var(--ds-scrim-55);
   /* v2.0: no backdrop blur */
 }
 .app-promo-close {
@@ -121,14 +121,14 @@ onBeforeUnmount(() => element.value?.close())
   place-items: center;
   border: none;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.06);
+  background: var(--ds-overlay-06);
   color: var(--ds-color-text-muted);
   cursor: pointer;
   font-size: var(--ds-text-size-body);
   line-height: 1;
 }
 .app-promo-close:hover {
-  background: rgb(255 255 255 / 0.12);
+  background: var(--ds-overlay-12);
   color: var(--ds-color-text-primary);
 }
 .app-promo-body {
@@ -199,7 +199,7 @@ onBeforeUnmount(() => element.value?.close())
   justify-content: center;
   padding: 12px 0;
   border-top: 1px solid var(--ds-color-border);
-  background: rgb(255 255 255 / 0.35);
+  background: var(--ds-color-surface-2);
 }
 .app-promo-noagain {
   display: flex;

@@ -45,6 +45,8 @@ const FALLBACK_EN: Record<string, string> = {
   'app.header.promo': 'AX Desktop',
   'app.header.notifications': 'Notifications',
   'app.header.language': 'Language',
+  'app.header.themeLight': 'Light mode',
+  'app.header.themeDark': 'Dark mode',
   'app.header.userMenu': 'User menu',
   'app.header.markAllRead': 'Mark all read',
   'app.header.noNotifications': 'No notifications yet.',

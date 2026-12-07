@@ -35,7 +35,7 @@ const extra = () => Math.max(0, props.items.length - 2)
 }
 .bs--category :deep(.p-badge) {
   color: var(--ds-color-text-secondary);
-  background: rgb(255 255 255 / .06);
+  background: var(--ds-overlay-06);
   border-color: var(--ds-color-border);
 }
 .bs-more {

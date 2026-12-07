@@ -167,13 +167,13 @@ async function onSubmit() {
   cursor: pointer;
 }
 .fb-type-btn:hover {
-  background: var(--ds-color-bg-hover, rgba(255, 255, 255, 0.06));
+  background: var(--ds-overlay-06);
   color: var(--ds-color-text-primary);
 }
 .fb-type-btn.is-active {
   border-color: var(--ds-color-accent);
   color: var(--ds-color-accent);
-  background: var(--ds-color-accent-soft, rgba(56, 189, 248, 0.12));
+  background: var(--ds-color-accent-soft);
 }
 .fb-shot {
   display: grid;
@@ -217,8 +217,8 @@ async function onSubmit() {
   place-items: center;
   border: none;
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.6);
-  color: #fff;
+  background: var(--ds-scrim-60);
+  color: var(--ds-color-on-accent);
   cursor: pointer;
 }
 .fb-shot-name {

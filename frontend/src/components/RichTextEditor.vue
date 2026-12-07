@@ -554,7 +554,7 @@ onMounted(() => {
   gap: 2px;
   padding: var(--ds-space-1) var(--ds-space-2);
   border-bottom: 1px solid var(--ds-color-border);
-  background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.02));
+  background: var(--ds-overlay-02);
 }
 .rte-btn {
   min-width: 28px;
@@ -571,12 +571,12 @@ onMounted(() => {
   cursor: pointer;
 }
 .rte-btn:hover:not(:disabled) {
-  background: var(--ds-color-bg-hover, rgba(255, 255, 255, 0.06));
+  background: var(--ds-overlay-06);
   color: var(--ds-color-text-primary);
 }
 .rte-btn.is-active {
   color: var(--ds-color-accent);
-  background: var(--ds-color-accent-soft, rgba(56, 189, 248, 0.12));
+  background: var(--ds-color-accent-soft);
 }
 .rte-btn:disabled {
   opacity: 0.4;
@@ -613,8 +613,8 @@ onMounted(() => {
   padding: 3px;
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-bg-primary);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  background: var(--ds-dialog-background);
+  box-shadow: 0 4px 16px var(--ds-scrim-35);
   z-index: 10;
 }
 .rte-content :deep(.ProseMirror) {
@@ -693,7 +693,7 @@ onMounted(() => {
   white-space: nowrap;
 }
 .rte-content :deep(.ProseMirror mark) {
-  background: rgba(250, 204, 21, 0.35);
+  background: var(--ds-color-mark);
   color: inherit;
   border-radius: 2px;
 }
@@ -716,9 +716,9 @@ onMounted(() => {
   width: 12px;
   height: 12px;
   background: var(--ds-color-accent);
-  border: 2px solid #fff;
+  border: 2px solid var(--ds-color-surface);
   border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 4px var(--ds-scrim-40);
   cursor: nwse-resize;
   z-index: 5;
 }
@@ -769,7 +769,7 @@ onMounted(() => {
   min-width: 24px;
 }
 .rte-content :deep(.ProseMirror th) {
-  background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.04));
+  background: var(--ds-overlay-04);
   font-weight: var(--ds-text-weight-semibold);
 }
 .rte-content :deep(.ProseMirror .is-editor-empty:first-child::before) {

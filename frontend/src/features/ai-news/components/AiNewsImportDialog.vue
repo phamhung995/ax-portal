@@ -140,39 +140,45 @@ async function onImport() {
 <style scoped>
 .ainews-import-step {
   display: grid;
-  gap: 12px;
+  gap: var(--ds-space-3);
 }
 .ainews-import-error {
   margin: 0;
   font-size: var(--ds-text-size-dense);
-  color: var(--color-danger, #e5534b);
+  color: var(--ds-color-danger);
 }
 .ainews-import-results {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 8px;
+  gap: var(--ds-space-2);
   max-height: 50vh;
   overflow-y: auto;
 }
 .ainews-import-result {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ds-space-2);
   font-size: var(--ds-text-size-dense);
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  color: var(--ds-color-text-secondary);
+  padding: var(--ds-space-2) 10px;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-color-border);
+  background: var(--ds-color-surface-2);
 }
-.ainews-import-result.is-inserted {
-  color: var(--color-success, #34d399);
+/* Màu ngữ nghĩa chỉ ở icon + nhãn trạng thái, tên file giữ thang đơn sắc. */
+.ainews-import-result.is-inserted > svg,
+.ainews-import-result.is-inserted .ainews-import-result-status {
+  color: var(--ds-color-success);
 }
-.ainews-import-result.is-skipped_duplicate {
-  color: var(--color-warning, #e5a100);
+.ainews-import-result.is-skipped_duplicate > svg,
+.ainews-import-result.is-skipped_duplicate .ainews-import-result-status {
+  color: var(--ds-color-warning);
 }
-.ainews-import-result.is-failed {
-  color: var(--color-danger, #e5534b);
+.ainews-import-result.is-failed > svg,
+.ainews-import-result.is-failed .ainews-import-result-status {
+  color: var(--ds-color-danger);
 }
 .ainews-import-result-name {
   flex: 1;
@@ -180,7 +186,7 @@ async function onImport() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--color-text, #e2e8f0);
+  color: var(--ds-color-text-primary);
 }
 .ainews-import-result-status {
   flex-shrink: 0;

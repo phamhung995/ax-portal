@@ -413,8 +413,8 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   font-size: var(--ds-text-size-eyebrow);
   font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-danger);
-  border: 1px solid rgb(255 143 163 / .4);
-  background: rgb(255 143 163 / .08);
+  border: 1px solid color-mix(in srgb, var(--ds-color-danger) 40%, transparent);
+  background: color-mix(in srgb, var(--ds-color-danger) 8%, transparent);
   padding: 0 7px;
   border-radius: 999px;
   white-space: nowrap;
@@ -454,7 +454,7 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   border: 1px solid var(--ds-color-warning);
   border-left: 3px solid var(--ds-color-warning);
   border-radius: var(--ds-radius-sm);
-  background: rgb(251 191 36 / .08);
+  background: color-mix(in srgb, var(--ds-color-warning) 8%, transparent);
   font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-secondary);
   line-height: 1.5;

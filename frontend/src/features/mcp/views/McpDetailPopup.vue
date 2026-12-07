@@ -1126,12 +1126,12 @@ async function toggleSubscribe() {
 }
 .dtl-badge--cat {
   color: var(--ds-color-text-secondary);
-  background: rgb(255 255 255 / .06);
+  background: var(--ds-overlay-06);
   border: 1px solid var(--ds-color-border);
 }
 .dtl-badge--stage {
   color: var(--ds-color-text-secondary);
-  background: rgb(255 255 255 / .06);
+  background: var(--ds-overlay-06);
   border: 1px solid var(--ds-color-border);
 }
 .dtl-desc {
@@ -1195,7 +1195,7 @@ async function toggleSubscribe() {
   font-size: inherit;
 }
 .dtl-desc :deep(mark) {
-  background: rgba(250, 204, 21, 0.35);
+  background: var(--ds-color-mark);
   color: inherit;
   border-radius: 2px;
 }
@@ -1218,7 +1218,7 @@ async function toggleSubscribe() {
   text-align: left;
 }
 .dtl-desc :deep(th) {
-  background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.04));
+  background: var(--ds-overlay-04);
   font-weight: var(--ds-text-weight-semibold);
 }
 .dtl-desc :deep(ul[data-type='taskList']) {
@@ -1329,9 +1329,9 @@ async function toggleSubscribe() {
   display: grid;
   gap: var(--ds-space-2);
   padding: var(--ds-space-3) var(--ds-space-4);
-  border: 1px dashed rgb(250 204 21 / .45);
+  border: 1px dashed color-mix(in srgb, var(--ds-color-warning) 45%, transparent);
   border-radius: var(--ds-radius-sm);
-  background: rgb(250 204 21 / .04);
+  background: color-mix(in srgb, var(--ds-color-warning) 4%, transparent);
 }
 .dtl-pending-head {
   display: flex;

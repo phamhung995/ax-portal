@@ -238,7 +238,7 @@ function timeAgo(iso: string): string {
 }
 /* Hairline between top-level comments only (not between a parent and its replies) */
 .ctn.is-top:not(:last-child) {
-  border-bottom: 1px solid rgb(255 255 255 / .08);
+  border-bottom: 1px solid var(--ds-overlay-08);
 }
 .ctn-replies {
   display: grid;
@@ -383,7 +383,7 @@ button.skill-chip {
   color: var(--ds-color-accent);
 }
 .comment-action--danger:hover {
-  background: rgb(229 83 75 / .10);
+  background: color-mix(in srgb, var(--ds-color-danger) 10%, transparent);
   color: var(--ds-color-danger);
 }
 .reply-form {
@@ -392,7 +392,7 @@ button.skill-chip {
   padding: var(--ds-space-3);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-md);
-  background: rgb(255 255 255 / .35);
+  background: var(--ds-color-surface-2);
   transition: border-color var(--ds-duration-fast) ease, box-shadow var(--ds-duration-fast) ease;
 }
 .reply-form:focus-within {

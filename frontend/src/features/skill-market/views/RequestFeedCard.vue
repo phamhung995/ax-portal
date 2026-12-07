@@ -366,7 +366,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
     color: var(--ds-color-text-primary);
   }
   .kebab-danger:hover {
-    background: rgb(229 83 75 / .12);
+    background: color-mix(in srgb, var(--ds-color-danger) 12%, transparent);
     color: var(--ds-color-danger);
   }
 }
@@ -492,7 +492,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 @media (hover: hover) {
   .resolved-chip:hover {
     border-color: var(--ds-color-border-strong);
-    background: rgb(255 255 255 / .08);
+    background: var(--ds-overlay-08);
   }
 }
 .resolved-more {
@@ -512,15 +512,15 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 }
 .resolved-status.is-success {
   color: var(--ds-color-success);
-  border-color: rgb(39 166 68 / .35);
+  border-color: color-mix(in srgb, var(--ds-color-success) 35%, transparent);
 }
 .resolved-status.is-warning {
   color: var(--ds-color-warning);
-  border-color: rgb(229 161 0 / .35);
+  border-color: color-mix(in srgb, var(--ds-color-warning) 35%, transparent);
 }
 .resolved-status.is-danger {
   color: var(--ds-color-danger);
-  border-color: rgb(229 83 75 / .35);
+  border-color: color-mix(in srgb, var(--ds-color-danger) 35%, transparent);
 }
 
 /* ── Attachment rows (all files as download links) ──────────────────────── */
@@ -620,11 +620,11 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   }
 }
 .comment-preview.is-resolved {
-  background: rgb(39 166 68 / .05);
+  background: color-mix(in srgb, var(--ds-color-success) 5%, transparent);
 }
 @media (hover: hover) {
   .comment-preview.is-resolved:hover {
-    background: rgb(39 166 68 / .08);
+    background: color-mix(in srgb, var(--ds-color-success) 8%, transparent);
   }
 }
 .comment-preview-body {

@@ -327,7 +327,7 @@ async function onSave() {
   color: var(--ds-color-text-primary);
 }
 .atf-existing-file-remove {
-  border: 1px solid rgb(255 107 107 / .4);
+  border: 1px solid color-mix(in srgb, var(--ds-color-danger) 40%, transparent);
   background: none;
   color: var(--ds-color-danger);
   border-radius: var(--ds-radius-sm);
@@ -338,7 +338,7 @@ async function onSave() {
 }
 @media (hover: hover) {
   .atf-existing-file-remove:hover {
-    background: rgb(255 107 107 / .1);
+    background: color-mix(in srgb, var(--ds-color-danger) 10%, transparent);
     border-color: var(--ds-color-danger);
   }
 }

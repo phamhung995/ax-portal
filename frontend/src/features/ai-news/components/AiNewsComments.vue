@@ -268,7 +268,7 @@ watch(() => props.justSent, () => {
     <div class="ainews-sort-dropdown">
       <button
         type="button"
-        class="ainews-sort-btn"
+        class="p-menu-button"
         :aria-expanded="sortMenuOpen"
         @click="sortMenuOpen = !sortMenuOpen"
       >
@@ -278,12 +278,12 @@ watch(() => props.justSent, () => {
         <ThumbsUp v-else :size="14" aria-hidden="true" />
         <span>{{ sortLabel }}</span>
       </button>
-      <div v-if="sortMenuOpen" class="ainews-sort-menu" @click.away="sortMenuOpen = false">
-        <button type="button" :class="{ 'is-active': sortOrder === 'oldest' }" @click="sortOrder = 'oldest'; sortMenuOpen = false">{{ t('aiNews.sortOldestFirst') }}</button>
-        <button type="button" :class="{ 'is-active': sortOrder === 'newest' }" @click="sortOrder = 'newest'; sortMenuOpen = false">{{ t('aiNews.sortNewestFirst') }}</button>
-        <button type="button" :class="{ 'is-active': sortOrder === 'likesDesc' }" @click="sortOrder = 'likesDesc'; sortMenuOpen = false">{{ t('aiNews.sortMostLiked') }}</button>
-        <button type="button" :class="{ 'is-active': sortOrder === 'likesAsc' }" @click="sortOrder = 'likesAsc'; sortMenuOpen = false">{{ t('aiNews.sortLeastLiked') }}</button>
-        <button type="button" :class="{ 'is-active': sortOrder === 'trending' }" @click="sortOrder = 'trending'; sortMenuOpen = false">{{ t('aiNews.sortTrending') }}</button>
+      <div v-if="sortMenuOpen" class="p-menu" role="menu" @click.away="sortMenuOpen = false">
+        <button type="button" class="p-menu-item" :class="{ 'is-active': sortOrder === 'oldest' }" @click="sortOrder = 'oldest'; sortMenuOpen = false">{{ t('aiNews.sortOldestFirst') }}</button>
+        <button type="button" class="p-menu-item" :class="{ 'is-active': sortOrder === 'newest' }" @click="sortOrder = 'newest'; sortMenuOpen = false">{{ t('aiNews.sortNewestFirst') }}</button>
+        <button type="button" class="p-menu-item" :class="{ 'is-active': sortOrder === 'likesDesc' }" @click="sortOrder = 'likesDesc'; sortMenuOpen = false">{{ t('aiNews.sortMostLiked') }}</button>
+        <button type="button" class="p-menu-item" :class="{ 'is-active': sortOrder === 'likesAsc' }" @click="sortOrder = 'likesAsc'; sortMenuOpen = false">{{ t('aiNews.sortLeastLiked') }}</button>
+        <button type="button" class="p-menu-item" :class="{ 'is-active': sortOrder === 'trending' }" @click="sortOrder = 'trending'; sortMenuOpen = false">{{ t('aiNews.sortTrending') }}</button>
       </div>
     </div>
   </div>
@@ -292,7 +292,7 @@ watch(() => props.justSent, () => {
 
   <!-- Comment section header (drawer only — shows title + count) -->
   <div v-if="_showHeader" class="ainews-comments-header">
-    <h3 class="ainews-comments-title">
+    <h3 class="p-title-section ainews-comments-title">
       <MessageCircle :size="16" aria-hidden="true" />
       {{ t('aiNews.commentCount', { n: commentCount }) }}
     </h3>
@@ -576,7 +576,7 @@ watch(() => props.justSent, () => {
   transition: background .15s ease, color .15s ease;
 }
 .ainews-like-btn:hover {
-  background: rgb(154 157 166 / .12);
+  background: var(--ds-color-hover);
 }
 .ainews-like-btn.is-liked {
   color: var(--ds-color-accent);
@@ -592,7 +592,7 @@ watch(() => props.justSent, () => {
 
 .ainews-divider {
   border: none;
-  border-top: 1px solid rgb(154 157 166 / .1);
+  border-top: 1px solid var(--ds-color-border);
   margin: var(--ds-space-1) 0;
 }
 
@@ -603,71 +603,19 @@ watch(() => props.justSent, () => {
   gap: 8px;
   margin: 14px 0 8px;
 }
+/* Vai trò chữ: .p-title-section; ở đây chỉ layout icon + chữ. */
 .ainews-comments-title {
   display: flex;
   align-items: center;
   gap: 6px;
   margin: 0;
-  font-size: var(--ds-text-size-body);
-  color: var(--ds-color-text-secondary);
 }
 /* Sort toggle — sits right of the comment count */
-.ainews-sort-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border: 1px solid rgb(154 157 166 / .2);
-  border-radius: 999px;
-  background: none;
-  color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-eyebrow);
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease;
-}
-.ainews-sort-btn:hover {
-  background: rgb(154 157 166 / .12);
-  color: var(--ds-color-text-primary);
-}
+/* Sort dropdown dùng class menu chung của DS (.p-menu-button/.p-menu/
+   .p-menu-item) — bản tự chế nền trắng đã xoá. */
 /* Sort dropdown */
 .ainews-sort-dropdown {
   position: relative;
-}
-.ainews-sort-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 4px;
-  min-width: 140px;
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
-  background: rgb(255 255 255 / .98);
-  box-shadow: 0 6px 20px rgb(0 0 0 / .4);
-}
-.ainews-sort-menu button {
-  display: block;
-  width: 100%;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-caption);
-  text-align: left;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.ainews-sort-menu button:hover {
-  background: rgb(154 157 166 / .12);
-  color: var(--ds-color-text-primary);
-}
-.ainews-sort-menu button.is-active {
-  color: var(--ds-color-accent);
-  font-weight: var(--ds-text-weight-semibold);
 }
 .ainews-comment-form {
   display: flex;
@@ -686,12 +634,13 @@ watch(() => props.justSent, () => {
   z-index: 10;
   /* Solid-ish background (no backdrop-filter — blur is GPU-expensive
      and causes scroll jank when the sticky element repaints every frame). */
-  background: rgb(255 255 255 / .98);
-  padding: 10px 12px;
+  background: var(--ds-dialog-background);
+  padding: var(--ds-space-3);
   margin-top: 0;
-  margin-bottom: 12px;
-  border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
+  margin-bottom: var(--ds-space-3);
+  border: 1px solid var(--ds-dialog-border);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-panel);
   /* Prevent the sticky element from triggering layout recalculation
      in the scroll container's content area. */
   contain: layout style;
@@ -707,10 +656,10 @@ watch(() => props.justSent, () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 10px var(--ds-space-4);
   border: 1px solid var(--ds-color-border);
-  border-radius: var(--ds-radius-sm);
-  background: rgb(255 255 255 / .25);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-1);
   color: var(--ds-color-text-muted);
   font-size: var(--ds-text-size-dense);
   cursor: text;
@@ -719,7 +668,11 @@ watch(() => props.justSent, () => {
 }
 .ainews-comment-collapsed:hover {
   border-color: var(--ds-color-border-strong);
-  background: rgb(255 255 255 / .35);
+  background: var(--ds-color-surface-2);
+}
+.ainews-comment-collapsed:focus-visible {
+  outline: var(--ds-focus-ring);
+  outline-offset: 2px;
 }
 .ainews-form-label {
   font-size: var(--ds-text-size-dense);
@@ -772,7 +725,7 @@ watch(() => props.justSent, () => {
 .ainews-replies {
   margin-left: 24px;
   padding-left: 10px;
-  border-left: 2px solid rgb(154 157 166 / .15);
+  border-left: 2px solid var(--ds-color-border-strong);
   gap: 6px;
   max-height: none;
   overflow: visible;
@@ -784,13 +737,13 @@ watch(() => props.justSent, () => {
   padding-left: 8px;
 }
 .ainews-comment {
-  padding: 10px 12px;
-  border: 1px solid rgb(154 157 166 / .12);
-  border-radius: var(--ds-radius-sm);
-  background: rgb(255 255 255 / .25);
+  padding: 10px var(--ds-space-3);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-3);
 }
 .ainews-comment.is-reply {
-  background: rgb(255 255 255 / .15);
+  background: var(--ds-color-surface-2);
 }
 .ainews-comment-head {
   display: flex;
@@ -827,7 +780,7 @@ watch(() => props.justSent, () => {
   cursor: pointer;
 }
 .ainews-vote-btn:hover:not(:disabled) {
-  background: rgb(154 157 166 / .12);
+  background: var(--ds-color-hover);
 }
 .ainews-vote-btn.is-voted {
   color: var(--ds-color-accent);
@@ -849,7 +802,7 @@ watch(() => props.justSent, () => {
   cursor: pointer;
 }
 .ainews-link-btn:hover {
-  background: rgb(154 157 166 / .12);
+  background: var(--ds-color-hover);
 }
 .ainews-link-btn.is-danger {
   color: var(--ds-color-danger);
@@ -890,7 +843,7 @@ watch(() => props.justSent, () => {
 .ainews-comment-content :deep(pre) {
   margin: 4px 0;
   padding: 6px 10px;
-  background: rgb(255 255 255 / .35);
+  background: var(--ds-color-surface-1);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
   font-family: var(--ds-font-mono);
@@ -915,7 +868,7 @@ watch(() => props.justSent, () => {
   font-size: var(--ds-text-size-caption);
 }
 .ainews-comment-content :deep(mark) {
-  background: rgb(250 204 21 / .35);
+  background: var(--ds-color-mark);
   border-radius: 2px;
 }
 .ainews-comment-content :deep(.mention),

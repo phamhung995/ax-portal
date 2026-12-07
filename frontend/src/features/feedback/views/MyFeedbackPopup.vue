@@ -135,7 +135,7 @@ function close() {
   padding: var(--ds-space-3);
   border: 1px solid var(--ds-color-border);
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-bg-secondary, rgba(255, 255, 255, 0.02));
+  background: var(--ds-overlay-02);
 }
 .mf-resolution-label {
   margin: 0 0 var(--ds-space-1);
