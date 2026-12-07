@@ -212,14 +212,15 @@ function onPageSize(size: number) {
   runSearch(true)
 }
 
-// ── Detail open (300ms delay + double-click cancel) ────────────────────────
-let detailTimer: ReturnType<typeof setTimeout> | null = null
+// ── Detail open (mở ngay khi bấm) ───────────────────────────────────────────
+// Trước đây click đơn chờ 300ms để phân biệt double-click, nhưng double-click
+// cũng mở đúng popup này nên delay không mua được gì — lần nào bấm cũng trễ
+// vượt ngưỡng ~100ms mà người dùng cảm nhận là "tức thì".
 function openDetail(id: number) {
   detailMcpId.value = id
 }
 function onNameClick(id: number) {
-  if (detailTimer) clearTimeout(detailTimer)
-  detailTimer = setTimeout(() => openDetail(id), 300)
+  openDetail(id)
 }
 function onGridDblClick(event: MouseEvent) {
   const target = event.target as HTMLElement
@@ -230,8 +231,6 @@ function onGridDblClick(event: MouseEvent) {
   const index = Array.prototype.indexOf.call(tbody.children, rowEl)
   const item = s.items[index]
   if (item) {
-    if (detailTimer) clearTimeout(detailTimer)
-    detailTimer = null
     openDetail(item.id)
   }
 }

@@ -108,6 +108,14 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-tabpanel { padding-top: var(--ds-space-6); }
 .p-dialog { color: var(--ds-color-text-primary); font-family: var(--ds-font-sans); width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: var(--ds-space-6); overflow: auto; margin: auto; --ds-surface-tint: var(--ds-dialog-background); --ds-surface-blur: var(--ds-dialog-blur); border-color: var(--ds-color-border-strong); border-radius: var(--ds-radius-lg); box-shadow: none; }
 .p-dialog::backdrop { background: var(--ds-dialog-scrim); }
+/* Animation mở dialog: dialog dùng <dialog> native nên không có Vue
+   <Transition>; dùng keyframe cho lúc mở. Lúc đóng vẫn tức thì (giới hạn
+   của showModal/close). prefers-reduced-motion được tôn trọng bởi quy tắc
+   chung ở cuối file này. */
+.p-dialog[open] { animation: p-dialog-in var(--ds-duration-normal) var(--ds-ease); }
+.p-dialog[open]::backdrop { animation: p-dialog-backdrop-in var(--ds-duration-normal) var(--ds-ease); }
+@keyframes p-dialog-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+@keyframes p-dialog-backdrop-in { from { opacity: 0; } }
 .p-dialog--sm { width: min(400px, calc(100vw - 32px)); }
 .p-dialog--lg { width: min(720px, calc(100vw - 32px)); }
 .p-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-4); }

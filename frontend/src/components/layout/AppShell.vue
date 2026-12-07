@@ -632,7 +632,11 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
       <div v-if="isNarrow && sidebarOpen" class="nx-scrim" @click="sidebarOpen = false"></div>
 
       <main class="nx-main" :class="{ 'nx-main--intro': isIntroduction }">
-        <RouterView />
+        <RouterView v-slot="{ Component }">
+          <Transition name="nx-route" mode="out-in">
+            <component :is="Component" />
+          </Transition>
+        </RouterView>
       </main>
     </div>
 
@@ -643,6 +647,16 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 </template>
 
 <style scoped>
+/* Fade chuyển trang (150–200ms, dùng token thời gian chung của design system).
+   Trước đây <RouterView> không bọc <Transition> nên chuyển trang cắt cứng. */
+.nx-route-enter-active,
+.nx-route-leave-active {
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
+}
+.nx-route-enter-from,
+.nx-route-leave-to {
+  opacity: 0;
+}
 .nx-shell {
   min-height: 100vh;
   display: flex;
