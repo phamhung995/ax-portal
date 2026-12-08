@@ -220,10 +220,6 @@
    * theo theme (light mode sẽ tàng hình trên nền tối). */
   --ds-email-background: #ffffff;
   --ds-email-text: #000000;
-  --ds-banner-background: #141414;
-  --ds-on-banner-text: #ffffff;
-  --ds-on-banner-text-muted: #d6d6d6;
-  --ds-on-banner-border: rgb(255 255 255 / .10);
   /* Scrollbar tinh tế theo theme (khung cố định 07/12/2026): thumb đơn sắc
    * alpha theo theme, track trong suốt — dùng cho mọi vùng cuộn trong card. */
   --ds-scrollbar-thumb: rgb(255 255 255 / .32);

@@ -366,129 +366,6 @@ function injectTabIcons(root: ParentNode) {
   })
 }
 
-// ── Home banner (interactive robot, background layer) ───────────────────────
-// The banner is a standalone page (public/home-banner/) loaded in an iframe
-// behind the tab content (z-index 0 vs 1). The iframe gives perfect teardown
-// (unmount → browser destroys the page: rAF loops, WebGL context, listeners)
-// and isolates the banner's global CSS. The robot runs autonomously (roam,
-// expressions, slogan writing) AND is interactive (click for hearts, drag
-// to move) — the tab content above it is click-through (pointer-events:
-// none) with interactive elements re-enabled, so clicks on empty space
-// reach the robot while buttons/links stay clickable. Translations are
-// posted into the iframe (postMessage).
-const bannerIframe = ref<HTMLIFrameElement | null>(null)
-const BANNER_SRC = '/home-banner/index.html'
-
-// Banner height = from the top of .home down to the bottom of the ACTIVE
-// tab's KPI row (both tabs end their first block with a KPI row). Syncing to
-// the active tab keeps the robot banner behind that tab's KPI cards, so the
-// glass cards look equally transparent on both tabs (the cards sit on the
-// banner, not on the plain page background). The community KPI region is the
-// reference for the community tab; the chart KPI row (v-if, present once the
-// chart data loads) is the reference for the chart tab. A ResizeObserver
-// keeps the iframe in sync when a KPI row reflows (loading → cards, error,
-// narrow screens stacking the cards, admin alert banners appearing).
-const homeEl = ref<HTMLElement | null>(null)
-const kpiRegionEl = ref<HTMLElement | null>(null)
-const chartKpiRowEl = ref<HTMLElement | null>(null)
-const chartFilterBarEl = ref<HTMLElement | null>(null)
-let bannerHeightObserver: ResizeObserver | null = null
-
-function syncBannerHeight() {
-  const home = homeEl.value
-  const kpi = activeTab.value === 'chart' && chartKpiRowEl.value
-    ? chartKpiRowEl.value
-    : kpiRegionEl.value
-  const iframe = bannerIframe.value
-  if (!home || !kpi || !iframe) return
-  const h = kpi.getBoundingClientRect().bottom - home.getBoundingClientRect().top
-  if (h > 0) iframe.style.height = `${Math.ceil(h)}px`
-}
-
-// Post the right edge of the Chart-tab filter controls (TIME RANGE / TYPE),
-// relative to the banner iframe, so the banner can flip its speech bubble to
-// the robot's right side when the bubble would overlap them. The filter bar
-// is v-if (admin + Chart tab) and reflows on language switch / resize, so the
-// value is re-posted on every relevant change. The right edge is measured on
-// the LAST filter group (the bar itself is full-width, so its right edge would
-// be the whole tab). Called via nextTick because the Chart panel uses v-show
-// — measuring before the DOM update returns 0.
-function postFilterControls() {
-  nextTick(() => {
-    const iframe = bannerIframe.value
-    if (!iframe) return
-    const bar = activeTab.value === 'chart' ? chartFilterBarEl.value : null
-    const groups = bar ? Array.from(bar.querySelectorAll<HTMLElement>('.chart-filter-group')) : []
-    const last = groups[groups.length - 1]
-    const right = last
-      ? Math.round(last.getBoundingClientRect().right - iframe.getBoundingClientRect().left)
-      : null
-    iframe.contentWindow?.postMessage({ type: 'home-banner-filter-right', right }, '*')
-  })
-}
-
-function buildBannerI18n() {
-  const m = i18n.messages
-  const pick = (key: string) => m[key]
-  // Collect every banner.slogan.N key dynamically (N = 0,1,2,...) so a new
-  // slogan added in Translation Management ("Message term") is picked up
-  // automatically on the next i18n refresh — no code change needed.
-  const sloganKeys: string[] = []
-  for (const key of Object.keys(m)) {
-    const match = /^banner\.slogan\.(\d+)$/.exec(key)
-    if (match) sloganKeys.push(key)
-  }
-  sloganKeys.sort((a, b) => Number(a.split('.').pop()) - Number(b.split('.').pop()))
-  // Every home.banner.speech.* key is sent as a flat map (key = the suffix)
-  // plus a pool of all values — so a phrase added in Translation Management
-  // is spoken by the robot automatically, and a deleted phrase is no longer
-  // spoken (banner.js falls back to English only before the first load).
-  const speech: Record<string, string> = {}
-  const phrasePool: string[] = []
-  for (const key of Object.keys(m)) {
-    const match = /^home\.banner\.speech\.(.+)$/.exec(key)
-    if (!match) continue
-    const value = m[key]
-    speech[match[1]] = value
-    if (value) phrasePool.push(value)
-  }
-  // Personalized greeting: substitute {name} with the logged-in user's
-  // display name (Home SRS §5.3 greeting region uses the same source).
-  const userName = auth.user?.userName?.trim() || 'friend'
-  const greeting = pick('home.banner.greeting')?.replaceAll('{name}', userName)
-  return {
-    caption: pick('banner.caption'),
-    hint: pick('home.banner.hint'),
-    greeting,
-    slogans: sloganKeys.map((key) => pick(key)),
-    speech,
-    phrasePool,
-    // True once the i18n messages have loaded — lets banner.js distinguish
-    // "not loaded yet" (use English fallback) from "key was deleted" (stay
-    // silent instead of falling back).
-    loaded: Object.keys(m).length > 0,
-  }
-}
-
-function postBannerI18n() {
-  bannerIframe.value?.contentWindow?.postMessage(
-    { type: 'home-banner-i18n', messages: buildBannerI18n() },
-    '*',
-  )
-}
-
-function onBannerLoad() {
-  postBannerI18n()
-  postFilterControls()
-}
-
-// Re-post when the messages change (initial load / language switch). Language
-// switch also reflows the Chart filter bar, so re-post its right edge too.
-watch(() => i18n.messages, () => {
-  postBannerI18n()
-  postFilterControls()
-})
-
 // ── Lifecycle ───────────────────────────────────────────────────────────────
 onMounted(async () => {
   // Each region loads independently (Home SRS §5.9).
@@ -496,42 +373,6 @@ onMounted(async () => {
   loadCommunity()
   loadRequests()
   loadNews()
-  // Banner height: track the KPI region (bottom edge = banner bottom) and
-  // .home (top edge). The KPI region reflows on load/error/narrow screens
-  // and admin alert banners push it down — the observer covers all of that.
-  bannerHeightObserver = new ResizeObserver(syncBannerHeight)
-  if (kpiRegionEl.value) bannerHeightObserver.observe(kpiRegionEl.value)
-  if (homeEl.value) bannerHeightObserver.observe(homeEl.value)
-  syncBannerHeight()
-  // The chart KPI row is v-if (absent while loading/error/empty), so attach
-  // the observer whenever it (re)appears.
-  watch(chartKpiRowEl, (el, prev) => {
-    bannerHeightObserver?.disconnect()
-    if (kpiRegionEl.value) bannerHeightObserver?.observe(kpiRegionEl.value)
-    if (el) bannerHeightObserver?.observe(el)
-    if (homeEl.value) bannerHeightObserver?.observe(homeEl.value)
-    syncBannerHeight()
-  })
-  // Switching tabs changes which KPI row anchors the banner bottom — re-sync
-  // so the active tab's cards sit on the banner (same transparency look).
-  watch(activeTab, () => {
-    syncBannerHeight()
-    postFilterControls()
-  })
-  // The chart KPI row is present while loading (skeletons) — the row height
-  // changes when the real values land, and the ResizeObserver can miss that
-  // (skeleton vs. values can render at the same box height). Re-sync
-  // explicitly on the loading transition so the banner bottom tracks the
-  // final KPI row.
-  watch(chartLoading, syncBannerHeight)
-  // The Chart filter bar (TIME RANGE / TYPE) is v-if and reflows on language
-  // switch — post its right edge whenever it (re)appears.
-  watch(chartFilterBarEl, (el, prev) => {
-    if (el) bannerHeightObserver?.observe(el)
-    postFilterControls()
-  })
-  // Window resize shifts the filter bar relative to the banner iframe.
-  window.addEventListener('resize', postFilterControls)
   // Tab icons: observe the tab list so the SVGs are (re)injected whenever
   // PrismTabs re-renders its buttons (e.g. language switch).
   const tablist = document.querySelector<HTMLElement>('.home .p-tablist')
@@ -555,25 +396,11 @@ onBeforeUnmount(() => {
   tabIconObserver = null
   chartPanelObserver?.disconnect()
   chartPanelObserver = null
-  bannerHeightObserver?.disconnect()
-  bannerHeightObserver = null
-  window.removeEventListener('resize', postFilterControls)
 })
 </script>
 
 <template>
-  <div ref="homeEl" class="home">
-    <!-- Interactive robot banner (standalone page in an iframe — perfect
-         teardown + CSS isolation). Background layer behind the tab content. -->
-    <iframe
-      ref="bannerIframe"
-      class="home-banner-bg"
-      :src="BANNER_SRC"
-      :title="t('home.banner.aria')"
-      aria-hidden="true"
-      tabindex="-1"
-      @load="onBannerLoad"
-    ></iframe>
+  <div class="home">
     <PrismTabs
       v-model="activeTab"
       :label="t('home.title')"
@@ -583,7 +410,7 @@ onBeforeUnmount(() => {
       <template v-if="auth.isAdmin" #chart>
         <section class="home-chart-tab">
           <!-- Filter bar (Home_Chart_SRS §4.2) -->
-          <div ref="chartFilterBarEl" class="chart-filter-bar p-card p-glass">
+          <div class="chart-filter-bar p-card p-glass">
             <div class="chart-filter-group">
               <span class="chart-filter-label">{{ t('home.chart.periodLabel') }}</span>
               <div class="seg" role="group" :aria-label="t('home.chart.periodLabel')">
@@ -648,11 +475,9 @@ onBeforeUnmount(() => {
           />
 
           <template v-else>
-            <!-- KPI tiles — system totals (Home_Chart_SRS §4.3). ref: banner
-                 height reference for the chart tab (banner bottom = this row's
-                 bottom, so the glass cards sit on the banner like the
+            <!-- KPI tiles — system totals (Home_Chart_SRS §4.3).
                  community KPI cards). -->
-            <div ref="chartKpiRowEl" class="chart-kpi-row">
+            <div class="chart-kpi-row">
               <template v-if="chartLoading">
                 <div v-for="i in 5" :key="i" class="chart-kpi p-glass">
                   <PrismSkeleton height="12px" width="70%" />
@@ -768,9 +593,8 @@ onBeforeUnmount(() => {
             </template>
           </PrismAlert>
 
-          <!-- KPI region (6 cards, one row — Home SRS §5.6). ref: banner
-               height reference (banner bottom = KPI region bottom). -->
-          <section ref="kpiRegionEl" class="kpi-region" :aria-label="t('home.keyMetricsAria')">
+          <!-- KPI region (6 cards, one row — Home SRS §5.6). -->
+          <section class="kpi-region" :aria-label="t('home.keyMetricsAria')">
             <template v-if="kpiLoading">
               <div v-for="i in 6" :key="i" class="p-card p-glass kpi-card">
                 <PrismSkeleton height="14px" width="60%" />
@@ -1030,62 +854,6 @@ onBeforeUnmount(() => {
   /* Pull the tab bar up against the app header (main padding is 16px) */
   margin-top: calc(-1 * var(--ds-space-2));
 }
-/* Interactive robot banner — background layer behind the tab content.
-   The iframe page is self-contained (public/home-banner/). Height is set
-   at runtime by syncBannerHeight() (top of .home → bottom of the KPI
-   region, both tabs), but v2.0 caps it at 120px via max-height below.
-   The iframe itself receives pointer events (so the robot is interactive,
-   like the v3 demo) — the tab content above it is click-through instead
-   (see .home > .p-tabs below). */
-.home-banner-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  /* v2.0 Linear: the robot banner is a compact 120px strip, not a full
-     hero. syncBannerHeight() still sets an inline height from the KPI
-     region, but max-height caps it — the robot stays interactive (it is
-     the chatbot's face) while the page below it sits on the flat canvas. */
-  height: 120px;
-  max-height: 120px;
-  z-index: 0;
-  /* Banner robot giữ khung tối như "màn hình" riêng ở cả hai theme
-     (iframe tự vẽ nền tối). Không đường kẻ dưới (07/12/2026): tách khỏi
-     nội dung bằng sắc độ nền tối + bo góc + bóng mềm token. Chữ trần đè
-     lên banner dùng token --ds-on-banner-* cố định (xem cuối file). */
-  border: 0;
-  box-shadow: var(--ds-shadow-panel);
-  background: var(--ds-banner-background);
-  /* The height is set at runtime by syncBannerHeight() — without a
-     transition the iframe jumps from the CSS fallback (180–230px) to the
-     KPI-anchored height in one frame, and the robot visibly resizes
-     (the "giật to nhỏ" on first load). Animating the height makes the
-     banner's ResizeObserver follow smoothly, so the robot rescales
-     gradually instead of snapping. */
-  transition: height .35s ease-out;
-  /* Bo cả bốn góc như một "màn hình" lồng trong khối nội dung nổi —
-     banner không còn chạm cạnh card chính nên góc vuông trên cùng
-     không còn lý do giữ. */
-  border-radius: var(--ds-radius-md);
-}
-.home > .p-tabs {
-  position: relative;
-  z-index: 1;
-  /* Click-through: the tab content sits above the banner iframe, so it
-     would swallow every pointer event and the robot could never be
-     clicked/dragged. Make the content transparent to the pointer — but
-     re-enable it on every interactive element (buttons, links, inputs),
-     which stay fully clickable. Clicks on empty space (card padding,
-     gaps, the tab bar background) fall through to the robot. */
-  pointer-events: none;
-}
-.home .p-tabs :deep(button),
-.home .p-tabs :deep(a),
-.home .p-tabs :deep(input),
-.home .p-tabs :deep(select),
-.home .p-tabs :deep(textarea) {
-  pointer-events: auto;
-}
 /* Tab content sits closer to the underline — the design-system default
    .p-tabpanel padding-top (24px) leaves a visible gap. */
 .home :deep(.p-tabpanel) {
@@ -1181,11 +949,6 @@ onBeforeUnmount(() => {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
-/* The banner sits BEHIND the chart tab's first block (banner bottom = KPI
-   row bottom), so the default p-glass fill + blur would hide the robot and
-   slogan. Keep these cards nearly transparent — light fill, no blur/shadow,
-   border only — so the home banner stays clearly visible through them. */
-.chart-filter-bar,
 .chart-kpi {
   background: var(--ds-overlay-05);
   -webkit-backdrop-filter: none;
@@ -1427,30 +1190,14 @@ onBeforeUnmount(() => {
 .greeting {
   min-width: 0;
 }
-/* Chữ trần đè lên dải banner robot tối (tab + lời chào) dùng token
- * --ds-on-banner-* cố định cả hai theme (07/12/2026): token chữ theo
- * theme ở light mode gần như tàng hình trên nền banner tối (tương
- * phản 1.12). Gạch chân accent của tab đang chọn giữ nguyên. */
-.home :deep(.p-tablist) {
-  border-bottom-color: var(--ds-on-banner-border);
-}
-.home :deep(.p-tablist > button) {
-  color: var(--ds-on-banner-text-muted);
-}
-.home :deep(.p-tablist > button:hover:not([aria-selected=true])) {
-  color: var(--ds-on-banner-text);
-}
-.home :deep(.p-tablist > button[aria-selected=true]) {
-  color: var(--ds-on-banner-text);
-}
 .home .greeting-title {
   margin: 0;
-  color: var(--ds-on-banner-text);
+  color: var(--ds-color-title);
 }
 .greeting-meta {
   margin: 2px 0 0;
   font-size: var(--ds-text-size-caption);
-  color: var(--ds-on-banner-text-muted);
+  color: var(--ds-color-text-muted);
 }
 
 .compact-banner {
