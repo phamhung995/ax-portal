@@ -193,6 +193,13 @@ for (const file of walk(SRC)) {
         console.error(`${relative(process.cwd(), file)}: accent cho tên/tiêu đề/số liệu ngoài trạng thái tương tác — ${selector}`)
         violations++
       }
+      // Control text must use --ds-text-size-control(-dense), never the
+      // 16px title token (bug 08/12/2026: MCP dependency placeholder).
+      if (/font-size:\s*var\(--ds-text-size-title-dialog\)/.test(body)
+          && /(input|placeholder|combobox|select|textarea|field|control)/i.test(selector)) {
+        console.error(`${relative(process.cwd(), file)}: chữ control dùng token tiêu đề 16px (dùng --ds-text-size-control) — ${selector}`)
+        violations++
+      }
       if (/color:\s*var\(--ds-color-(success|warning)\)/.test(body)
           && /(kpi|stat-value|stat-number)/i.test(selector)
           && !/kpi-value--warning|star/i.test(selector)) {

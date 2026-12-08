@@ -387,7 +387,8 @@ async function onSave() {
   border: none;
   background: none;
   color: var(--ds-color-text-primary);
-  font: inherit;
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-size-control);
   padding: 2px 0;
   outline: none;
 }

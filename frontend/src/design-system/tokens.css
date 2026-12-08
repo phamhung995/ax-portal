@@ -139,6 +139,12 @@
   --ds-text-size-title-page: 20px;
   --ds-text-size-kpi: 20px;
   --ds-text-size-page-title: 28px;
+  /* Control text (08/12/2026): mọi ô nhập/select/textarea/placeholder dùng
+     token này, không mượn token tiêu đề. Muốn đổi cỡ chữ form toàn hệ thì
+     sửa đúng một dòng ở đây. Dense = vùng tìm kiếm/bảng gọn (13px). */
+  --ds-text-size-control: var(--ds-text-size-body);
+  --ds-text-size-control-dense: var(--ds-text-size-dense);
+  --ds-text-size-placeholder: var(--ds-text-size-control);
   --ds-text-weight-regular: 400;
   --ds-text-weight-medium: 500;
   --ds-text-weight-semibold: 600;

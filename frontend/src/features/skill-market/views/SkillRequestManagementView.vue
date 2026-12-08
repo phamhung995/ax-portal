@@ -393,7 +393,7 @@ onBeforeUnmount(() => {
   background: var(--ds-input-background);
   color: var(--ds-color-text-muted);
   font: inherit;
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-control);
   padding: 12px 16px;
   border-radius: 24px;
   cursor: pointer;
@@ -602,7 +602,7 @@ onBeforeUnmount(() => {
 }
 .widget h3 {
   margin: 0;
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
   font-weight: var(--ds-text-weight-semibold);
 }
 .widget-list {

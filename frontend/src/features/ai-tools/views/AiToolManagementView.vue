@@ -791,7 +791,8 @@ onMounted(() => {
   border: none;
   background: none;
   color: var(--ds-color-text-primary);
-  font: inherit;
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-size-control-dense);
   padding: 2px 0;
   outline: none;
 }
@@ -1057,7 +1058,7 @@ onMounted(() => {
 }
 .map-stage-name {
   font-weight: var(--ds-text-weight-semibold);
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

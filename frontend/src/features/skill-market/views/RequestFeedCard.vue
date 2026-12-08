@@ -379,7 +379,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 }
 .card-name {
   font-weight: var(--ds-text-weight-semibold);
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
 }
 .card-time-row {
   display: inline-flex;
@@ -392,7 +392,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 }
 .card-title {
   margin: 0;
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
   font-weight: var(--ds-text-weight-semibold);
   line-height: var(--ds-text-lh-title-dialog);
   color: var(--ds-color-title);
@@ -420,7 +420,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
 .card-desc {
   margin: 0;
   color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
   line-height: 1.6;
 }
 .card-desc :deep(p) {

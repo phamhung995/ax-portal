@@ -14,7 +14,8 @@
 .p-button--primary:active:not(:disabled) { background: var(--ds-button-primary-active-background); box-shadow: none; } .p-button--accent:active:not(:disabled) { background: var(--ds-color-accent-focus); box-shadow: none; } .p-button--secondary:active:not(:disabled), .p-button--ghost:active:not(:disabled) { background: var(--ds-color-active); } .p-button--danger:active:not(:disabled) { background: color-mix(in srgb, var(--ds-color-danger) 25%, transparent); }
 .p-button:disabled, .p-icon-button:disabled { cursor: not-allowed; color: var(--ds-color-text-muted); border-color: var(--ds-color-border); box-shadow: none; background: var(--ds-overlay-12); }
 :where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: var(--ds-focus-ring); outline-offset: 4px; }
-.p-field { display: grid; gap: var(--ds-space-2); font-size: var(--ds-text-size-body); min-width: 0; align-content: start; }
+input, select, textarea { font-family: var(--ds-font-sans); font-size: var(--ds-text-size-control); }
+.p-field { display: grid; gap: var(--ds-space-2); font-size: var(--ds-text-size-control); min-width: 0; align-content: start; }
 .p-field label { font-size: var(--ds-text-size-body); font-weight: var(--ds-text-weight-medium); line-height: 1.4; color: var(--ds-color-text-secondary); }
 .p-required, .p-field-error { color: var(--ds-color-danger); }
 .p-input-wrap { display: flex; align-items: center; gap: var(--ds-space-2); padding: 0 var(--ds-space-3); border: 1px solid var(--ds-input-border); border-radius: var(--ds-radius-md); background: var(--ds-input-background); color: var(--ds-color-text-muted); transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast); }
@@ -25,7 +26,7 @@
 .p-input-wrap:has([aria-invalid=true]) { border-color: var(--ds-color-danger); }
 .p-input-wrap:has([aria-invalid=true]):focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-danger) 10%, transparent); }
 .p-input-wrap input { width: 100%; min-width: 0; min-height: var(--ds-control-height); padding: 0; background: transparent; border: 0; color: var(--ds-color-text-primary); font: inherit; outline-offset: -3px; }
-.p-input-wrap input::placeholder, .p-control::placeholder { color: var(--ds-color-text-muted); }
+.p-input-wrap input::placeholder, .p-control::placeholder { color: var(--ds-color-text-muted); font-size: var(--ds-text-size-placeholder); }
 /* Date picker — input[type=date] + native calendar indicator (popup kế thừa color-scheme theo theme) */
 .p-input-wrap input[type="date"] { color-scheme: inherit; }
 .p-input-wrap input[type="date"]::-webkit-calendar-picker-indicator { width: 26px; height: 26px; padding: 2px; cursor: pointer; border-radius: 6px; opacity: .75; filter: var(--ds-date-indicator-filter); transition: opacity var(--ds-duration-fast), background var(--ds-duration-fast); }
@@ -73,7 +74,7 @@
 .p-time-done { grid-column: 1 / -1; justify-self: end; min-height: 32px; padding: 0 14px; border: 1px solid var(--ds-color-accent); border-radius: var(--ds-radius-sm); background: var(--ds-color-accent); color: var(--ds-color-on-accent); font: var(--ds-text-weight-semibold) var(--ds-text-size-dense) var(--ds-font-sans); cursor: pointer; }
 .p-field-hint, .p-field-error { margin: 0; font-size: var(--ds-text-size-caption); line-height: var(--ds-text-lh-caption); }
 .p-field-hint, .p-counter { color: var(--ds-color-text-muted); }
-.p-control { width: 100%; min-height: var(--ds-control-height); padding: 8px 12px; background: var(--ds-input-background); border: 1px solid var(--ds-input-border); border-radius: var(--ds-radius-md); color: var(--ds-color-text-primary); font: inherit; transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast); }
+.p-control { width: 100%; min-height: var(--ds-control-height); padding: 8px 12px; background: var(--ds-input-background); border: 1px solid var(--ds-input-border); border-radius: var(--ds-radius-md); color: var(--ds-color-text-primary); font-family: var(--ds-font-sans); font-size: var(--ds-text-size-control); transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast); }
 @media (hover: hover) { .p-control:hover:not(:focus):not([aria-invalid=true]):not(:disabled) { border-color: var(--ds-color-border-strong); background: var(--ds-input-hover-background); } }
 .p-control:focus { border-color: var(--ds-color-accent); background: var(--ds-input-focus-background); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-accent) 10%, transparent); outline: none; }
 select.p-control { color-scheme: inherit; cursor: pointer; }

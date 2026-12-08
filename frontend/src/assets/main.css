@@ -200,30 +200,29 @@ input[type='checkbox']:disabled {
 /* ── Compact search panels (app-level override of design-system sizes) ─────
    Search areas on list screens (Skill Management, User Management, AI News)
    use a tighter 34px control height + 13px font so the panel doesn't eat
-   vertical space. Design-system defaults (44px / 16px) are kept everywhere
-   else (forms, popups). */
+   vertical space. Form/popup controls use --ds-text-size-control (14px). */
 .search,
 .ainews-search-body {
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 .search .p-field,
 .ainews-search-body .p-field {
   gap: var(--ds-space-1);
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 .search .p-label,
 .ainews-search-body .p-label {
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 .search .p-input-wrap,
 .ainews-search-body .p-input-wrap {
   min-height: 34px;
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 .search .p-input-wrap input,
 .ainews-search-body .p-input-wrap input {
   min-height: 34px;
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 /* Multi-select combobox: keep the chip row at the same 34px height as
    single-select controls (design default is 44px via --ds-control-height). */
@@ -243,7 +242,7 @@ input[type='checkbox']:disabled {
 .ainews-search-body .p-button {
   min-height: 34px;
   padding: 0 var(--ds-space-3);
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 .search .search-grid,
 .ainews-search-body .ainews-search-row {
@@ -258,14 +257,14 @@ input[type='checkbox']:disabled {
    <body> (tagged .search-combobox-panel by AppShell) — compact them to match
    the 34px/13px search controls. */
 .search-combobox-panel {
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 .search-combobox-panel .p-combobox-list {
   padding: var(--ds-space-1);
 }
 .search-combobox-panel .p-combobox-list li {
   padding: 5px var(--ds-space-3);
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-control-dense);
 }
 .search-combobox-panel .p-combobox-checkbox {
   width: 14px;

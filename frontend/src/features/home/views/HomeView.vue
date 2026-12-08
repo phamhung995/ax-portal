@@ -1053,7 +1053,7 @@ onBeforeUnmount(() => {
 }
 .chart-radar-frame :deep(h3) {
   margin: 0;
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
 }
 /* 3 radars per row; an odd last row is centered; cells in the same row
    stretch to equal height (flex default align-items: stretch). */
@@ -1089,7 +1089,7 @@ onBeforeUnmount(() => {
   margin-left: -24%;
 }
 .chart-radar-name {
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
   font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
   max-width: 100%;
@@ -1562,7 +1562,7 @@ onBeforeUnmount(() => {
 }
 .bottom-card :deep(h3) {
   margin: 0;
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
 }
 .view-all-link {
   border: none;

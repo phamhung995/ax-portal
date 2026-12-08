@@ -327,8 +327,8 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
 
 <style scoped>
 .mcp-dep-section { margin-bottom: 0; }
-/* 2026-11-05: input button (Cowork pattern) — same look/size as the normal
-   form fields (44px/16px). */
+/* Input button (Cowork pattern) — same look/size as normal form fields:
+   control height + --ds-text-size-control, như mọi ô nhập khác. */
 .mcp-dep-input-btn {
   display: flex;
   align-items: center;
@@ -339,8 +339,8 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   border-radius: var(--ds-radius-sm);
   background: var(--ds-input-background);
   color: var(--ds-color-text-primary);
-  font: inherit;
-  font-size: var(--ds-text-size-title-dialog);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-size-control);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -425,7 +425,7 @@ defineExpose({ addMcpsFromDetails, refresh, initFromExisting })
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: var(--ds-text-size-body);
+  font-size: var(--ds-text-size-caption);
   line-height: 1;
   padding: 0;
 }

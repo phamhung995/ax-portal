@@ -643,7 +643,8 @@ function confirmDiscard() {
   border: none;
   background: none;
   color: var(--ds-color-text-primary);
-  font: inherit;
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-size-control);
   padding: 2px 0;
   outline: none;
 }
@@ -667,7 +668,7 @@ function confirmDiscard() {
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-title-dialog);
+  font-size: var(--ds-text-size-body);
 }
 .add-file-drop {
   display: grid;
