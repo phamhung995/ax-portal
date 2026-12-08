@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { categoryStyle } from '@/design-system/categoryColor'
 import { useRouter } from 'vue-router'
-import { Eye, MessageCircle, Newspaper, Sparkles, ThumbsUp, TrendingUp } from 'lucide-vue-next'
+import { Bell, CheckCircle2, Clock, Eye, MessageCircle, Newspaper, Sparkles, Star, ThumbsUp, TrendingUp } from 'lucide-vue-next'
 import PrismAlert from '@/design-system/components/PrismAlert.vue'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismCard from '@/design-system/components/PrismCard.vue'
@@ -609,27 +610,27 @@ onBeforeUnmount(() => {
             </template>
             <template v-else-if="summary">
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me' })">
-                <span class="kpi-label">{{ t('home.kpi.mySkills') }}</span>
+                <span class="kpi-label"><span class="p-item-chip kpi-chip" style="--module: var(--ds-module-skill)" aria-hidden="true"><Sparkles :size="14" /></span>{{ t('home.kpi.mySkills') }}</span>
                 <span class="kpi-value">{{ summary.mySkills }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'APPROVED' })">
-                <span class="kpi-label">{{ t('home.kpi.published') }}</span>
+                <span class="kpi-label"><span class="p-item-chip kpi-chip" style="--module: var(--ds-module-market)" aria-hidden="true"><CheckCircle2 :size="14" /></span>{{ t('home.kpi.published') }}</span>
                 <span class="kpi-value">{{ summary.myPublished }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'PENDING_APPROVAL' })">
-                <span class="kpi-label">{{ t('home.kpi.pending') }}</span>
+                <span class="kpi-label"><span class="p-item-chip kpi-chip" style="--module: var(--ds-module-ai-tool)" aria-hidden="true"><Clock :size="14" /></span>{{ t('home.kpi.pending') }}</span>
                 <span class="kpi-value" :class="summary.myPendingApproval > 0 ? 'kpi-value--warning' : 'kpi-value--neutral'">{{ summary.myPendingApproval }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'APPROVED', sortBy: 'viewCount' })">
-                <span class="kpi-label">{{ t('home.kpi.totalViews') }}</span>
+                <span class="kpi-label"><span class="p-item-chip kpi-chip" style="--module: var(--ds-module-home)" aria-hidden="true"><Eye :size="14" /></span>{{ t('home.kpi.totalViews') }}</span>
                 <span class="kpi-value">{{ summary.myTotalViews }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ creator: 'me', status: 'APPROVED', sortBy: 'avgRating' })">
-                <span class="kpi-label">{{ t('home.kpi.avgRating') }}</span>
+                <span class="kpi-label"><span class="p-item-chip kpi-chip" style="--module: var(--ds-module-ai-tool)" aria-hidden="true"><Star :size="14" /></span>{{ t('home.kpi.avgRating') }}</span>
                 <span class="kpi-value kpi-value--sm" :class="hasRating ? '' : 'kpi-value--neutral'">{{ ratingDisplay }}</span>
               </button>
               <button type="button" class="p-card p-glass kpi-card" @click="goToSkills({ subscribed: '1' })">
-                <span class="kpi-label">{{ t('home.kpi.subscribed') }}</span>
+                <span class="kpi-label"><span class="p-item-chip kpi-chip" style="--module: var(--ds-module-ai-news)" aria-hidden="true"><Bell :size="14" /></span>{{ t('home.kpi.subscribed') }}</span>
                 <span class="kpi-value">{{ summary.subscribedSkills }}</span>
               </button>
             </template>
@@ -654,18 +655,18 @@ onBeforeUnmount(() => {
             <template v-else-if="community">
               <PrismCard class="community-card">
                 <template #header>
-                  <h3><Eye :size="16" aria-hidden="true" class="card-title-icon" />{{ t('home.card.hot') }}</h3>
+                  <h3><Eye :size="16" aria-hidden="true" class="card-title-icon" style="color: var(--ds-module-skill)" />{{ t('home.card.hot') }}</h3>
                 </template>
                 <PrismEmptyState v-if="!community.hot.length" :title="t('home.emptyList')" />
                 <ol v-else class="skill-list">
                   <li v-for="(s, i) in community.hot" :key="s.skillId">
                     <button type="button" class="skill-row" @click="openSkill(s)">
                       <span class="row-main">
-                        <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
+                        <span class="skill-rank" :class="i < 3 ? `is-top rank-${i + 1}` : ''">{{ i + 1 }}</span>
                         <span class="skill-name" :title="s.skillName">{{ s.skillName }}</span>
                       </span>
                       <span v-if="s.categories.length || s.stages.length" class="skill-tags">
-                        <span v-for="c in s.categories.slice(0, 2)" :key="'c' + c" class="skill-tag skill-tag--cat" :title="c">{{ c }}</span>
+                        <span v-for="c in s.categories.slice(0, 2)" :key="'c' + c" class="skill-tag skill-tag--cat" :style="categoryStyle(c)" :title="c">{{ c }}</span>
                         <span v-if="s.categories.length > 2" class="skill-tag skill-tag--more">+{{ s.categories.length - 2 }}</span>
                         <span v-for="st in s.stages.slice(0, 2)" :key="'st' + st" class="skill-tag skill-tag--stage" :title="st">{{ st }}</span>
                         <span v-if="s.stages.length > 2" class="skill-tag skill-tag--more">+{{ s.stages.length - 2 }}</span>
@@ -684,7 +685,7 @@ onBeforeUnmount(() => {
 
               <PrismCard class="community-card">
                 <template #header>
-                  <h3><TrendingUp :size="16" aria-hidden="true" class="card-title-icon" />{{ t('home.card.trending') }}</h3>
+                  <h3><TrendingUp :size="16" aria-hidden="true" class="card-title-icon" style="color: var(--ds-module-skill)" />{{ t('home.card.trending') }}</h3>
                   <span class="card-sub">{{ t('home.card.trendingSub') }}</span>
                 </template>
                 <PrismEmptyState v-if="!community.trending.length" :title="t('home.emptyList')" />
@@ -692,11 +693,11 @@ onBeforeUnmount(() => {
                   <li v-for="(s, i) in community.trending" :key="s.skillId">
                     <button type="button" class="skill-row" @click="openSkill(s)">
                       <span class="row-main">
-                        <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
+                        <span class="skill-rank" :class="i < 3 ? `is-top rank-${i + 1}` : ''">{{ i + 1 }}</span>
                         <span class="skill-name" :title="s.skillName">{{ s.skillName }}</span>
                       </span>
                       <span v-if="s.categories.length || s.stages.length" class="skill-tags">
-                        <span v-for="c in s.categories.slice(0, 2)" :key="'c' + c" class="skill-tag skill-tag--cat" :title="c">{{ c }}</span>
+                        <span v-for="c in s.categories.slice(0, 2)" :key="'c' + c" class="skill-tag skill-tag--cat" :style="categoryStyle(c)" :title="c">{{ c }}</span>
                         <span v-if="s.categories.length > 2" class="skill-tag skill-tag--more">+{{ s.categories.length - 2 }}</span>
                         <span v-for="st in s.stages.slice(0, 2)" :key="'st' + st" class="skill-tag skill-tag--stage" :title="st">{{ st }}</span>
                         <span v-if="s.stages.length > 2" class="skill-tag skill-tag--more">+{{ s.stages.length - 2 }}</span>
@@ -715,7 +716,7 @@ onBeforeUnmount(() => {
 
               <PrismCard class="community-card">
                 <template #header>
-                  <h3><Sparkles :size="16" aria-hidden="true" class="card-title-icon" />{{ t('home.card.newSkills') }}</h3>
+                  <h3><Sparkles :size="16" aria-hidden="true" class="card-title-icon" style="color: var(--ds-module-skill)" />{{ t('home.card.newSkills') }}</h3>
                   <button
                     type="button"
                     class="view-all-link"
@@ -729,11 +730,11 @@ onBeforeUnmount(() => {
                   <li v-for="(s, i) in community.new" :key="s.skillId">
                     <button type="button" class="skill-row" @click="openSkill(s)">
                       <span class="row-main">
-                        <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
+                        <span class="skill-rank" :class="i < 3 ? `is-top rank-${i + 1}` : ''">{{ i + 1 }}</span>
                         <span class="skill-name" :title="s.skillName">{{ s.skillName }}</span>
                       </span>
                       <span v-if="s.categories.length || s.stages.length" class="skill-tags">
-                        <span v-for="c in s.categories.slice(0, 2)" :key="'c' + c" class="skill-tag skill-tag--cat" :title="c">{{ c }}</span>
+                        <span v-for="c in s.categories.slice(0, 2)" :key="'c' + c" class="skill-tag skill-tag--cat" :style="categoryStyle(c)" :title="c">{{ c }}</span>
                         <span v-if="s.categories.length > 2" class="skill-tag skill-tag--more">+{{ s.categories.length - 2 }}</span>
                         <span v-for="st in s.stages.slice(0, 2)" :key="'st' + st" class="skill-tag skill-tag--stage" :title="st">{{ st }}</span>
                         <span v-if="s.stages.length > 2" class="skill-tag skill-tag--more">+{{ s.stages.length - 2 }}</span>
@@ -757,7 +758,7 @@ onBeforeUnmount(() => {
           <div class="bottom-row">
             <PrismCard class="bottom-card">
               <template #header>
-                <h3><ThumbsUp :size="16" aria-hidden="true" class="card-title-icon" />{{ t('home.card.newRequest') }}</h3>
+                <h3><ThumbsUp :size="16" aria-hidden="true" class="card-title-icon" style="color: var(--ds-module-market)" />{{ t('home.card.newRequest') }}</h3>
                 <button
                   type="button"
                   class="view-all-link"
@@ -781,7 +782,7 @@ onBeforeUnmount(() => {
                 <li v-for="(r, i) in requests" :key="r.id">
                   <button type="button" class="skill-row" @click="openRequest(r)">
                     <span class="row-main">
-                      <span class="skill-rank" :class="{ 'is-top': i < 3 }">{{ i + 1 }}</span>
+                      <span class="skill-rank" :class="i < 3 ? `is-top rank-${i + 1}` : ''">{{ i + 1 }}</span>
                       <span class="skill-name" :title="r.title">{{ r.title }}</span>
                     </span>
                     <span class="row-meta">
@@ -799,7 +800,7 @@ onBeforeUnmount(() => {
 
             <PrismCard class="bottom-card">
               <template #header>
-                <h3><Newspaper :size="16" aria-hidden="true" class="card-title-icon" />{{ t('home.card.aiNews') }}</h3>
+                <h3><Newspaper :size="16" aria-hidden="true" class="card-title-icon" style="color: var(--ds-module-ai-news)" />{{ t('home.card.aiNews') }}</h3>
                 <button
                   type="button"
                   class="view-all-link"
@@ -1252,10 +1253,14 @@ onBeforeUnmount(() => {
   box-shadow: var(--ds-shadow-card);
 }
 .kpi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
   font-size: var(--ds-text-size-eyebrow);
   font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-secondary);
 }
+.kpi-chip { width: 24px; height: 24px; }
 .kpi-value {
   font: var(--ds-text-weight-semibold) var(--ds-text-size-kpi)/var(--ds-text-lh-kpi) var(--ds-font-sans);
   font-variant-numeric: tabular-nums;
@@ -1384,8 +1389,11 @@ onBeforeUnmount(() => {
   color: var(--ds-color-rank);
 }
 .skill-rank.is-top {
-  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-text-weight-semibold);
 }
+.skill-rank.rank-1 { color: var(--ds-cat-4); background: color-mix(in srgb, var(--ds-cat-4) 16%, transparent); }
+.skill-rank.rank-2 { color: var(--ds-color-text-secondary); background: var(--ds-overlay-10); }
+.skill-rank.rank-3 { color: var(--ds-module-ai-tool); background: color-mix(in srgb, var(--ds-module-ai-tool) 14%, transparent); }
 @media (hover: hover) { .skill-row:hover .skill-name { color: var(--ds-color-link); text-decoration: underline; } }
 .skill-name {
   flex: 1;
@@ -1424,10 +1432,11 @@ onBeforeUnmount(() => {
   border: 1px solid color-mix(in srgb, var(--ds-color-text-muted) 18%, transparent);
 }
 .skill-tag--cat {
-  color: var(--ds-color-text-secondary);
-  background: color-mix(in srgb, var(--ds-color-text-muted) 8%, transparent);
-  border-color: color-mix(in srgb, var(--ds-color-text-muted) 18%, transparent);
+  color: var(--cat, var(--ds-color-text-secondary));
+  background: color-mix(in srgb, var(--cat, var(--ds-color-text-secondary)) 12%, transparent);
+  border-color: color-mix(in srgb, var(--cat, var(--ds-color-text-secondary)) 32%, transparent);
 }
+
 .skill-tag--stage {
   color: var(--ds-color-text-secondary);
   background: color-mix(in srgb, var(--ds-color-text-muted) 8%, transparent);

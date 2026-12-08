@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { categoryStyle, personInitials } from '@/design-system/categoryColor'
 import { useRoute } from 'vue-router'
-import { Download, Plus, Search, X, Bell, LayoutGrid, GitBranch, SlidersHorizontal, ChevronDown } from 'lucide-vue-next'
+import { Download, Plus, Search, X, Bell, LayoutGrid, GitBranch, SlidersHorizontal, ChevronDown, Sparkles } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -660,14 +661,17 @@ watch(
             />
           </template>
           <template #cell-name="{ row }">
-            <button
-              type="button"
-              class="sm-name-link sm-truncate"
-              :title="(row as SkillListItem).name"
-              @click="onNameClick((row as SkillListItem).id)"
-            >
-              {{ (row as SkillListItem).name }}
-            </button>
+            <span class="p-item-cell">
+              <span class="p-item-chip" style="--module: var(--ds-module-skill)" aria-hidden="true"><Sparkles :size="15" /></span>
+              <button
+                type="button"
+                class="sm-name-link sm-truncate"
+                :title="(row as SkillListItem).name"
+                @click="onNameClick((row as SkillListItem).id)"
+              >
+                {{ (row as SkillListItem).name }}
+              </button>
+            </span>
           </template>
           <template #cell-description="{ row }">
             <span class="sm-truncate" :title="stripHtml((row as SkillListItem).description ?? '')">
@@ -681,8 +685,11 @@ watch(
             <BadgeStack :items="(row as SkillListItem).stages" tone="stage" />
           </template>
           <template #cell-creatorName="{ row }">
-            <span class="sm-truncate" :title="(row as SkillListItem).creatorName ?? ''">
-              {{ (row as SkillListItem).creatorName ?? '—' }}
+            <span class="p-creator-cell">
+              <span class="p-avatar-initials" :style="categoryStyle((row as SkillListItem).creatorName ?? '')" aria-hidden="true">{{ personInitials((row as SkillListItem).creatorName) }}</span>
+              <span class="sm-truncate" :title="(row as SkillListItem).creatorName ?? ''">
+                {{ (row as SkillListItem).creatorName ?? '—' }}
+              </span>
             </span>
           </template>
           <template #cell-createdAt="{ row }">
@@ -714,7 +721,7 @@ watch(
           </template>
           <template #cell-rating="{ row }">
             <span v-if="(row as SkillListItem).avgRating != null" class="sm-rating">
-              ★ {{ (row as SkillListItem).avgRating!.toFixed(1) }} ({{ (row as SkillListItem).ratingCount }})
+              <span class="p-rating-star" aria-hidden="true">★</span> {{ (row as SkillListItem).avgRating!.toFixed(1) }} ({{ (row as SkillListItem).ratingCount }})
             </span>
             <span v-else class="sm-norating">{{ t('app.common.noRating') }}</span>
           </template>

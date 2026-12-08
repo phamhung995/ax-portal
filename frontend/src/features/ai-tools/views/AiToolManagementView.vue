@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { Download, LayoutGrid, Plus, Search, X, GitBranch, ChevronDown } from 'lucide-vue-next'
+import { Download, LayoutGrid, Plus, Search, X, GitBranch, ChevronDown, Wrench } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -521,14 +521,17 @@ onMounted(() => {
             <span class="sortable" :class="sortClass('downloadCount')" @click="onSort('downloadCount')">{{ t('app.aiTools.colDownloads') }} <span class="sort-ind" aria-hidden="true"></span></span>
           </template>
           <template #cell-name="{ row }">
-            <button
-              type="button"
-              class="at-name-link"
-              :title="(row as AiToolListItem).name"
-              @click="onNameClick((row as AiToolListItem).id)"
-            >
-              {{ (row as AiToolListItem).name }}
-            </button>
+            <span class="p-item-cell">
+              <span class="p-item-chip" style="--module: var(--ds-module-ai-tool)" aria-hidden="true"><Wrench :size="15" /></span>
+              <button
+                type="button"
+                class="at-name-link"
+                :title="(row as AiToolListItem).name"
+                @click="onNameClick((row as AiToolListItem).id)"
+              >
+                {{ (row as AiToolListItem).name }}
+              </button>
+            </span>
           </template>
           <template #cell-description="{ row }">
             <span class="at-truncate" :title="stripHtml((row as AiToolListItem).description ?? '')">

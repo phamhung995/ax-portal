@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { categoryStyle, personInitials } from '@/design-system/categoryColor'
 import { useRoute } from 'vue-router'
-import { Download, Plus, Search, X, Bell, LayoutGrid, GitBranch, SlidersHorizontal, ChevronDown } from 'lucide-vue-next'
+import { Download, Plus, Search, X, Bell, LayoutGrid, GitBranch, SlidersHorizontal, ChevronDown, Plug } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -603,14 +604,17 @@ watch(
             />
           </template>
           <template #cell-name="{ row }">
-            <button
-              type="button"
-              class="sm-name-link sm-truncate"
-              :title="(row as McpListItem).name"
-              @click="onNameClick((row as McpListItem).id)"
-            >
-              {{ (row as McpListItem).name }}
-            </button>
+            <span class="p-item-cell">
+              <span class="p-item-chip" style="--module: var(--ds-module-mcp)" aria-hidden="true"><Plug :size="15" /></span>
+              <button
+                type="button"
+                class="sm-name-link sm-truncate"
+                :title="(row as McpListItem).name"
+                @click="onNameClick((row as McpListItem).id)"
+              >
+                {{ (row as McpListItem).name }}
+              </button>
+            </span>
           </template>
           <template #cell-description="{ row }">
             <span class="sm-truncate" :title="stripHtml((row as McpListItem).description ?? '')">
@@ -624,8 +628,11 @@ watch(
             <BadgeStack :items="(row as McpListItem).stages" tone="stage" />
           </template>
           <template #cell-creatorName="{ row }">
-            <span class="sm-truncate" :title="(row as McpListItem).creatorName ?? ''">
-              {{ (row as McpListItem).creatorName ?? '—' }}
+            <span class="p-creator-cell">
+              <span class="p-avatar-initials" :style="categoryStyle((row as McpListItem).creatorName ?? '')" aria-hidden="true">{{ personInitials((row as McpListItem).creatorName) }}</span>
+              <span class="sm-truncate" :title="(row as McpListItem).creatorName ?? ''">
+                {{ (row as McpListItem).creatorName ?? '—' }}
+              </span>
             </span>
           </template>
           <template #cell-createdAt="{ row }">
@@ -644,7 +651,7 @@ watch(
           </template>
           <template #cell-rating="{ row }">
             <span v-if="(row as McpListItem).avgRating != null" class="sm-rating">
-              ★ {{ (row as McpListItem).avgRating!.toFixed(1) }} ({{ (row as McpListItem).ratingCount }})
+              <span class="p-rating-star" aria-hidden="true">★</span> {{ (row as McpListItem).avgRating!.toFixed(1) }} ({{ (row as McpListItem).ratingCount }})
             </span>
             <span v-else class="sm-norating">{{ t('app.common.noRating') }}</span>
           </template>
