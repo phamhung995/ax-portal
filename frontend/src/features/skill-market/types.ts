@@ -64,6 +64,12 @@ export interface SkillRequestFeedItem {
   fulfilledSkillName: string | null
   /** Requester decision deadline, ISO string (null unless PENDING_CONFIRM). */
   fulfillmentDeadline: string | null
+  /** Bounty escrow (BA §11): staked points (null = no bounty). */
+  bountyPoints?: number | null
+  /** NONE | ACTIVE | FULFILLED | EXPIRED | REFUNDED. */
+  bountyStatus?: string | null
+  /** Bounty expiry (14 days after staking), ISO string. */
+  bountyExpiresAt?: string | null
 }
 
 /** Contributor (author) reputation (GĐ5, BA §8.5). */

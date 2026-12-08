@@ -30,6 +30,12 @@ export interface SkillListItem {
   reputationScore: number | null
   /** NEW | TRUSTED | POPULAR. */
   reputationTier: string
+  /** Gamification BOOST_* perk currently active on this skill. */
+  boosted?: boolean
+  /** Boost level (1 = small, 2 = large) when boosted. */
+  boostLevel?: number | null
+  /** PRIORITY_REVIEW perk: jumps the admin approval queue. */
+  priorityReview?: boolean
 }
 
 export interface SkillSearchResult {

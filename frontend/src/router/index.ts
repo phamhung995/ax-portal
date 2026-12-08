@@ -126,6 +126,18 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresAdmin: true, frame: 'dense' },
     },
     {
+      path: '/gamification',
+      name: 'gamification',
+      component: () => import('@/features/gamification/views/MyPointsView.vue'),
+      meta: { requiresAuth: true, frame: 'light' },
+    },
+    {
+      path: '/admin/bounty-disputes',
+      name: 'admin-bounty-disputes',
+      component: () => import('@/features/gamification/views/AdminBountyDisputesView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true, frame: 'dense' },
+    },
+    {
       path: '/settings',
       name: 'settings',
       component: () => import('@/features/users/views/SettingsView.vue'),

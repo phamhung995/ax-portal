@@ -5,6 +5,7 @@ import PrismDialog from '@/design-system/components/PrismDialog.vue'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismAlert from '@/design-system/components/PrismAlert.vue'
+import PrismNumberInput from '@/design-system/components/PrismNumberInput.vue'
 import RichTextEditor from '@/components/RichTextEditor.vue'
 import { skillRequestApi } from '@/features/skill-market/api'
 import { toUserError } from '@/lib/api'
@@ -366,6 +367,17 @@ function confirmDiscard() {
           />
         </div>
       </div>
+
+      <!-- Bounty is read-only here: staking/re-staking happens on the detail
+           screen so escrow changes stay explicit (BA §11). -->
+      <PrismNumberInput
+        v-if="item?.bountyPoints != null && item.bountyStatus && item.bountyStatus !== 'NONE'"
+        :model-value="item.bountyPoints"
+        :label="t('app.bounty.stakePointsLabel')"
+        readonly
+        disabled
+        :hint="t('app.bounty.editReadOnlyHint')"
+      />
 
       <PrismAlert tone="info">
         {{ t('app.skillMarket.editHint') }}

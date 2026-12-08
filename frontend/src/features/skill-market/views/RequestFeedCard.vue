@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router'
 import PrismAvatar from '@/design-system/components/PrismAvatar.vue'
 import PrismBadge from '@/design-system/components/PrismBadge.vue'
 import ReputationBadge from '@/features/skills/components/ReputationBadge.vue'
+import BountyBadge from '@/features/gamification/components/BountyBadge.vue'
 import SkillDetailPopup from '@/features/skills/views/SkillDetailPopup.vue'
 import { skillRequestApi } from '@/features/skill-market/api'
 import { toUserError } from '@/lib/api'
@@ -172,6 +173,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
             :score="item.reputationScore"
             new-hint="Mới: chưa đủ lượt bình chọn để xếp hạng (cần 5)"
           />
+          <BountyBadge :points="item.bountyPoints" :status="item.bountyStatus" />
         </span>
       </div>
       <!-- Kebab menu (creator only) -->

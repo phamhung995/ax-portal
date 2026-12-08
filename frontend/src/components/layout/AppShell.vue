@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, Building2, Check, ChevronsLeft, ChevronsRight, Inbox, Info, Languages, LayoutGrid, Lightbulb, LogOut, Menu, MonitorSmartphone, Moon, Newspaper, Settings, Sun, Users, X, Sparkles, Wrench, Plug } from 'lucide-vue-next'
+import { Bell, Building2, Check, ChevronsLeft, ChevronsRight, Coins, Inbox, Info, Languages, LayoutGrid, Lightbulb, LogOut, Menu, MonitorSmartphone, Moon, Newspaper, Scale, Settings, Sun, Users, X, Sparkles, Wrench, Plug } from 'lucide-vue-next'
 import PrismAmbientBackground from '@/design-system/components/PrismAmbientBackground.vue'
 import PrismAvatar from '@/design-system/components/PrismAvatar.vue'
 import PrismDropdownMenu from '@/design-system/components/PrismDropdownMenu.vue'
@@ -105,6 +105,7 @@ const navItems = computed(() => [
   { to: '/mcps', label: i18n.t('app.nav.mcps'), icon: Plug },
   { to: '/skill-market', label: i18n.t('app.nav.skillMarket'), icon: Lightbulb },
   { to: '/ai-tools', label: i18n.t('app.nav.aiTools'), icon: Wrench },
+  { to: '/gamification', label: i18n.t('app.nav.gamification'), icon: Coins },
 ])
 
 // Admin-only menu group (User/Organization/VOC management).
@@ -113,6 +114,7 @@ const adminNavItems = computed(() => auth.isAdmin ? [
   { to: '/organizations', label: i18n.t('app.nav.organizations'), icon: Building2 },
   { to: '/feedback', label: i18n.t('app.nav.feedback'), icon: Inbox },
   { to: '/translations', label: i18n.t('app.nav.translations'), icon: Languages },
+  { to: '/admin/bounty-disputes', label: i18n.t('app.nav.bountyDisputes'), icon: Scale },
 ] : [])
 
 // Breadcrumb (GNB §4.2): reflects the current screen, visible on lg and above.

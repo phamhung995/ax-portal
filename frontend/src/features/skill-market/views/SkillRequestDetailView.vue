@@ -5,6 +5,8 @@ import { useRoute, useRouter } from 'vue-router'
 import PrismAvatar from '@/design-system/components/PrismAvatar.vue'
 import PrismBadge from '@/design-system/components/PrismBadge.vue'
 import ReputationBadge from '@/features/skills/components/ReputationBadge.vue'
+import BountyBadge from '@/features/gamification/components/BountyBadge.vue'
+import BountySection from '@/features/gamification/components/BountySection.vue'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismDialog from '@/design-system/components/PrismDialog.vue'
 import PrismEmptyState from '@/design-system/components/PrismEmptyState.vue'
@@ -561,6 +563,7 @@ onBeforeUnmount(() => {
                   :score="item.reputationScore"
                   new-hint="Mới: chưa đủ lượt bình chọn để xếp hạng (cần 5)"
                 />
+                <BountyBadge :points="item.bountyPoints" :status="item.bountyStatus" />
                 <!-- Kebab menu (creator only) -->
                 <div v-if="item.isRequestCreator" class="srd-kebab">
                   <button
@@ -679,6 +682,9 @@ onBeforeUnmount(() => {
                   <Link2 :size="14" aria-hidden="true" /> Đề xuất skill đáp ứng
                 </PrismButton>
               </div>
+
+              <!-- Bounty (BA §11): escrow, claims, stake/claim/decide -->
+              <BountySection :item="item" @reload="loadDetail" />
 
               <!-- Action bar: flat icon buttons -->
               <div class="srd-actions">

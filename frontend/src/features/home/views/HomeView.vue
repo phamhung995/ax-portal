@@ -11,6 +11,7 @@ import PrismRadarChart from '@/design-system/components/PrismRadarChart.vue'
 import PrismSkeleton from '@/design-system/components/PrismSkeleton.vue'
 import PrismStarRating from '@/design-system/components/PrismStarRating.vue'
 import PrismTabs from '@/design-system/components/PrismTabs.vue'
+import PointsWalletWidget from '@/features/gamification/components/PointsWalletWidget.vue'
 import { skillRequestApi } from '@/features/skill-market/api'
 import type { SkillRequestFeedItem } from '@/features/skill-market/types'
 import { homeApi } from '@/features/home/api'
@@ -740,6 +741,7 @@ onBeforeUnmount(() => {
               <h1 class="greeting-title p-title-page">{{ t('home.hello', { name: auth.user?.userName ?? '' }) }}</h1>
               <p v-if="orgParts" class="greeting-meta">{{ orgParts }}</p>
             </div>
+            <PointsWalletWidget />
           </div>
 
           <!-- Admin Review Queue banner (compact, Home SRS §5.5) -->

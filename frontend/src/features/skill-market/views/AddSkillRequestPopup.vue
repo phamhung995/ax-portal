@@ -5,7 +5,10 @@ import PrismDialog from '@/design-system/components/PrismDialog.vue'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismAlert from '@/design-system/components/PrismAlert.vue'
+import PrismNumberInput from '@/design-system/components/PrismNumberInput.vue'
 import RichTextEditor from '@/components/RichTextEditor.vue'
+import { gamificationApi } from '@/features/gamification/api'
+import { BOUNTY_MAX_POINTS, BOUNTY_MIN_POINTS } from '@/features/gamification/types'
 import { skillRequestApi } from '@/features/skill-market/api'
 import { toUserError } from '@/lib/api'
 import { toastError, toastSuccess } from '@/lib/toast'
@@ -32,6 +35,19 @@ const tagInput = ref('')
 const saving = ref(false)
 const titleError = ref('')
 const confirmCancel = ref(false)
+
+// ── Bounty escrow (BA §11): 0 = no bounty, otherwise 50–5000 locked at post ─
+const bountyPoints = ref<number>(0)
+const bountyError = ref('')
+const myBalance = ref<number | null>(null)
+
+async function loadBalance() {
+  try {
+    myBalance.value = (await gamificationApi.me()).balance
+  } catch {
+    myBalance.value = null
+  }
+}
 
 // ── Attachments (all files as plain rows — no previews) ────────────────────
 const fileInput = ref<HTMLInputElement | null>(null)
@@ -131,6 +147,8 @@ function resetForm() {
   hashtags.value = []
   tagInput.value = ''
   titleError.value = ''
+  bountyPoints.value = 0
+  bountyError.value = ''
   suggestions.value = null
   suggestionsLoading.value = false
   clearPending()
@@ -140,7 +158,10 @@ function resetForm() {
 watch(
   () => props.open,
   (open) => {
-    if (open) resetForm()
+    if (open) {
+      resetForm()
+      void loadBalance()
+    }
   }
 )
 
@@ -188,7 +209,8 @@ function formDirty() {
     title.value.trim() !== '' ||
     description.value.trim() !== '' ||
     hashtags.value.length > 0 ||
-    pendingFiles.value.length > 0
+    pendingFiles.value.length > 0 ||
+    (bountyPoints.value ?? 0) > 0
   )
 }
 
@@ -206,6 +228,21 @@ function validate(): boolean {
     toastError(t('app.skillMarket.titleTooLong'))
     return false
   }
+  bountyError.value = ''
+  const bounty = bountyPoints.value ?? 0
+  if (bounty !== 0 && (bounty < BOUNTY_MIN_POINTS || bounty > BOUNTY_MAX_POINTS)) {
+    bountyError.value = t('app.bounty.stakeRangeError', {
+      min: BOUNTY_MIN_POINTS,
+      max: BOUNTY_MAX_POINTS,
+    })
+    toastError(bountyError.value)
+    return false
+  }
+  if (bounty > 0 && myBalance.value != null && bounty > myBalance.value) {
+    bountyError.value = t('app.bounty.stakeInsufficient', { balance: myBalance.value })
+    toastError(bountyError.value)
+    return false
+  }
   return true
 }
 
@@ -218,6 +255,7 @@ async function save() {
       description: description.value.trim() || undefined,
       hashtags: hashtags.value,
       files: pendingFiles.value.map((p) => p.file),
+      bountyPoints: (bountyPoints.value ?? 0) > 0 ? bountyPoints.value! : undefined,
     })
     toastSuccess(t('app.skillMarket.createdToast'))
     emit('saved')
@@ -366,6 +404,19 @@ function confirmDiscard() {
           />
         </div>
       </div>
+
+      <PrismNumberInput
+        v-model="bountyPoints"
+        :label="t('app.bounty.stakePointsLabel')"
+        :min="0"
+        :max="BOUNTY_MAX_POINTS"
+        :error="bountyError"
+        :hint="
+          myBalance != null
+            ? t('app.bounty.stakeFieldHintWithBalance', { balance: myBalance })
+            : t('app.bounty.stakeFieldHint')
+        "
+      />
 
       <PrismAlert tone="info">
         {{ t('app.skillMarket.postHint') }}

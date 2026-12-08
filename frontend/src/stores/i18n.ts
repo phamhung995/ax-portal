@@ -38,6 +38,8 @@ const FALLBACK_EN: Record<string, string> = {
   'app.nav.skills': 'Skill Management',
   'app.nav.skillMarket': 'Skill Market',
   'app.nav.aiTools': 'AI Tools',
+  'app.nav.gamification': 'My Points',
+  'app.nav.bountyDisputes': 'Bounty Disputes',
   'app.nav.users': 'User Management',
   'app.nav.organizations': 'Organization Management',
   'app.nav.feedback': 'VOC Management',
@@ -88,6 +90,8 @@ const FALLBACK_EN: Record<string, string> = {
  * gap until the keys are added via Translation Management.
  */
 const FALLBACK_VI: Record<string, string> = {
+  'app.nav.gamification': 'Điểm của tôi',
+  'app.nav.bountyDisputes': 'Khiếu nại bounty',
   'app.header.introduction': 'Giới thiệu',
   'app.header.sidebarCollapse': 'Thu gọn sidebar',
   'app.header.sidebarExpand': 'Mở rộng sidebar',

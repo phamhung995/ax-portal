@@ -26,11 +26,15 @@ export const skillRequestApi = {
   /** The N most recently created requests (newest first) — Home "New Request" card. */
   recent: (limit = 5) =>
     request<SkillRequestFeedItem[]>(api.get('/skill-requests/recent', { params: { limit } })),
-  create: (payload: { title: string; description?: string; hashtags: string[]; files?: File[] }) => {
+  create: (payload: { title: string; description?: string; hashtags: string[]; files?: File[]; bountyPoints?: number }) => {
     const form = new FormData()
     form.append('title', payload.title)
     if (payload.description) form.append('description', payload.description)
     form.append('hashtags', JSON.stringify(payload.hashtags))
+    // Bounty escrow (BA §11): points are locked as soon as the request posts.
+    if (payload.bountyPoints != null && payload.bountyPoints > 0) {
+      form.append('bountyPoints', String(payload.bountyPoints))
+    }
     for (const file of payload.files ?? []) form.append('file', file)
     return request<number>(api.post('/skill-requests', form))
   },

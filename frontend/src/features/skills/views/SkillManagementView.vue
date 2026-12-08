@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Download, Plus, Search, X, Bell, LayoutGrid, GitBranch, SlidersHorizontal, ChevronDown } from 'lucide-vue-next'
+import { Download, Plus, Search, X, Bell, LayoutGrid, GitBranch, SlidersHorizontal, ChevronDown, TrendingUp, Zap } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -694,6 +694,9 @@ watch(
               <PrismBadge :tone="statusTone(displayStatus(row as SkillListItem))">
                 {{ statusLabel(displayStatus(row as SkillListItem)) }}
               </PrismBadge>
+              <PrismBadge v-if="(row as SkillListItem).priorityReview" tone="info">
+                <Zap :size="12" aria-hidden="true" /> {{ t('app.gamification.priorityReview') }}
+              </PrismBadge>
               <!-- The admin/creator sees how many shares are awaiting approval
                    on a SHARE-pending skill. -->
               <span
@@ -722,6 +725,9 @@ watch(
               :tier="(row as SkillListItem).reputationTier"
               :score="(row as SkillListItem).reputationScore"
             />
+            <PrismBadge v-if="(row as SkillListItem).boosted" tone="warning">
+              <TrendingUp :size="12" aria-hidden="true" /> {{ t('app.gamification.boosted') }}
+            </PrismBadge>
           </template>
           <template #cell-subscribe="{ row }">
             <button
@@ -794,6 +800,9 @@ watch(
           >
             <div class="sc-top">
               <span class="sc-name" :title="item.name">{{ item.name }}</span>
+              <PrismBadge v-if="item.priorityReview" tone="info">
+                <Zap :size="12" aria-hidden="true" /> {{ t('app.gamification.priorityReview') }}
+              </PrismBadge>
               <PrismBadge :tone="statusTone(item.status)">{{ statusLabel(item.status) }}</PrismBadge>
             </div>
             <p class="sc-desc" :title="stripHtml(item.description ?? '')">
@@ -810,6 +819,9 @@ watch(
               <span v-if="item.avgRating != null" class="sc-rating">★ {{ item.avgRating.toFixed(1) }}</span>
               <span v-else class="sc-norating">{{ t('app.common.noRating') }}</span>
               <ReputationBadge :tier="item.reputationTier" :score="item.reputationScore" />
+              <PrismBadge v-if="item.boosted" tone="warning">
+                <TrendingUp :size="12" aria-hidden="true" /> {{ t('app.gamification.boosted') }}
+              </PrismBadge>
             </div>
           </div>
               <p v-if="!col.items.length" class="map-column-empty">{{ t('app.common.noDataFound') }}</p>
