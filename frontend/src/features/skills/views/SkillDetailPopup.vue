@@ -13,6 +13,9 @@ import PrismAvatar from '@/design-system/components/PrismAvatar.vue'
 import EditSkillPopup from './EditSkillPopup.vue'
 import UpdateVersionPopup from './UpdateVersionPopup.vue'
 import ShareSkillPopup from './ShareSkillPopup.vue'
+import ReputationBadge from '@/features/skills/components/ReputationBadge.vue'
+import { reputationApi } from '@/features/reputation/api'
+import type { ReputationExplain } from '@/features/reputation/api'
 import { skillApi } from '@/features/skills/api'
 import McpDetailPopup from '@/features/mcp/views/McpDetailPopup.vue'
 import { toUserError } from '@/lib/api'
@@ -35,6 +38,8 @@ const avgRating = ref<number | null>(null)
 const totalRatings = ref(0)
 const myRating = ref<number | null>(null)
 const hoverRating = ref<number | null>(null)
+/** Reputation tier + "why this rank?" reasons (cached score, guide §2). */
+const reputation = ref<ReputationExplain | null>(null)
 
 const comments = ref<SkillCommentDTO[]>([])
 const commentTotal = ref(0)
@@ -235,6 +240,16 @@ async function loadRating() {
     myRating.value = await skillApi.myRating(props.skillId)
   } catch {
     // non-fatal
+  }
+  void loadReputation()
+}
+
+async function loadReputation() {
+  if (!props.skillId) return
+  try {
+    reputation.value = await reputationApi.explain('SKILL', props.skillId)
+  } catch {
+    reputation.value = null
   }
 }
 
@@ -803,6 +818,16 @@ async function toggleSubscribe() {
               <LinkIcon :size="14" aria-hidden="true" />
               {{ t('app.skill.copyLink') }}
             </button>
+            <!-- Reputation badge: same row as the skill name, right of Copy link.
+                 Tooltip on the badge itself (in-dialog: the popup is a native
+                 <dialog> in the top layer, so a body-teleported tooltip would
+                 paint behind it — see PrismTooltip `inDialog`). -->
+            <PrismTooltip v-if="reputation" in-dialog>
+              <ReputationBadge :tier="reputation.tier" :score="reputation.score" />
+              <template #content>
+                <div v-for="reason in reputation.reasons" :key="reason">{{ reason }}</div>
+              </template>
+            </PrismTooltip>
           </div>
         </div>
         <div class="dtl-header-strip">
