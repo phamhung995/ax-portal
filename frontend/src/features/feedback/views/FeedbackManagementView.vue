@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { categoryStyle, personInitials } from '@/design-system/categoryColor'
 import { useRoute } from 'vue-router'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -319,10 +320,13 @@ watch(
             </button>
           </template>
           <template #cell-user="{ row }">
-            <div class="fbm-user">
-              <span>{{ (row as FeedbackItem).userName ?? '—' }}</span>
-              <span class="fbm-user-email">{{ (row as FeedbackItem).userEmail ?? '' }}</span>
-            </div>
+            <span class="p-creator-cell">
+              <span class="p-avatar-initials" :style="categoryStyle((row as FeedbackItem).userName ?? '')" aria-hidden="true">{{ personInitials((row as FeedbackItem).userName) }}</span>
+              <span class="fbm-user">
+                <span>{{ (row as FeedbackItem).userName ?? '—' }}</span>
+                <span class="fbm-user-email">{{ (row as FeedbackItem).userEmail ?? '' }}</span>
+              </span>
+            </span>
           </template>
           <template #cell-resolvedByName="{ row }">
             {{ (row as FeedbackItem).resolvedByName ?? '—' }}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { Upload, Play } from 'lucide-vue-next'
+import { Upload, Play, Building2 } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismCombobox from '@/design-system/components/PrismCombobox.vue'
@@ -353,8 +353,11 @@ onMounted(() => {
             {{ (row as SystemListItem).systemKey }}
           </template>
           <template #cell-systemName="{ row }">
-            <span class="sys-truncate" :title="(row as SystemListItem).systemName">
-              {{ (row as SystemListItem).systemName }}
+            <span class="p-item-cell">
+              <span class="p-item-chip" style="--module: var(--ds-cat-1)" aria-hidden="true"><Building2 :size="15" /></span>
+              <span class="sys-truncate" :title="(row as SystemListItem).systemName">
+                {{ (row as SystemListItem).systemName }}
+              </span>
             </span>
           </template>
           <template #cell-currentPhase="{ row }">

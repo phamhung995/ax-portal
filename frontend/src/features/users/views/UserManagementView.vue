@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { categoryStyle, personInitials } from '@/design-system/categoryColor'
 import { Download, Plus, Upload, ChevronDown } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
@@ -292,13 +293,16 @@ onMounted(() => {
             />
           </template>
           <template #cell-userName="{ row }">
-            <button
-              type="button"
-              class="um-name-link"
-              @click="detailUserId = (row as UserListItem).userId"
-            >
-              {{ (row as UserListItem).userName }}
-            </button>
+            <span class="p-creator-cell">
+              <span class="p-avatar-initials" :style="categoryStyle((row as UserListItem).userName)" aria-hidden="true">{{ personInitials((row as UserListItem).userName) }}</span>
+              <button
+                type="button"
+                class="um-name-link"
+                @click="detailUserId = (row as UserListItem).userId"
+              >
+                {{ (row as UserListItem).userName }}
+              </button>
+            </span>
           </template>
           <template #cell-knoxId="{ row }">
             <span class="um-truncate" :title="knoxId((row as UserListItem).email)">
@@ -315,7 +319,9 @@ onMounted(() => {
               {{ orgLabel(row as UserListItem) }}
             </span>
           </template>
-          <template #cell-role="{ row }">{{ roleLabel((row as UserListItem).role) }}</template>
+          <template #cell-role="{ row }">
+            <span class="p-role-badge" :style="categoryStyle((row as UserListItem).role)">{{ roleLabel((row as UserListItem).role) }}</span>
+          </template>
           <template #cell-status="{ row }">
             <PrismBadge :tone="(row as UserListItem).status === 'ACTIVE' ? 'success' : 'neutral'">
               {{ statusLabel((row as UserListItem).status) }}

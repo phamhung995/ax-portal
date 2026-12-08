@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { categoryStyle, personInitials } from '@/design-system/categoryColor'
 import { Download, Upload, Play, ChevronDown } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
@@ -428,8 +429,11 @@ const errorColumns = computed(() => [
             </span>
           </template>
           <template #cell-userName="{ row }">
-            <span class="om-truncate" :title="(row as OrgListItem).userName">
-              {{ (row as OrgListItem).userName }}
+            <span class="p-creator-cell">
+              <span class="p-avatar-initials" :style="categoryStyle((row as OrgListItem).userName)" aria-hidden="true">{{ personInitials((row as OrgListItem).userName) }}</span>
+              <span class="om-truncate" :title="(row as OrgListItem).userName">
+                {{ (row as OrgListItem).userName }}
+              </span>
             </span>
           </template>
           <template #cell-employed="{ row }">

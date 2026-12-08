@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { Plus, Search, Trash2 } from 'lucide-vue-next'
+import { Plus, Search, Trash2, Languages } from 'lucide-vue-next'
 import PrismButton from '@/design-system/components/PrismButton.vue'
 import PrismInput from '@/design-system/components/PrismInput.vue'
 import PrismTable from '@/design-system/components/PrismTable.vue'
@@ -280,7 +280,10 @@ onMounted(load)
             />
           </template>
           <template #cell-key="{ row }">
-            <code class="tm-key" :title="(row as TranslationKeyItem).key">{{ (row as TranslationKeyItem).key }}</code>
+            <span class="p-item-cell">
+              <span class="p-item-chip" style="--module: var(--ds-cat-3)" aria-hidden="true"><Languages :size="15" /></span>
+              <code class="tm-key" :title="(row as TranslationKeyItem).key">{{ (row as TranslationKeyItem).key }}</code>
+            </span>
           </template>
           <template v-for="lang in LANGS" #[`cell-${lang.code}`]="{ row }">
             <input
