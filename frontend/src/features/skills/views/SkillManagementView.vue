@@ -1145,31 +1145,39 @@ watch(
 }
 
 /* ── View tabs (Grid | Process Map) ─────────────────────────────────────── */
+/* Segmented control pill kiểu OneDrive (Ảnh/Tệp): rãnh tối, đoạn đang
+   chọn là pill sáng nổi lên. */
 .sm-view-tabs {
-  display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--ds-color-border);
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-surface-1);
 }
 .sm-view-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
+  gap: var(--ds-space-2);
+  padding: 6px 18px;
   border: none;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--ds-radius-pill);
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-secondary);
   font: inherit;
   font-size: var(--ds-text-size-body);
+  transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease);
 }
 .sm-view-tab:hover {
   color: var(--ds-color-text-primary);
 }
 .sm-view-tab.is-active {
   color: var(--ds-color-text-primary);
-  font-weight: var(--ds-text-weight-medium);
-  border-bottom-color: var(--ds-color-accent);
+  font-weight: var(--ds-text-weight-semibold);
+  background: var(--ds-color-surface-3);
+  box-shadow: 0 1px 4px var(--ds-scrim-35);
 }
 .sm-admin-tag {
   font-size: var(--ds-text-size-eyebrow);

@@ -1,29 +1,22 @@
 :root {
   color-scheme: dark;
-  /* AX-Portal Design System v2.0 — Linear style. Cập nhật 07/12/2026 theo
-   * linear.app hiện tại (user duyệt từ bản showcase): canvas #08090a,
-   * surface ladder #101112 → #212224, hairline trắng 8/13/18% thay cho
-   * xám đặc, nút chính pill trắng ngà #e5e5e6 chữ gần đen, indigo #5e6ad2
-   * (hover #828fff, focus #5e69d1) chỉ còn là accent trong UI sản phẩm.
-   * Phân vùng lớn không đường kẻ: khung ngoài (sidebar + GNB) liền nền
-   * canvas, nội dung chính nổi như tấm thẻ (lề/bo góc/sắc độ/bóng mềm);
-   * viền trắng chỉ còn ở component nhỏ bên trong nội dung.
-   * Variable names (--ds-*) are kept so existing Prism components keep working.
-   * Danger #e5534b / warning #e5a100 are kept as a minimal extension: the
-   * spec documents only success, but the product UI needs error/delete states.
-   * Type: Inter is the spec's closest free substitute for Linear Display /
-   * Text and is self-hosted via @fontsource (the app CSP blocks Google
-   * Fonts: font-src 'self'). JetBrains Mono for code. Body keeps the dense
-   * 14px product scale with the spec's -0.05px tracking; the spec's 16px
-   * body is the marketing-page scale. */
+  /* AX-Portal Design System v3.0 — OneDrive / Fluent (08/12/2026, user
+   * chốt từ ảnh OneDrive web): canvas xám ấm, sidebar + GNB phẳng liền
+   * nền, nội dung chính là card nổi bo 16px một bậc sáng hơn canvas,
+   * accent xanh Fluent, nút chính pill gradient xanh–tím, tiêu đề tab
+   * lớn 28px trên nền canvas phía trên card, segmented control pill,
+   * menu/panel bo 12–16px bóng mềm Fluent, motion 100–250ms ease Fluent.
+   * Font Segoe UI (máy không có thì rơi về font hệ thống), JetBrains
+   * Mono cho code. Body 14px. Danger/warning/success theo Fluent.
+   * Tên biến --ds-* giữ nguyên để component Prism không phải sửa. */
   /* Global — spec surface ladder */
-  --ds-color-space-950: #08090a;
-  --ds-color-space-900: #101112;
-  --ds-color-space-800: #171819;
-  --ds-color-surface-1: #101112;
-  --ds-color-surface-2: #171819;
-  --ds-color-surface-3: #1c1c1d;
-  --ds-color-surface-4: #212224;
+  --ds-color-space-950: #141414;
+  --ds-color-space-900: #1b1b1b;
+  --ds-color-space-800: #262626;
+  --ds-color-surface-1: #2b2b2b;
+  --ds-color-surface-2: #333333;
+  --ds-color-surface-3: #3a3a3a;
+  --ds-color-surface-4: #424242;
   /* Alias màu trá hình (cyan/teal/violet/mint/rose/amber) đã xoá 07/12/2026
    * trong đợt hệ vai trò màu — chỉ còn màu ngữ nghĩa + token vai trò bên dưới. */
   --ds-space-1: 4px;
@@ -44,21 +37,21 @@
   --ds-radius-lg: 12px;
   --ds-radius-xl: 16px;
   --ds-radius-xxl: 24px;
-  --ds-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ds-font-sans: 'Segoe UI', 'Segoe UI Web (West European)', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
   --ds-font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-  /* Type tracking — body -0.05px, heading -0.2px; eyebrow mono hoa giãn .14em (linear.app) */
-  --ds-tracking-body: -0.05px;
+  /* Type tracking — body 0, heading -0.2px; eyebrow mono hoa giãn .14em */
+  --ds-tracking-body: 0px;
   --ds-tracking-heading: -0.2px;
   --ds-tracking-eyebrow: 0.14em;
   /* Motion — UX smoothness (v2.0 focus) */
-  --ds-duration-instant: 120ms;
-  --ds-duration-fast: 160ms;
-  --ds-duration-normal: 220ms;
-  --ds-ease: cubic-bezier(.33, 1, .68, 1);
-  --ds-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ds-duration-instant: 100ms;
+  --ds-duration-fast: 150ms;
+  --ds-duration-normal: 250ms;
+  --ds-ease: cubic-bezier(.33, 0, .67, 1);
+  --ds-ease-out: cubic-bezier(.1, .9, .2, 1);
   /* Layers — 3-tier z-index:
    * 0 = background + sidebar + GNB/header: cùng một nền canvas phẳng,
-   *     KHÔNG đường kẻ phân vùng (07/12/2026, user chốt kiểu Linear thật:
+   *     KHÔNG đường kẻ phân vùng (07/12/2026, user chốt:
    *     khung ngoài liền một màu, mắt hiểu vùng nhờ bố cục)
    * 10 = main content card nổi trên canvas: lề xung quanh, bo 16px,
    *     sắc độ cao hơn canvas một bậc, bóng mềm — không viền quanh
@@ -71,28 +64,28 @@
   --ds-z-ai-panel: 50;
   --ds-z-toast: 60;
   /* Semantic */
-  --ds-color-canvas: #08090a;
-  --ds-color-surface: #171819;
-  --ds-color-surface-raised: #212224;
-  --ds-color-text-primary: #f7f8f8;
-  --ds-color-text-secondary: #a6abb3;
-  --ds-color-text-muted: #8a8f98;
-  --ds-color-text-tertiary: #62666d;
-  /* Inverse set — nút chính pill trắng ngà kiểu linear.app + brand-secure */
-  --ds-color-inverse-canvas: #e5e5e6;
+  --ds-color-canvas: #1b1b1b;
+  --ds-color-surface: #262626;
+  --ds-color-surface-raised: #333333;
+  --ds-color-text-primary: #ffffff;
+  --ds-color-text-secondary: #d6d6d6;
+  --ds-color-text-muted: #adadad;
+  --ds-color-text-tertiary: #8a8a8a;
+  /* Inverse set + brand-secure (xanh Fluent) */
+  --ds-color-inverse-canvas: #ffffff;
   --ds-color-inverse-surface-1: #f5f6f6;
   --ds-color-inverse-surface-2: #f6f7f7;
-  --ds-color-inverse-ink: #08090a;
-  --ds-color-brand-secure: #7a7fad;
-  --ds-color-accent: #5e6ad2;
-  --ds-color-accent-hover: #828fff;
-  --ds-color-accent-focus: #5e69d1;
-  --ds-color-success: #27a644;
-  --ds-color-danger: #e5534b;
-  --ds-color-warning: #e5a100;
-  --ds-color-border: rgba(255, 255, 255, .08);
-  --ds-color-border-strong: rgba(255, 255, 255, .13);
-  --ds-color-border-tertiary: rgba(255, 255, 255, .18);
+  --ds-color-inverse-ink: #1b1b1b;
+  --ds-color-brand-secure: #479ef5;
+  --ds-color-accent: #479ef5;
+  --ds-color-accent-hover: #62abf5;
+  --ds-color-accent-focus: #479ef5;
+  --ds-color-success: #54b054;
+  --ds-color-danger: #f1707b;
+  --ds-color-warning: #fce100;
+  --ds-color-border: rgba(255, 255, 255, .10);
+  --ds-color-border-strong: rgba(255, 255, 255, .16);
+  --ds-color-border-tertiary: rgba(255, 255, 255, .24);
   --ds-surface-alpha: 1;
   --ds-surface-blur: 0;
   --ds-surface-tint: var(--ds-color-surface);
@@ -107,31 +100,31 @@
    * highlight cạnh trên trắng 6% + bóng tiếp xúc ngắn + bóng lan rộng.
    * Header dính khi cuộn: nền canvas mờ blur + bóng rất nhẹ phía dưới
    * (--ds-shadow-header), không đường kẻ gắt. */
-  --ds-shadow-main: inset 0 1px 0 rgba(255, 255, 255, .06), 0 2px 8px rgba(0, 0, 0, .25), 0 24px 64px rgba(0, 0, 0, .40);
-  --ds-shadow-header: 0 12px 32px rgba(0, 0, 0, .28);
-  --ds-shadow-panel: inset 0 1px 0 rgba(255, 255, 255, .05), 0 16px 48px rgba(0, 0, 0, .5);
+  --ds-shadow-main: 0 0 2px rgba(0, 0, 0, .36), 0 8px 24px rgba(0, 0, 0, .32);
+  --ds-shadow-header: 0 8px 16px rgba(0, 0, 0, .28);
+  --ds-shadow-panel: 0 0 2px rgba(0, 0, 0, .40), 0 12px 32px rgba(0, 0, 0, .40);
   --ds-shadow-paper: 0 8px 24px rgb(0 0 0 / .35);
   --ds-shadow-glass: var(--ds-shadow-card);
   --ds-shadow-glow: none;
   --ds-focus-ring: 2px solid var(--ds-color-accent);
   --ds-control-height: 40px;
-  /* Component — button-primary pill trắng ngà #e5e5e6 chữ #08090a
-   * (hover #ffffff, nhấn #d4d4d6); variant accent giữ indigo #5e6ad2.
+  /* Component — button-primary pill gradient xanh–tím kiểu OneDrive
+   * (chữ trắng; hover sáng hơn, nhấn đậm hơn); variant accent xanh Fluent.
    * button-secondary #151616 viền trắng 11%; text-input surface-1. */
-  --ds-button-primary-background: #e5e5e6;
-  --ds-button-primary-color: #08090a;
-  --ds-button-primary-hover-background: #ffffff;
-  --ds-button-primary-active-background: #d4d4d6;
-  --ds-button-secondary-background: #151616;
-  --ds-input-background: #101112;
-  --ds-input-hover-background: #101112;
-  --ds-input-focus-background: #101112;
-  --ds-dialog-background: #212224;
+  --ds-button-primary-background: linear-gradient(120deg, #2b7cd3 0%, #5b5bd6 55%, #7b5cd6 100%);
+  --ds-button-primary-color: #ffffff;
+  --ds-button-primary-hover-background: linear-gradient(120deg, #3a8ade 0%, #6a6ae0 55%, #8a6de0 100%);
+  --ds-button-primary-active-background: linear-gradient(120deg, #1f6ac0 0%, #4c4cc4 55%, #6a4cc4 100%);
+  --ds-button-secondary-background: #333333;
+  --ds-input-background: #2b2b2b;
+  --ds-input-hover-background: #2b2b2b;
+  --ds-input-focus-background: #2b2b2b;
+  --ds-dialog-background: #2c2c2c;
   --ds-dialog-blur: 0;
   --ds-dialog-scrim: rgb(0 0 0 / .5);
-  --ds-toast-background: #212224;
+  --ds-toast-background: #2c2c2c;
   --ds-list-item-background: transparent;
-  --ds-list-item-hover-accent: rgb(255 255 255 / .04);
+  --ds-list-item-hover-accent: rgb(255 255 255 / .06);
   --ds-list-item-border: var(--ds-color-accent);
   /* ── Hệ vai trò chữ + màu (07/12/2026, user duyệt) ──────────────────────
    * Mỗi vai trò một cỡ/weight/màu/line-height duy nhất trên mọi màn.
@@ -180,18 +173,18 @@
    * alpha trực tiếp ngoài file này (lint gác). Scrim = đen alpha cho
    * backdrop + bóng đổ (light nhẹ hơn nhiều). */
   --ds-color-sidebar: var(--ds-color-canvas);
-  --ds-color-header: rgb(8 9 10 / .82);
+  --ds-color-header: rgb(27 27 27 / .88);
   --ds-color-main-background: var(--ds-color-surface);
   --ds-color-on-accent: #ffffff;
   --ds-color-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
   --ds-color-mark: rgb(250 204 21 / .35);
   --ds-input-border: var(--ds-color-border);
   --ds-dialog-border: var(--ds-color-border-strong);
-  --ds-button-secondary-border: rgb(255 255 255 / .11);
-  --ds-button-secondary-hover-background: #1c1c1d;
-  --ds-button-secondary-hover-border: rgb(255 255 255 / .16);
-  --ds-color-hover: rgb(255 255 255 / .06);
-  --ds-color-active: rgb(255 255 255 / .08);
+  --ds-button-secondary-border: rgb(255 255 255 / .12);
+  --ds-button-secondary-hover-background: #3a3a3a;
+  --ds-button-secondary-hover-border: rgb(255 255 255 / .20);
+  --ds-color-hover: rgb(255 255 255 / .08);
+  --ds-color-active: rgb(255 255 255 / .12);
   --ds-overlay-02: rgb(255 255 255 / .02);
   --ds-overlay-04: rgb(255 255 255 / .04);
   --ds-overlay-05: rgb(255 255 255 / .05);
@@ -216,9 +209,9 @@
   /* Biểu đồ: thang xám theo theme (dark sáng dần, light đậm dần) */
   --ds-chart-1: var(--ds-color-accent);
   --ds-chart-2: var(--ds-color-accent-hover);
-  --ds-chart-3: #d0d6e0;
-  --ds-chart-4: #8a8f98;
-  --ds-chart-5: #62666d;
+  --ds-chart-3: #d6d6d6;
+  --ds-chart-4: #adadad;
+  --ds-chart-5: #8a8a8a;
   /* Khung đặc biệt giữ nguyên ở cả hai theme: email AI News là tờ giấy
    * trắng; banner robot Home là "màn hình" tối riêng. Bề mặt cố định
    * theo theme BẮT BUỘC có cặp token chữ đi kèm (email: nền trắng + chữ
@@ -227,15 +220,15 @@
    * theo theme (light mode sẽ tàng hình trên nền tối). */
   --ds-email-background: #ffffff;
   --ds-email-text: #000000;
-  --ds-banner-background: #08090a;
-  --ds-on-banner-text: #f7f8f8;
-  --ds-on-banner-text-muted: #a6abb3;
+  --ds-banner-background: #141414;
+  --ds-on-banner-text: #ffffff;
+  --ds-on-banner-text-muted: #d6d6d6;
   --ds-on-banner-border: rgb(255 255 255 / .10);
   /* Scrollbar tinh tế theo theme (khung cố định 07/12/2026): thumb đơn sắc
    * alpha theo theme, track trong suốt — dùng cho mọi vùng cuộn trong card. */
-  --ds-scrollbar-thumb: rgb(255 255 255 / .18);
-  --ds-scrollbar-thumb-hover: rgb(255 255 255 / .30);
-  --ds-scrollbar-size: 10px;
+  --ds-scrollbar-thumb: rgb(255 255 255 / .32);
+  --ds-scrollbar-thumb-hover: rgb(255 255 255 / .48);
+  --ds-scrollbar-size: 12px;
   --ds-date-indicator-filter: invert(72%) sepia(48%) saturate(4300%) hue-rotate(142deg) brightness(102%) contrast(94%);
 }
 
@@ -252,41 +245,41 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --ds-color-space-950: #ffffff;
-  --ds-color-space-900: #f0f0f2;
+  --ds-color-space-900: #f5f5f5;
   --ds-color-space-800: #ffffff;
-  --ds-color-surface-1: #f0f0f2;
-  --ds-color-surface-2: #f4f4f5;
+  --ds-color-surface-1: #f0f0f0;
+  --ds-color-surface-2: #f5f5f5;
   --ds-color-surface-3: #fafafa;
   --ds-color-surface-4: #ffffff;
-  --ds-color-canvas: #f4f4f5;
+  --ds-color-canvas: #f5f5f5;
   --ds-color-surface: #ffffff;
   --ds-color-surface-raised: #ffffff;
-  --ds-color-text-primary: #17181c;
-  --ds-color-text-secondary: #4b4f57;
-  --ds-color-text-muted: #646972;
-  --ds-color-text-tertiary: #9a9ea6;
-  --ds-color-inverse-canvas: #17181c;
+  --ds-color-text-primary: #242424;
+  --ds-color-text-secondary: #424242;
+  --ds-color-text-muted: #616161;
+  --ds-color-text-tertiary: #707070;
+  --ds-color-inverse-canvas: #242424;
   --ds-color-inverse-surface-1: #2c2e33;
   --ds-color-inverse-surface-2: #2c2e33;
   --ds-color-inverse-ink: #ffffff;
-  --ds-color-brand-secure: #4f5ac4;
-  --ds-color-accent: #4f5ac4;
-  --ds-color-accent-hover: #3f49ad;
-  --ds-color-accent-focus: #4f5ac4;
-  --ds-color-success: #1e7e3c;
-  --ds-color-danger: #c93a33;
-  --ds-color-warning: #9a6a00;
+  --ds-color-brand-secure: #0f6cbd;
+  --ds-color-accent: #0f6cbd;
+  --ds-color-accent-hover: #115ea3;
+  --ds-color-accent-focus: #0f6cbd;
+  --ds-color-success: #107c10;
+  --ds-color-danger: #c50f1f;
+  --ds-color-warning: #bc4b09;
   --ds-color-border: rgb(0 0 0 / .08);
   --ds-color-border-strong: rgb(0 0 0 / .13);
   --ds-color-border-tertiary: rgb(0 0 0 / .18);
-  --ds-shadow-main: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px rgb(0 0 0 / .10);
+  --ds-shadow-main: 0 0 2px rgb(0 0 0 / .12), 0 8px 24px rgb(0 0 0 / .12);
   --ds-shadow-header: 0 12px 32px rgb(0 0 0 / .08);
-  --ds-shadow-panel: 0 16px 48px rgb(0 0 0 / .14);
+  --ds-shadow-panel: 0 0 2px rgb(0 0 0 / .14), 0 12px 32px rgb(0 0 0 / .16);
   --ds-shadow-paper: 0 8px 24px rgb(0 0 0 / .08);
-  --ds-button-primary-background: #17181c;
+  --ds-button-primary-background: linear-gradient(120deg, #2b7cd3 0%, #5b5bd6 55%, #7b5cd6 100%);
   --ds-button-primary-color: #ffffff;
-  --ds-button-primary-hover-background: #000000;
-  --ds-button-primary-active-background: #2c2e33;
+  --ds-button-primary-hover-background: linear-gradient(120deg, #3a8ade 0%, #6a6ae0 55%, #8a6de0 100%);
+  --ds-button-primary-active-background: linear-gradient(120deg, #1f6ac0 0%, #4c4cc4 55%, #6a4cc4 100%);
   --ds-button-secondary-background: #ffffff;
   --ds-input-background: #ffffff;
   --ds-input-hover-background: #ffffff;
@@ -297,13 +290,13 @@
   --ds-list-item-hover-accent: rgb(0 0 0 / .04);
   --ds-color-badge-category-bg: rgb(0 0 0 / .05);
   --ds-color-sidebar: var(--ds-color-canvas);
-  --ds-color-header: rgb(244 244 245 / .85);
+  --ds-color-header: rgb(245 245 245 / .88);
   --ds-color-main-background: #ffffff;
   --ds-color-mark: rgb(250 204 21 / .45);
   --ds-input-border: rgb(0 0 0 / .13);
   --ds-dialog-border: rgb(0 0 0 / .10);
   --ds-button-secondary-border: rgb(0 0 0 / .11);
-  --ds-button-secondary-hover-background: #f4f4f5;
+  --ds-button-secondary-hover-background: #f5f5f5;
   --ds-button-secondary-hover-border: rgb(0 0 0 / .16);
   --ds-color-hover: rgb(0 0 0 / .05);
   --ds-color-active: rgb(0 0 0 / .07);
@@ -328,10 +321,10 @@
   --ds-scrim-50: rgb(0 0 0 / .30);
   --ds-scrim-55: rgb(0 0 0 / .32);
   --ds-scrim-60: rgb(0 0 0 / .36);
-  --ds-chart-3: #3f444c;
-  --ds-chart-4: #6b7078;
-  --ds-chart-5: #a8adb5;
-  --ds-scrollbar-thumb: rgb(0 0 0 / .18);
-  --ds-scrollbar-thumb-hover: rgb(0 0 0 / .30);
+  --ds-chart-3: #424242;
+  --ds-chart-4: #616161;
+  --ds-chart-5: #8a8a8a;
+  --ds-scrollbar-thumb: rgb(0 0 0 / .32);
+  --ds-scrollbar-thumb-hover: rgb(0 0 0 / .48);
   --ds-date-indicator-filter: none;
 }

@@ -440,13 +440,13 @@ describe('Public component contracts', () => {
     expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual([])
   })
   it('color picker commits hex from preset, slider and typed input', async () => {
-    const wrapper = mount(PrismColorPicker, { attachTo: document.body, props: { modelValue: '#5e6ad2', label: 'Màu nhấn' } })
+    const wrapper = mount(PrismColorPicker, { attachTo: document.body, props: { modelValue: '#479ef5', label: 'Màu nhấn' } })
     await wrapper.get('button').trigger('click')
     await nextTick()
     const panel = document.querySelector('.p-colorpicker-panel')
     expect(panel).toBeTruthy()
     await panel.querySelector('.p-colorpicker-preset').click()
-    expect(wrapper.emitted('update:modelValue').at(-1)[0]).toBe('#5e6ad2')
+    expect(wrapper.emitted('update:modelValue').at(-1)[0]).toBe('#479ef5')
     const hue = panel.querySelector('input[type=range]')
     hue.value = '180'
     await hue.dispatchEvent(new Event('input'))

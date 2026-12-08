@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-.p-glass { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-card); }
+.p-glass { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-xl); box-shadow: var(--ds-shadow-card); }
 .p-button, .p-icon-button { font: inherit; cursor: pointer; color: var(--ds-color-text-primary); display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); border-radius: var(--ds-radius-md); min-height: var(--ds-control-height); transition: background var(--ds-duration-fast) var(--ds-ease), box-shadow var(--ds-duration-fast) var(--ds-ease), border-color var(--ds-duration-fast) var(--ds-ease), transform var(--ds-duration-fast) var(--ds-ease); }
 /* Nút dạng pill như linear.app; primary trắng ngà chữ gần đen, indigo là variant accent */
 .p-button { padding: 8px 18px; font-size: var(--ds-text-size-body); font-weight: var(--ds-text-weight-medium); line-height: 1.2; letter-spacing: -.01em; border: 1px solid transparent; border-radius: var(--ds-radius-pill); background: var(--ds-button-primary-background); color: var(--ds-button-primary-color); }
@@ -106,10 +106,10 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-tablist > button { position: relative; display: flex; align-items: center; gap: var(--ds-space-2); background: none; color: var(--ds-color-text-muted); font: inherit; font-size: var(--ds-text-size-body); padding: 0 0 var(--ds-space-4); white-space: nowrap; border: none; cursor: pointer; min-height: var(--ds-control-height); transition: color var(--ds-duration-fast); }
 @media (hover: hover) { .p-tablist > button:hover:not([aria-selected=true]) { color: var(--ds-color-text-secondary); } }
 .p-tablist > button[aria-selected=true] { color: var(--ds-color-text-primary); font-weight: var(--ds-text-weight-medium); }
-.p-tablist > button[aria-selected=true]::after { content: ''; position: absolute; bottom: 0; height: 2px; background: var(--ds-color-accent); box-shadow: var(--ds-shadow-card); width: 100%; }
+.p-tablist > button[aria-selected=true]::after { content: ''; position: absolute; bottom: 0; height: 3px; border-radius: var(--ds-radius-pill); background: var(--ds-color-accent); width: 100%; }
 .p-tab-count { background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent); border: 1px solid var(--ds-color-border); font: var(--ds-text-size-dense) var(--ds-font-mono); padding: 2px 5px; border-radius: 4px; }
 .p-tabpanel { padding-top: var(--ds-space-6); }
-.p-dialog { color: var(--ds-color-text-primary); font-family: var(--ds-font-sans); width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: var(--ds-space-6); overflow: auto; margin: auto; background: var(--ds-dialog-background); border-color: var(--ds-dialog-border); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-panel); }
+.p-dialog { color: var(--ds-color-text-primary); font-family: var(--ds-font-sans); width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: var(--ds-space-6); overflow: auto; margin: auto; background: var(--ds-dialog-background); border-color: var(--ds-dialog-border); border-radius: var(--ds-radius-xl); box-shadow: var(--ds-shadow-panel); }
 .p-dialog::backdrop { background: var(--ds-dialog-scrim); }
 /* Animation mở dialog: dialog dùng <dialog> native nên không có Vue
    <Transition>; dùng keyframe cho lúc mở. Lúc đóng vẫn tức thì (giới hạn
@@ -166,7 +166,9 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-progress progress::-moz-progress-bar { background: var(--ds-color-accent); }
 .p-spinner { display: inline-block; width: 15px; height: 15px; border: 1.5px solid color-mix(in srgb, var(--ds-color-accent) 20%, transparent); border-top-color: var(--ds-color-accent); border-radius: 50%; animation: p-spin .8s linear infinite; }
 .p-loading { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-body); }
-.p-skeleton { border-radius: 4px; background: var(--ds-overlay-06); }
+.p-skeleton { border-radius: var(--ds-radius-sm); background: var(--ds-overlay-08); position: relative; overflow: hidden; }
+.p-skeleton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--ds-overlay-08), transparent); background-size: 200% 100%; animation: p-shimmer 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .p-skeleton::after { animation: none; } }
 .p-empty { padding: var(--ds-space-8) var(--ds-space-4); text-align: center; }
 .p-empty-icon { color: var(--ds-color-icon); margin-bottom: var(--ds-space-4); }
 .p-empty h3 { margin: 0; font-size: var(--ds-text-size-title-dialog); font-weight: var(--ds-text-weight-semibold); color: var(--ds-color-title); }
@@ -181,7 +183,10 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-table-scroll { overflow-x: auto; }
 .p-table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--ds-text-size-body); white-space: nowrap; }
 .p-table caption { text-align: left; color: var(--ds-color-text-secondary); padding: 0 0 var(--ds-space-4); }
-.p-table th { font-weight: var(--ds-text-weight-medium); color: var(--ds-color-text-muted); font-size: var(--ds-text-size-dense); line-height: 1.4; }
+.p-table th { font-weight: var(--ds-text-weight-semibold); color: var(--ds-color-text-muted); font-size: var(--ds-text-size-dense); line-height: 1.4; }
+.p-table tbody tr { transition: background var(--ds-duration-fast) var(--ds-ease); }
+@media (hover: hover) { .p-table tbody tr:hover { background: var(--ds-color-hover); } }
+.p-table tbody tr.is-selected { background: var(--ds-color-accent-soft); }
 .p-table td, .p-table th { padding: var(--ds-space-3) var(--ds-space-2); border-bottom: 1px solid var(--ds-color-border); }
 .p-table td { color: var(--ds-color-text-secondary); }
 .p-table td:first-child { color: var(--ds-color-text-primary); }
@@ -502,8 +507,8 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 /* Menu thả xuống dùng chung (07/12/2026) — thay các dropdown sort tự chế
  * trong AI News (nền trắng .98 + chữ xám nhạt, sai cả hai theme).
  * Panel = bậc dialog + viền dialog + bóng panel; mục hover theo token. */
-.p-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 20; display: flex; flex-direction: column; gap: 2px; padding: var(--ds-space-1); min-width: 140px; border: 1px solid var(--ds-dialog-border); border-radius: var(--ds-radius-md); background: var(--ds-dialog-background); box-shadow: var(--ds-shadow-panel); animation: p-panel-in var(--ds-duration-fast) var(--ds-ease); transform-origin: top right; }
-.p-menu-item { display: block; width: 100%; padding: 6px 10px; border: 0; border-radius: var(--ds-radius-sm); background: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-caption); line-height: var(--ds-text-lh-caption); text-align: left; cursor: pointer; white-space: nowrap; }
+.p-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; display: flex; flex-direction: column; gap: 2px; padding: var(--ds-space-2); min-width: 180px; border: 1px solid var(--ds-dialog-border); border-radius: var(--ds-radius-lg); background: var(--ds-dialog-background); box-shadow: var(--ds-shadow-panel); animation: p-panel-in var(--ds-duration-fast) var(--ds-ease); transform-origin: top right; }
+.p-menu-item { display: block; width: 100%; padding: var(--ds-space-2) var(--ds-space-3); border: 0; border-radius: var(--ds-radius-md); background: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-dense); line-height: var(--ds-text-lh-dense); text-align: left; cursor: pointer; white-space: nowrap; transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease); }
 @media (hover: hover) { .p-menu-item:hover { background: var(--ds-color-hover); color: var(--ds-color-text-primary); } }
 .p-menu-item.is-active { color: var(--ds-color-accent); font-weight: var(--ds-text-weight-semibold); }
 .p-menu-button { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1px solid var(--ds-color-border-strong); border-radius: var(--ds-radius-pill); background: none; color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-caption); line-height: var(--ds-text-lh-caption); cursor: pointer; white-space: nowrap; transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease); }

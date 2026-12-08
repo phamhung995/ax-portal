@@ -1,11 +1,9 @@
-// Design System v2.0 (Linear) lint gate.
-  // Cập nhật 07/12/2026 theo linear.app hiện tại: canvas #08090a, surface
-  // ladder #101112 → #212224, hairline trắng 8/13/18%, nút pill trắng ngà.
-  // Giá trị spec cũ (#010102, #141516, #23252a...) bị cấm để không len lỏi lại.
-  // Ngoại lệ: #d0d6e0 vẫn là bậc 3 của thang biểu đồ + preset color picker
-  // nên không cấm được bằng regex (không phân biệt được vai trò text-secondary).
-  // Bóng mềm lớp nổi (0 24px 64px / 0 16px 48px) và blur nhẹ ở header được phép;
-  // gradient và glow vẫn cấm.
+// Design System v3.0 (OneDrive / Fluent) lint gate.
+// Cập nhật 08/12/2026: canvas xám ấm #1b1b1b, card #262626, accent xanh
+// Fluent #479ef5, nút chính pill gradient xanh–tím (gradient CHỈ được ở
+// tokens.css cho nút chính + shimmer skeleton), font Segoe UI.
+// Giá trị thời Linear (#08090a, #5e6ad2, #828fff, pill trắng ngà...) bị
+// cấm để không len lỏi lại. Bóng mềm Fluent + blur nhẹ header được phép.
 //
 // The v2.0 replacement was done by text search, and every pass missed one
 // notation (hex, then rgb(), then old rgb triples, then JS colour arrays).
@@ -74,7 +72,11 @@ const BANNED = [
   // canvas, nội dung chính nổi bằng lề/bo góc/sắc độ/bóng — token viền
   // phân vùng cũ không được quay lại ở bất kỳ file nào.
   ['token viền phân vùng cũ (layout không đường kẻ, dùng sắc độ/bóng/lề)', /--ds-color-(sidebar|header|main)-border/],
-  ['gradient (Linear uses flat fills)', /linear-gradient|radial-gradient/],
+  ['gradient ngoài tokens.css/skeleton (chỉ nút chính + shimmer được gradient)', /linear-gradient|radial-gradient/],
+  ['Linear-era canvas #08090a (nay #1b1b1b)', /#08090a/i],
+  ['Linear-era indigo #5e6ad2 (nay xanh Fluent #479ef5)', /#5e6ad2/i],
+  ['Linear-era indigo hover #828fff (nay #62abf5)', /#828fff/i],
+  ['Linear-era pill trắng ngà #e5e5e6 (nay gradient xanh–tím)', /#e5e5e6/i],
   ['glow shadow', /box-shadow:[^;]*0 0 (6|8|14|16)px/],
   ['bokeh', /\bbokeh\b/i],
   ['plexus / ambient orb', /ambient-(orb|plexus|node)|plexus-glow/],
@@ -130,8 +132,8 @@ const ROLE_BANNED = [
   ['hard-code font shorthand size (dùng token vai trò)', /\bfont:\s*(?:\d{3}\s+)?[\d.]+px/],
   ['hard-code font-family (dùng --ds-font-sans/mono)', /font-family:(?!\s*(var\(|inherit))/],
   ['weight 700/800/bold (nhấn dùng 600 qua token)', /font-weight:\s*(700|800|bold)\b|\bfont:\s*(700|800|bold)\s/],
-  ['raw indigo rgb (dùng --ds-color-accent / color-mix)', /rgb\(94[\s,]+106[\s,]+210|rgba\(94,/],
-  ['raw indigo hex (dùng --ds-color-accent)', /#5e6ad2/i],
+  ['raw accent rgb (dùng --ds-color-accent / color-mix)', /rgb\(71[\s,]+158[\s,]+245|rgba\(71,/],
+  ['raw accent hex (dùng --ds-color-accent)', /#479ef5/i],
   ['alias màu trá hình (dùng màu ngữ nghĩa/vai trò)', /--ds-color-(cyan|teal|violet|mint|rose|amber|indigo)-\d+/],
   ['inline fontSize px (dùng class vai trò)', /fontSize:\s*['"`]?[\d.]+px/],
 ]
@@ -144,6 +146,7 @@ for (const file of walk(SRC)) {
   const lines = content.split('\n')
   lines.forEach((line, i) => {
     for (const [label, re] of BANNED) {
+      if (label.startsWith('gradient') && (base === 'tokens.css' || line.includes('.p-skeleton::after'))) continue
       if (re.test(line)) {
         console.error(`${relative(process.cwd(), file)}:${i + 1}: ${label}`)
         violations++

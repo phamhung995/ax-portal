@@ -127,10 +127,9 @@ const breadcrumbLabel = computed(() => {
   return ''
 })
 
-// Page title: đã bỏ khỏi giao diện (07/12/2026) — nội dung lên sát đầu
-// card, tên màn hình đọc ở breadcrumb GNB/sidebar. h1 chỉ còn cho trình
-// đọc màn hình. Home dùng lời chào, chi tiết Skill Market có tiêu đề
-// riêng, Introduction không có breadcrumb.
+// Page title (OneDrive, 08/12/2026): tiêu đề tab lớn 28px trên nền
+// canvas phía trên card nội dung. Home dùng lời chào, chi tiết Skill
+// Market có tiêu đề riêng, Introduction không có tiêu đề.
 const showPageTitle = computed(() =>
   Boolean(breadcrumbLabel.value) && route.path !== '/home' && !/^\/skill-market\/.+/.test(route.path))
 
@@ -501,9 +500,6 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
         <span>{{ i18n.t('app.header.introduction') }}</span>
       </button>
 
-      <nav v-if="breadcrumbLabel" class="nx-breadcrumb" aria-label="Breadcrumb">
-        <span class="nx-breadcrumb-current">{{ breadcrumbLabel }}</span>
-      </nav>
 
       <div class="nx-header-actions">
         <!-- Chuyển theme sáng/tối (DS v2.0 light mode) — lựa chọn lưu
@@ -698,6 +694,12 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 
       <div v-if="isNarrow && sidebarOpen" class="nx-scrim" @click="sidebarOpen = false"></div>
 
+      <div class="nx-main-column">
+        <!-- Tiêu đề tab lớn trên nền canvas phía trên card (OneDrive,
+             08/12/2026): tên màn 28px semibold, card nội dung bên dưới. -->
+        <div v-if="showPageTitle" class="nx-page-head">
+          <h1 class="nx-page-title">{{ breadcrumbLabel }}</h1>
+        </div>
       <main
         class="nx-main"
         :class="{
@@ -706,10 +708,6 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
           'nx-main--split': frameKind === 'split',
         }"
       >
-        <!-- Tiêu đề tab đã bỏ khỏi giao diện (07/12/2026): tên màn hình
-             vẫn hiện ở breadcrumb GNB + mục sidebar đang chọn. h1 giữ
-             dạng ẩn trực quan cho trình đọc màn hình. -->
-        <h1 v-if="showPageTitle" class="visually-hidden">{{ breadcrumbLabel }}</h1>
         <!-- Vùng cuộn duy nhất của card: màn nhẹ cuộn cả vùng này; màn
              bảng/split thì vùng này đứng yên (overflow hidden) và các
              vùng con bên trong tự cuộn (bảng, cột). tabindex để bàn phím
@@ -728,6 +726,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
           </RouterView>
         </div>
       </main>
+      </div>
     </div>
 
     <MyVocPopup v-if="vocOpen" v-model:open="vocOpen" />
@@ -793,8 +792,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   border: none;
   background: none;
   cursor: pointer;
-  font: var(--ds-text-weight-semibold) var(--ds-text-size-dense) var(--ds-font-sans);
-  letter-spacing: 0.14em;
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-body) var(--ds-font-sans);
   color: var(--ds-color-text-primary);
   padding: var(--ds-space-2);
   border-radius: var(--ds-radius-sm);
@@ -833,23 +831,6 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-}
-
-/* Breadcrumb (GNB §4.2) — visible on lg (≥1200px) and above */
-.nx-breadcrumb {
-  display: none;
-}
-@media (min-width: 1200px) {
-  .nx-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: var(--ds-space-2);
-    margin-left: var(--ds-space-2);
-  }
-}
-.nx-breadcrumb-current {
-  font: var(--ds-text-size-dense) var(--ds-font-sans);
-  color: var(--ds-color-text-secondary);
 }
 
 .nx-bell {
@@ -1120,7 +1101,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   padding: 10px var(--ds-space-3);
   margin-bottom: var(--ds-space-1);
   border: none;
-  border-radius: var(--ds-radius-sm);
+  border-radius: var(--ds-radius-md);
   background: none;
   color: var(--ds-color-text-secondary);
   font: var(--ds-text-size-body) var(--ds-font-sans);
@@ -1133,8 +1114,12 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   color: var(--ds-color-text-primary);
 }
 .nx-nav-item.is-active {
-  background: var(--ds-list-item-hover-accent);
+  background: var(--ds-color-active);
   color: var(--ds-color-text-primary);
+  font-weight: var(--ds-text-weight-semibold);
+}
+.nx-nav-item.is-active svg {
+  color: var(--ds-color-accent);
 }
 .nx-nav-item.is-active::before {
   content: '';
@@ -1171,6 +1156,28 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   padding: 2px 5px;
 }
 
+.nx-main-column {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nx-page-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-2) 24px;
+}
+.nx-page-title {
+  margin: 0;
+  font-size: var(--ds-text-size-kpi);
+  font-weight: var(--ds-text-weight-semibold);
+  line-height: 1.25;
+  letter-spacing: var(--ds-tracking-heading);
+  color: var(--ds-color-title);
+}
 .nx-main {
   flex: 1;
   min-width: 0;
