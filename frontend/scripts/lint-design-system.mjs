@@ -141,6 +141,9 @@ const ROLE_BANNED = [
   // labels, no mono for labels/KPI numbers (mono = code/ID/count only).
   ['nhãn uppercase (nhãn dùng 12 semibold sans, như AI News)', /text-transform:\s*uppercase/],
   ['mono cho nhãn/KPI (mono chỉ cho code/ID/số đếm nhỏ)', /--ds-text-size-(eyebrow|kpi)[^;]*--ds-font-mono/],
+  // 20px title-page is auth-screen only; in-app titles are 16 semibold,
+  // page title 28 (--ds-text-size-page-title), KPI number 20 (--ds-text-size-kpi).
+  ['title-page 20px trong app (tiêu đề popup/detail 16, KPI dùng --ds-text-size-kpi)', /--ds-text-size-title-page/],
 ]
 
 let violations = 0
@@ -168,6 +171,10 @@ for (const file of walk(SRC)) {
     }
     if (base !== 'tokens.css' && !ROLE_EXCEPTIONS.has(base)) {
       for (const [label, re] of ROLE_BANNED) {
+        // title-page exceptions: auth screens, OTP digits, .p-title-page def.
+        if (label.startsWith('title-page')
+            && (file.includes('/auth/') || base === 'PrismOtpInput.vue'
+                || line.includes('.p-title-page'))) continue
         if (re.test(line)) {
           console.error(`${relative(process.cwd(), file)}:${i + 1}: ${label}`)
           violations++

@@ -637,13 +637,13 @@ onMounted(() => {
   margin: var(--ds-space-3) 0 var(--ds-space-2);
 }
 .rte-content :deep(.ProseMirror h1) {
-  font-size: var(--ds-text-size-title-page);
-}
-.rte-content :deep(.ProseMirror h2) {
   font-size: var(--ds-text-size-title-dialog);
 }
-.rte-content :deep(.ProseMirror h3) {
+.rte-content :deep(.ProseMirror h2) {
   font-size: var(--ds-text-size-body);
+}
+.rte-content :deep(.ProseMirror h3) {
+  font-size: var(--ds-text-size-dense);
 }
 .rte-content :deep(.ProseMirror ul),
 .rte-content :deep(.ProseMirror ol) {

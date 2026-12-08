@@ -15,7 +15,7 @@
 .p-button:disabled, .p-icon-button:disabled { cursor: not-allowed; color: var(--ds-color-text-muted); border-color: var(--ds-color-border); box-shadow: none; background: var(--ds-overlay-12); }
 :where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: var(--ds-focus-ring); outline-offset: 4px; }
 .p-field { display: grid; gap: var(--ds-space-2); font-size: var(--ds-text-size-body); min-width: 0; align-content: start; }
-.p-field label { font-size: var(--ds-text-size-dense); font-weight: var(--ds-text-weight-medium); line-height: 1.4; color: var(--ds-color-text-secondary); }
+.p-field label { font-size: var(--ds-text-size-body); font-weight: var(--ds-text-weight-medium); line-height: 1.4; color: var(--ds-color-text-secondary); }
 .p-required, .p-field-error { color: var(--ds-color-danger); }
 .p-input-wrap { display: flex; align-items: center; gap: var(--ds-space-2); padding: 0 var(--ds-space-3); border: 1px solid var(--ds-input-border); border-radius: var(--ds-radius-md); background: var(--ds-input-background); color: var(--ds-color-text-muted); transition: border-color var(--ds-duration-fast), background var(--ds-duration-fast), box-shadow var(--ds-duration-fast); }
 @media (hover: hover) { .p-input-wrap:hover:not(:focus-within):not(:has([aria-invalid=true])) { border-color: var(--ds-color-border-strong); background: var(--ds-input-hover-background); } }
@@ -242,7 +242,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-donut-track { stroke: color-mix(in srgb, var(--ds-color-text-muted) 12%, transparent); }
 .p-donut-seg { transition: stroke-opacity var(--ds-duration-fast); }
 .p-donut-seg:hover { stroke-opacity: .75; }
-.p-donut-center { fill: var(--ds-color-text-primary); font: var(--ds-text-weight-semibold) var(--ds-text-size-title-page) var(--ds-font-mono); }
+.p-donut-center { fill: var(--ds-color-text-primary); font: var(--ds-text-weight-semibold) var(--ds-text-size-kpi) var(--ds-font-sans); }
 .p-donut-legend { list-style: none; margin: var(--ds-space-3) 0 0; padding: 0; display: grid; gap: var(--ds-space-2); }
 .p-donut-legend li { display: flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-size-dense); color: var(--ds-color-text-secondary); }
 .p-donut-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }

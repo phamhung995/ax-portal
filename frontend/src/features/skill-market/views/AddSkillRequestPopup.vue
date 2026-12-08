@@ -550,14 +550,14 @@ function confirmDiscard() {
   border-radius: 20px;
   background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-caption);
 }
 .add-tag-remove {
   border: none;
   background: none;
   cursor: pointer;
   color: var(--ds-color-text-muted);
-  font-size: var(--ds-text-size-body);
+  font-size: var(--ds-text-size-caption);
   line-height: 1;
   padding: 0;
 }

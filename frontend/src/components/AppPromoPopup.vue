@@ -159,7 +159,7 @@ onBeforeUnmount(() => element.value?.close())
   background: var(--ds-color-warning);
 }
 .app-promo-title {
-  font-size: var(--ds-text-size-title-page);
+  font-size: var(--ds-text-size-title-dialog);
   font-weight: var(--ds-text-weight-semibold);
   line-height: 1.3;
 }

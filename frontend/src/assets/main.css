@@ -108,9 +108,9 @@ input[type='checkbox']:disabled {
   margin: var(--ds-space-3) 0 var(--ds-space-2);
   color: var(--ds-color-text-primary);
 }
-.rich-content h1 { font-size: var(--ds-text-size-title-page); }
-.rich-content h2 { font-size: var(--ds-text-size-title-dialog); }
-.rich-content h3 { font-size: var(--ds-text-size-body); }
+.rich-content h1 { font-size: var(--ds-text-size-title-dialog); }
+.rich-content h2 { font-size: var(--ds-text-size-body); }
+.rich-content h3 { font-size: var(--ds-text-size-dense); }
 .rich-content ul,
 .rich-content ol {
   margin: 0 0 var(--ds-space-2);

@@ -189,7 +189,7 @@ async function confirmDelete() {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-4);
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-secondary);
 }
 .dtl-badges {
@@ -200,7 +200,8 @@ async function confirmDelete() {
 }
 .dtl-badges-label {
   font-size: var(--ds-text-size-eyebrow);
-  color: var(--ds-color-text-muted);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-text-secondary);
 }
 .dtl-badges-row {
   display: inline-flex;
@@ -238,7 +239,7 @@ async function confirmDelete() {
   border-radius: 20px;
   background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-caption);
 }
 .dtl-files {
   display: grid;
@@ -296,13 +297,13 @@ async function confirmDelete() {
   color: var(--ds-color-text-primary);
 }
 .dtl-desc :deep(h1) {
-  font-size: var(--ds-text-size-title-page);
-}
-.dtl-desc :deep(h2) {
   font-size: var(--ds-text-size-title-dialog);
 }
-.dtl-desc :deep(h3) {
+.dtl-desc :deep(h2) {
   font-size: var(--ds-text-size-body);
+}
+.dtl-desc :deep(h3) {
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-desc :deep(ul),
 .dtl-desc :deep(ol) {

@@ -1376,7 +1376,7 @@ async function toggleSubscribe() {
 }
 .dtl-name {
   margin: 0;
-  font-size: var(--ds-text-size-title-page);
+  font-size: var(--ds-text-size-title-dialog);
   font-weight: var(--ds-text-weight-semibold);
   color: var(--ds-color-text-primary);
   flex: 1;
@@ -1622,8 +1622,7 @@ async function toggleSubscribe() {
 .dtl-side-label {
   font-size: var(--ds-text-size-eyebrow);
   font-weight: var(--ds-text-weight-semibold);
-  letter-spacing: .05em;
-  color: var(--ds-color-text-muted);
+  color: var(--ds-color-text-secondary);
 }
 /* 2026-11-07: per-file download links removed from the sidebar — the name
    now gets the full row width. Long names are cut with an ellipsis at the
@@ -1735,7 +1734,7 @@ async function toggleSubscribe() {
   border-radius: 20px;
   background: color-mix(in srgb, var(--ds-color-accent) 6%, transparent);
   color: var(--ds-color-text-secondary);
-  font-size: var(--ds-text-size-dense);
+  font-size: var(--ds-text-size-caption);
 }
 .dtl-badges {
   display: flex;
@@ -1745,7 +1744,8 @@ async function toggleSubscribe() {
 }
 .dtl-badges-label {
   font-size: var(--ds-text-size-eyebrow);
-  color: var(--ds-color-text-muted);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-text-secondary);
 }
 .dtl-badges-row {
   display: inline-flex;
@@ -1803,13 +1803,13 @@ async function toggleSubscribe() {
   color: var(--ds-color-text-primary);
 }
 .dtl-desc :deep(h1) {
-  font-size: var(--ds-text-size-title-page);
-}
-.dtl-desc :deep(h2) {
   font-size: var(--ds-text-size-title-dialog);
 }
-.dtl-desc :deep(h3) {
+.dtl-desc :deep(h2) {
   font-size: var(--ds-text-size-body);
+}
+.dtl-desc :deep(h3) {
+  font-size: var(--ds-text-size-dense);
 }
 .dtl-desc :deep(ul),
 .dtl-desc :deep(ol) {
