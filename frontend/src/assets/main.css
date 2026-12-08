@@ -470,7 +470,6 @@ input[type='checkbox']:disabled {
   width: 30px;
 }
 .p-dialog h2 {
-  font-size: var(--ds-text-size-title-page);
   margin-top: 0;
   margin-bottom: var(--ds-space-2);
 }

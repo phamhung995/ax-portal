@@ -131,13 +131,14 @@
    * Thang cỡ: 11/12/13/14/16/20/28 — cấm 15/17/18/21/22/24/30 và cỡ lẻ .5.
    * Màu: indigo chỉ là "bấm được hoặc đang chọn" (hover/focus/active/link
    * hành động); tên mục/tiêu đề/số liệu/icon trang trí dùng thang đơn sắc. */
-  --ds-text-size-eyebrow: 11px;
+  --ds-text-size-eyebrow: 12px;
   --ds-text-size-caption: 12px;
   --ds-text-size-dense: 13px;
   --ds-text-size-body: 14px;
   --ds-text-size-title-dialog: 16px;
   --ds-text-size-title-page: 20px;
-  --ds-text-size-kpi: 28px;
+  --ds-text-size-kpi: 20px;
+  --ds-text-size-page-title: 28px;
   --ds-text-weight-regular: 400;
   --ds-text-weight-medium: 500;
   --ds-text-weight-semibold: 600;

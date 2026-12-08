@@ -145,7 +145,7 @@ onBeforeUnmount(() => element.value?.close())
 }
 .app-promo-badge-new,
 .app-promo-badge-free {
-  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans);
   letter-spacing: 0.12em;
   padding: 3px 10px;
   border-radius: 10px;
@@ -190,7 +190,7 @@ onBeforeUnmount(() => element.value?.close())
   transform: translateY(-1px);
 }
 .app-promo-meta {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
 }
 .app-promo-foot {

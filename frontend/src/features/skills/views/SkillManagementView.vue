@@ -1181,8 +1181,6 @@ watch(
 }
 .sm-admin-tag {
   font-size: var(--ds-text-size-eyebrow);
-  letter-spacing: .06em;
-  text-transform: uppercase;
   color: var(--ds-color-text-muted);
   border: 1px solid var(--ds-color-border);
   border-radius: 4px;

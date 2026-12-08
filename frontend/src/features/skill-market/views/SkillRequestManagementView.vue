@@ -490,7 +490,7 @@ onBeforeUnmount(() => {
 .search-kbd {
   position: absolute;
   right: 40px;
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
   border: 1px solid var(--ds-color-border);
   border-radius: 5px;
@@ -671,7 +671,7 @@ onBeforeUnmount(() => {
   }
 }
 .trend-meta {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
   margin-top: 2px;
 }
@@ -702,7 +702,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .member-role {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
 }
 
@@ -732,7 +732,7 @@ onBeforeUnmount(() => {
   }
 }
 .tag-count {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
 }
 </style>

@@ -136,6 +136,11 @@ const ROLE_BANNED = [
   ['raw accent hex (dùng --ds-color-accent)', /#479ef5/i],
   ['alias màu trá hình (dùng màu ngữ nghĩa/vai trò)', /--ds-color-(cyan|teal|violet|mint|rose|amber|indigo)-\d+/],
   ['inline fontSize px (dùng class vai trò)', /fontSize:\s*['"`]?[\d.]+px/],
+  // Type harmony (08/12/2026, AI News as reference): in-screen scale is
+  // 12/13/14/16 sans, KPI 20, page title 28 only. No uppercase eyebrow
+  // labels, no mono for labels/KPI numbers (mono = code/ID/count only).
+  ['nhãn uppercase (nhãn dùng 12 semibold sans, như AI News)', /text-transform:\s*uppercase/],
+  ['mono cho nhãn/KPI (mono chỉ cho code/ID/số đếm nhỏ)', /--ds-text-size-(eyebrow|kpi)[^;]*--ds-font-mono/],
 ]
 
 let violations = 0

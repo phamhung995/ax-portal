@@ -50,7 +50,7 @@
 .p-calendar-nav { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-color-text-secondary); cursor: pointer; transition: background var(--ds-duration-fast), border-color var(--ds-duration-fast); }
 @media (hover: hover) { .p-calendar-nav:hover:not(:disabled) { background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent); border-color: var(--ds-color-border-strong); } }
 .p-calendar-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.p-calendar-week span { text-align: center; font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-mono); color: var(--ds-color-text-muted); padding: 4px 0; }
+.p-calendar-week span { text-align: center; font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans); color: var(--ds-color-text-muted); padding: 4px 0; }
 .p-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .p-calendar-day {
   min-height: 34px; border: 1px solid transparent; border-radius: var(--ds-radius-sm);
@@ -66,7 +66,7 @@
 /* Time picker (datetime) */
 .p-time { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-3); border-top: 1px solid var(--ds-color-border); padding-top: var(--ds-space-3); }
 .p-time-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-height: 168px; overflow-y: auto; align-content: start; }
-.p-time-title { grid-column: 1 / -1; font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-mono); letter-spacing: 1px; color: var(--ds-color-text-muted); padding: 2px 0; }
+.p-time-title { grid-column: 1 / -1; font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans); letter-spacing: 1px; color: var(--ds-color-text-muted); padding: 2px 0; }
 .p-time-btn { min-height: 28px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ds-color-text-secondary); font: var(--ds-text-size-caption) var(--ds-font-mono); cursor: pointer; transition: background var(--ds-duration-fast), border-color var(--ds-duration-fast); }
 @media (hover: hover) { .p-time-btn:hover { background: color-mix(in srgb, var(--ds-color-accent) 10%, transparent); border-color: var(--ds-color-border-strong); } }
 .p-time-btn.is-active { background: var(--ds-color-accent); color: var(--ds-color-on-accent); font-weight: var(--ds-text-weight-semibold); }
@@ -123,7 +123,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-dialog--lg { width: min(720px, calc(100vw - 32px)); }
 .p-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-4); }
 .p-dialog h2 { font-size: var(--ds-text-size-title-dialog); font-weight: var(--ds-text-weight-semibold); line-height: var(--ds-text-lh-title-dialog); margin: var(--ds-space-2) 0 var(--ds-space-3); letter-spacing: var(--ds-tracking-heading); }
-.p-eyebrow { font: var(--ds-text-weight-medium) var(--ds-text-size-eyebrow)/1.4 var(--ds-font-mono); letter-spacing: var(--ds-tracking-eyebrow); text-transform: uppercase; color: var(--ds-color-text-muted); }
+.p-eyebrow { font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow)/1.4 var(--ds-font-sans); color: var(--ds-color-text-secondary); }
 .p-dialog-description { margin: 0 0 var(--ds-space-6); color: var(--ds-color-text-secondary); line-height: 1.6; font-size: var(--ds-text-size-body); }
 .p-dialog-body { display: grid; gap: var(--ds-space-5); }
 .p-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-2); margin-top: var(--ds-space-6); padding-top: var(--ds-space-5); border-top: 1px solid var(--ds-color-border); }
@@ -232,11 +232,11 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-chart { margin: 0; }
 .p-chart svg { display: block; width: 100%; height: auto; }
 .p-bar-grid, .p-line-grid { stroke: var(--ds-color-border); stroke-width: 1; stroke-dasharray: 3 5; }
-.p-bar-grid-label, .p-line-grid-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-mono); }
+.p-bar-grid-label, .p-line-grid-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-sans); }
 .p-bar-rect { fill: var(--ds-color-accent); stroke: var(--ds-color-accent); stroke-opacity: .45; }
-.p-bar-value { fill: var(--ds-color-text-secondary); font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-mono); }
+.p-bar-value { fill: var(--ds-color-text-secondary); font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans); }
 .p-bar-label, .p-line-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-sans); }
-.p-bar-sub { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-mono); }
+.p-bar-sub { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-sans); }
 .p-line-path { fill: none; stroke: var(--ds-color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .p-line-dot { fill: var(--ds-color-surface); stroke: var(--ds-color-accent); stroke-width: 2; }
 .p-donut-track { stroke: color-mix(in srgb, var(--ds-color-text-muted) 12%, transparent); }
@@ -252,7 +252,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-sparkline-path { fill: none; stroke: var(--ds-color-accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* Area chart */
 .p-area-grid { stroke: var(--ds-color-border); stroke-width: 1; stroke-dasharray: 3 5; }
-.p-area-grid-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-mono); }
+.p-area-grid-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-sans); }
 .p-area-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .p-area-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-sans); }
 /* Radar chart */
@@ -266,8 +266,8 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-gauge-track { fill: none; stroke: color-mix(in srgb, var(--ds-color-text-muted) 14%, transparent); stroke-width: 18; stroke-linecap: round; }
 .p-gauge-value { fill: none; stroke: var(--ds-color-accent); stroke-width: 18; stroke-linecap: round; }
 .p-gauge-tick { stroke: var(--ds-color-border-strong); stroke-width: 1.5; }
-.p-gauge-tick-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-mono); }
-.p-gauge-number { fill: var(--ds-color-text-primary); font: var(--ds-text-weight-semibold) var(--ds-text-size-kpi) var(--ds-font-mono); }
+.p-gauge-tick-label { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-sans); }
+.p-gauge-number { fill: var(--ds-color-text-primary); font: var(--ds-text-weight-semibold) var(--ds-text-size-kpi) var(--ds-font-sans); }
 .p-gauge-caption { fill: var(--ds-color-text-secondary); font: var(--ds-text-size-dense) var(--ds-font-sans); }
 /* Heatmap */
 .p-heatmap-cell { fill: color-mix(in srgb, var(--ds-color-text-muted) 8%, transparent); transition: fill var(--ds-duration-fast); }
@@ -275,7 +275,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-heatmap-cell.is-l2 { fill: color-mix(in srgb, var(--ds-color-accent) 38%, transparent); }
 .p-heatmap-cell.is-l3 { fill: color-mix(in srgb, var(--ds-color-accent) 62%, transparent); }
 .p-heatmap-cell.is-l4 { fill: var(--ds-color-accent); }
-.p-heatmap-month { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-mono); }
+.p-heatmap-month { fill: var(--ds-color-text-muted); font: var(--ds-text-size-eyebrow) var(--ds-font-sans); }
 /* Stacked bar */
 .p-stacked-rect { transition: opacity var(--ds-duration-fast); }
 .p-stacked-rect:hover { opacity: .8; }
@@ -403,7 +403,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 /* Stat */
 .p-stat { display: grid; gap: 4px; padding: var(--ds-space-4); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); background: var(--ds-input-background); }
 .p-stat-label { font-size: var(--ds-text-size-body); color: var(--ds-color-text-muted); }
-.p-stat-value { font: var(--ds-text-weight-medium) var(--ds-text-size-kpi) var(--ds-font-mono); color: var(--ds-color-text-primary); letter-spacing: -.5px; }
+.p-stat-value { font: var(--ds-text-weight-semibold) var(--ds-text-size-kpi) var(--ds-font-sans); color: var(--ds-color-text-primary); font-variant-numeric: tabular-nums; }
 .p-stat--danger .p-stat-value { color: var(--ds-color-danger); }
 .p-stat--neutral .p-stat-value { color: var(--ds-color-text-muted); }
 .p-stat-delta { display: inline-flex; align-items: center; gap: 4px; font: var(--ds-text-weight-semibold) var(--ds-text-size-caption) var(--ds-font-mono); }
@@ -498,7 +498,7 @@ textarea.p-control { resize: vertical; line-height: 1.6; }
 .p-label { font-size: var(--ds-text-size-dense); font-weight: var(--ds-text-weight-medium); line-height: 1.4; color: var(--ds-color-text-secondary); }
 .p-caption { font-size: var(--ds-text-size-caption); font-weight: var(--ds-text-weight-regular); line-height: var(--ds-text-lh-caption); color: var(--ds-color-text-muted); }
 .p-code-text { font-family: var(--ds-font-mono); font-size: var(--ds-text-size-dense); font-weight: var(--ds-text-weight-regular); line-height: var(--ds-text-lh-body); color: var(--ds-color-text-secondary); }
-.p-kpi-number { font-family: var(--ds-font-mono); font-size: var(--ds-text-size-kpi); font-weight: var(--ds-text-weight-medium); line-height: var(--ds-text-lh-kpi); color: var(--ds-color-stat); }
+.p-kpi-number { font-family: var(--ds-font-sans); font-size: var(--ds-text-size-kpi); font-weight: var(--ds-text-weight-semibold); line-height: var(--ds-text-lh-kpi); color: var(--ds-color-stat); font-variant-numeric: tabular-nums; }
 .p-link { color: var(--ds-color-link); cursor: pointer; }
 @media (hover: hover) { .p-link:hover { text-decoration: underline; } }
 .p-stat-number { font-family: var(--ds-font-mono); color: var(--ds-color-stat); }

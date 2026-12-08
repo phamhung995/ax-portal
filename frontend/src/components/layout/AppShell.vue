@@ -879,7 +879,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   padding: 0 4px;
   display: grid;
   place-items: center;
-  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-space-950);
   background: var(--ds-color-accent);
   border-radius: 9px;
@@ -1001,7 +1001,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   color: var(--ds-color-text-primary);
 }
 .nx-bell-time {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
 }
 .nx-bell-empty {
@@ -1140,16 +1140,14 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 .nx-nav-group-label {
   margin: var(--ds-space-6) 0 var(--ds-space-1);
   padding: 0 var(--ds-space-3);
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ds-color-text-muted);
 }
 .nx-nav-tag {
   margin-left: auto;
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-eyebrow) var(--ds-font-sans);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ds-color-text-muted);
   border: 1px solid var(--ds-color-border);
   border-radius: 4px;
@@ -1172,7 +1170,7 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
 }
 .nx-page-title {
   margin: 0;
-  font-size: var(--ds-text-size-kpi);
+  font-size: var(--ds-text-size-page-title);
   font-weight: var(--ds-text-weight-semibold);
   line-height: 1.25;
   letter-spacing: var(--ds-tracking-heading);

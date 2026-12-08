@@ -224,7 +224,7 @@ function openDetail(item: FeedbackItem) {
   overflow: hidden;
 }
 .voc-item-date {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
 }
 </style>

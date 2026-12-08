@@ -1622,7 +1622,6 @@ async function toggleSubscribe() {
 .dtl-side-label {
   font-size: var(--ds-text-size-eyebrow);
   font-weight: var(--ds-text-weight-semibold);
-  text-transform: uppercase;
   letter-spacing: .05em;
   color: var(--ds-color-text-muted);
 }
@@ -1746,8 +1745,6 @@ async function toggleSubscribe() {
 }
 .dtl-badges-label {
   font-size: var(--ds-text-size-eyebrow);
-  text-transform: uppercase;
-  letter-spacing: .08em;
   color: var(--ds-color-text-muted);
 }
 .dtl-badges-row {

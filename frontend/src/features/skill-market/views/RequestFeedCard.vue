@@ -504,7 +504,7 @@ function onResolvedSkillClick(s: { skillId: number; skillStatus: string | null }
   color: var(--ds-color-text-muted);
 }
 .resolved-status {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   padding: 1px 6px;
   border-radius: 10px;
   border: 1px solid var(--ds-color-border);

@@ -368,7 +368,7 @@ button.skill-chip {
   transition: background var(--ds-duration-fast) ease, color var(--ds-duration-fast) ease;
 }
 .comment-action .n {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font-size: var(--ds-text-size-caption);
 }
 @media (hover: hover) {
   .comment-action:hover {

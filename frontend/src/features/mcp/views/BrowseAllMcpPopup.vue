@@ -561,8 +561,6 @@ const columns = computed(() => [
 }
 .bm-selected-label {
   font-size: var(--ds-text-size-eyebrow);
-  text-transform: uppercase;
-  letter-spacing: .08em;
   color: var(--ds-color-text-muted);
 }
 .bm-selected-chips {

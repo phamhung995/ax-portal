@@ -602,7 +602,7 @@ onMounted(() => {
 .rte-count {
   padding: 2px var(--ds-space-3) 6px;
   text-align: right;
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font: var(--ds-text-size-eyebrow) var(--ds-font-sans);
   color: var(--ds-color-text-muted);
 }
 .rte-count.is-over {

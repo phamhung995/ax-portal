@@ -200,8 +200,6 @@ async function confirmDelete() {
 }
 .dtl-badges-label {
   font-size: var(--ds-text-size-eyebrow);
-  text-transform: uppercase;
-  letter-spacing: .08em;
   color: var(--ds-color-text-muted);
 }
 .dtl-badges-row {

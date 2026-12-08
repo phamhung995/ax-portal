@@ -886,8 +886,6 @@ onBeforeUnmount(() => {
 .chart-filter-label {
   font-size: var(--ds-text-size-dense);
   color: var(--ds-color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: .4px;
 }
 /* Segmented control (period / dimension) */
 .chart-filter-bar .seg {
@@ -928,8 +926,6 @@ onBeforeUnmount(() => {
 .chart-group-combo :deep(label) {
   font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: .4px;
 }
 .chart-group-combo :deep(.p-input-wrap) {
   padding: 0 8px;
@@ -961,16 +957,13 @@ onBeforeUnmount(() => {
   gap: 4px;
 }
 .chart-kpi-label {
-  font-family: var(--ds-font-mono);
   font-size: var(--ds-text-size-eyebrow);
-  color: var(--ds-color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: .4px;
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-text-secondary);
 }
 .chart-kpi-value {
-  font-family: var(--ds-font-mono);
   font-size: var(--ds-text-size-kpi);
-  font-weight: var(--ds-text-weight-medium);
+  font-weight: var(--ds-text-weight-semibold);
   line-height: var(--ds-text-lh-kpi);
   color: var(--ds-color-stat);
   font-variant-numeric: tabular-nums;
@@ -1192,6 +1185,9 @@ onBeforeUnmount(() => {
 }
 .home .greeting-title {
   margin: 0;
+  font-size: var(--ds-text-size-page-title);
+  font-weight: var(--ds-text-weight-semibold);
+  line-height: 1.25;
   color: var(--ds-color-title);
 }
 .greeting-meta {
@@ -1256,15 +1252,13 @@ onBeforeUnmount(() => {
   box-shadow: var(--ds-shadow-card);
 }
 .kpi-label {
-  font-family: var(--ds-font-mono);
   font-size: var(--ds-text-size-eyebrow);
-  font-weight: var(--ds-text-weight-medium);
-  letter-spacing: var(--ds-tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--ds-color-text-muted);
+  font-weight: var(--ds-text-weight-semibold);
+  color: var(--ds-color-text-secondary);
 }
 .kpi-value {
-  font: var(--ds-text-weight-medium) var(--ds-text-size-kpi)/var(--ds-text-lh-kpi) var(--ds-font-mono);
+  font: var(--ds-text-weight-semibold) var(--ds-text-size-kpi)/var(--ds-text-lh-kpi) var(--ds-font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--ds-color-stat);
 }
 .kpi-value--sm {
@@ -1529,7 +1523,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .skill-date {
-  font: var(--ds-text-size-eyebrow) var(--ds-font-mono);
+  font-size: var(--ds-text-size-caption);
   color: var(--ds-color-text-muted);
   flex-shrink: 0;
 }
