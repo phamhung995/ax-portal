@@ -1,7 +1,9 @@
 :root {
   color-scheme: dark;
   /* AX-Portal Design System v3.0 — OneDrive / Fluent (08/12/2026, user
-   * chốt từ ảnh OneDrive web): canvas xám ấm, sidebar + GNB phẳng liền
+   * chốt từ ảnh OneDrive web): canvas xám lạnh ngả xanh nhẹ (08/12 tối,
+   * hướng A: thang xám lạnh bậc rõ + bóng sâu để theme đen có chiều sâu),
+   * sidebar + GNB phẳng liền
    * nền, nội dung chính là card nổi bo 16px một bậc sáng hơn canvas,
    * accent xanh Fluent, nút chính pill gradient xanh–tím, tiêu đề tab
    * lớn 28px trên nền canvas phía trên card, segmented control pill,
@@ -10,13 +12,13 @@
    * Mono cho code. Body 14px. Danger/warning/success theo Fluent.
    * Tên biến --ds-* giữ nguyên để component Prism không phải sửa. */
   /* Global — spec surface ladder */
-  --ds-color-space-950: #141414;
-  --ds-color-space-900: #1b1b1b;
-  --ds-color-space-800: #262626;
-  --ds-color-surface-1: #2b2b2b;
-  --ds-color-surface-2: #333333;
-  --ds-color-surface-3: #3a3a3a;
-  --ds-color-surface-4: #424242;
+  --ds-color-space-950: #101216;
+  --ds-color-space-900: #17191f;
+  --ds-color-space-800: #21242c;
+  --ds-color-surface-1: #272b34;
+  --ds-color-surface-2: #2f333d;
+  --ds-color-surface-3: #383d48;
+  --ds-color-surface-4: #434956;
   /* Alias màu trá hình (cyan/teal/violet/mint/rose/amber) đã xoá 07/12/2026
    * trong đợt hệ vai trò màu — chỉ còn màu ngữ nghĩa + token vai trò bên dưới. */
   --ds-space-1: 4px;
@@ -64,18 +66,18 @@
   --ds-z-ai-panel: 50;
   --ds-z-toast: 60;
   /* Semantic */
-  --ds-color-canvas: #1b1b1b;
-  --ds-color-surface: #262626;
-  --ds-color-surface-raised: #333333;
+  --ds-color-canvas: #17191f;
+  --ds-color-surface: #21242c;
+  --ds-color-surface-raised: #2f333d;
   --ds-color-text-primary: #ffffff;
-  --ds-color-text-secondary: #d6d6d6;
-  --ds-color-text-muted: #adadad;
-  --ds-color-text-tertiary: #8a8a8a;
+  --ds-color-text-secondary: #d7dae0;
+  --ds-color-text-muted: #a8adb8;
+  --ds-color-text-tertiary: #868d99;
   /* Inverse set + brand-secure (xanh Fluent) */
   --ds-color-inverse-canvas: #ffffff;
   --ds-color-inverse-surface-1: #f5f6f6;
   --ds-color-inverse-surface-2: #f6f7f7;
-  --ds-color-inverse-ink: #1b1b1b;
+  --ds-color-inverse-ink: #17191f;
   --ds-color-brand-secure: #479ef5;
   --ds-color-accent: #479ef5;
   --ds-color-accent-hover: #62abf5;
@@ -100,9 +102,9 @@
    * highlight cạnh trên trắng 6% + bóng tiếp xúc ngắn + bóng lan rộng.
    * Header dính khi cuộn: nền canvas mờ blur + bóng rất nhẹ phía dưới
    * (--ds-shadow-header), không đường kẻ gắt. */
-  --ds-shadow-main: 0 0 2px rgba(0, 0, 0, .36), 0 8px 24px rgba(0, 0, 0, .32);
+  --ds-shadow-main: 0 0 2px rgba(0, 0, 0, .45), 0 12px 32px rgba(0, 0, 0, .42);
   --ds-shadow-header: 0 8px 16px rgba(0, 0, 0, .28);
-  --ds-shadow-panel: 0 0 2px rgba(0, 0, 0, .40), 0 12px 32px rgba(0, 0, 0, .40);
+  --ds-shadow-panel: 0 0 2px rgba(0, 0, 0, .50), 0 16px 40px rgba(0, 0, 0, .48);
   --ds-shadow-paper: 0 8px 24px rgb(0 0 0 / .35);
   --ds-shadow-glass: var(--ds-shadow-card);
   --ds-shadow-glow: none;
@@ -115,14 +117,14 @@
   --ds-button-primary-color: #ffffff;
   --ds-button-primary-hover-background: linear-gradient(120deg, #3a8ade 0%, #6a6ae0 55%, #8a6de0 100%);
   --ds-button-primary-active-background: linear-gradient(120deg, #1f6ac0 0%, #4c4cc4 55%, #6a4cc4 100%);
-  --ds-button-secondary-background: #333333;
-  --ds-input-background: #2b2b2b;
-  --ds-input-hover-background: #2b2b2b;
-  --ds-input-focus-background: #2b2b2b;
-  --ds-dialog-background: #2c2c2c;
+  --ds-button-secondary-background: #2f333d;
+  --ds-input-background: #272b34;
+  --ds-input-hover-background: #2c303a;
+  --ds-input-focus-background: #272b34;
+  --ds-dialog-background: #262a33;
   --ds-dialog-blur: 0;
   --ds-dialog-scrim: rgb(0 0 0 / .5);
-  --ds-toast-background: #2c2c2c;
+  --ds-toast-background: #262a33;
   --ds-list-item-background: transparent;
   --ds-list-item-hover-accent: rgb(255 255 255 / .06);
   --ds-list-item-border: var(--ds-color-accent);
@@ -180,7 +182,7 @@
    * alpha trực tiếp ngoài file này (lint gác). Scrim = đen alpha cho
    * backdrop + bóng đổ (light nhẹ hơn nhiều). */
   --ds-color-sidebar: var(--ds-color-canvas);
-  --ds-color-header: rgb(27 27 27 / .88);
+  --ds-color-header: rgb(23 25 31 / .88);
   --ds-color-main-background: var(--ds-color-surface);
   --ds-color-on-accent: #ffffff;
   --ds-color-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
@@ -188,7 +190,7 @@
   --ds-input-border: var(--ds-color-border);
   --ds-dialog-border: var(--ds-color-border-strong);
   --ds-button-secondary-border: rgb(255 255 255 / .12);
-  --ds-button-secondary-hover-background: #3a3a3a;
+  --ds-button-secondary-hover-background: #383d48;
   --ds-button-secondary-hover-border: rgb(255 255 255 / .20);
   --ds-color-hover: rgb(255 255 255 / .08);
   --ds-color-active: rgb(255 255 255 / .12);
@@ -216,9 +218,9 @@
   /* Biểu đồ: thang xám theo theme (dark sáng dần, light đậm dần) */
   --ds-chart-1: var(--ds-color-accent);
   --ds-chart-2: var(--ds-color-accent-hover);
-  --ds-chart-3: #d6d6d6;
-  --ds-chart-4: #adadad;
-  --ds-chart-5: #8a8a8a;
+  --ds-chart-3: #d7dae0;
+  --ds-chart-4: #a8adb8;
+  --ds-chart-5: #868d99;
   /* Khung đặc biệt giữ nguyên ở cả hai theme: email AI News là tờ giấy
    * trắng; banner robot Home là "màn hình" tối riêng. Bề mặt cố định
    * theo theme BẮT BUỘC có cặp token chữ đi kèm (email: nền trắng + chữ
