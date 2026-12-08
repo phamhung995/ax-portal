@@ -75,9 +75,11 @@ public class SkillRequestController {
             @RequestParam("title") String title,
             @RequestParam(value = "description", required = false) String description,
             @RequestParam(value = "hashtags", required = false) String hashtags,
+            @RequestParam(value = "bountyPoints", required = false) Integer bountyPoints,
             @RequestParam(value = "file", required = false) MultipartFile[] files) {
         List<String> hashtagList = parseHashtags(hashtags);
-        Long id = skillRequestService.create(new SkillRequestCreateRequest(title, description, hashtagList),
+        Long id = skillRequestService.create(
+                new SkillRequestCreateRequest(title, description, hashtagList, bountyPoints),
                 files, user);
         return ResponseEntity.status(201).body(ApiResponse.ok(id));
     }

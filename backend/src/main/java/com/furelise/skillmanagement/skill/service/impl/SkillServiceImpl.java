@@ -7,6 +7,9 @@ import com.furelise.skillmanagement.exception.BusinessErrorCode;
 import com.furelise.skillmanagement.exception.BusinessException;
 import com.furelise.skillmanagement.reputation.model.ReputationScore;
 import com.furelise.skillmanagement.reputation.service.ReputationService;
+import com.furelise.skillmanagement.gamification.service.GamificationRules;
+import com.furelise.skillmanagement.gamification.service.GamificationService;
+import com.furelise.skillmanagement.gamification.service.PointsService;
 import com.furelise.skillmanagement.mcp.model.SkillMcpDependency;
 import com.furelise.skillmanagement.mcp.service.McpDependencyService;
 import com.furelise.skillmanagement.org.model.OrganizationMaster;
@@ -62,8 +65,6 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -148,6 +149,8 @@ public class SkillServiceImpl implements SkillService {
     private final com.furelise.skillmanagement.user.repository.UserSettingsRepository userSettingsRepository;
     private final com.furelise.skillmanagement.notification.service.EventNotificationService eventNotificationService;
     private final com.furelise.skillmanagement.audit.service.AuditService auditService;
+    private final PointsService pointsService;
+    private final GamificationService gamificationService;
 
     // ------------------------------------------------------------------
     // Create (Add SRS §4)
@@ -211,6 +214,21 @@ public class SkillServiceImpl implements SkillService {
                 .createdBy(creator.getId())
                 .build();
         Skill saved = skillRepository.save(skill);
+        // Gamification PRIORITY_REVIEW perk (BA §10.4): consumed only when
+        // the skill enters the admin approval queue. Auto-approved
+        // PRIVATE/PROJECT skills never consume it. (Today create() lands in
+        // DRAFT for reviewable scopes, so the real consumption point is the
+        // submit transition in SkillWorkflowServiceImpl; this guard keeps
+        // the rule correct if create ever goes straight to PENDING.)
+        if (Skill.STATUS_PENDING_APPROVAL.equals(initialStatus)) {
+            try {
+                gamificationService.consumePriorityReviewIfAvailable(creator, saved);
+            } catch (Exception e) {
+                // Perk consumption must never break skill creation.
+                log.warn("Priority-review consumption failed for skill {}: {}",
+                        saved.getId(), e.getMessage());
+            }
+        }
         storeFiles(saved.getId(), files);
         storeCategoryMappings(saved.getId(), categories);
         storeStageMappings(saved.getId(), stages);
@@ -466,56 +484,90 @@ public class SkillServiceImpl implements SkillService {
                 SkillRepository.visibleTo(viewer, viewerOrg),
                 searchCriteria(request, viewer, true));
 
-        // avgRating and reputation have no entity column — sort in memory
-        // (rating average / cached reputation score, nulls last), then page manually.
-        List<Skill> skills;
-        long total;
-        if ("avgRating".equals(sortBy) || "reputation".equals(sortBy)) {
-            List<Skill> all = skillRepository.findAll(spec,
-                    Sort.by(Sort.Direction.DESC, "createdAt"));
-            if ("reputation".equals(sortBy)) {
-                // Cached reputation_scores (null = not enough ratings yet, sorts last).
-                Map<Long, ReputationScore> scores = reputationService.getReputations(
-                        "SKILL", all.stream().map(Skill::getId).toList());
-                Comparator<Skill> byRep = Comparator.comparingDouble(
-                        (Skill s) -> scores.get(s.getId()) != null
-                                && scores.get(s.getId()).getScore() != null
-                                ? scores.get(s.getId()).getScore().doubleValue() : -1.0).reversed();
-                // Same deterministic tie-break as avgRating (see below).
-                all.sort(byRep.thenComparing(Skill::getCreatedAt,
-                        Comparator.reverseOrder()).thenComparing(Skill::getId));
-            } else {
-                Map<Long, Double> avgBySkill = new LinkedHashMap<>();
-                if (!all.isEmpty()) {
-                    for (Object[] row : skillRatingRepository.ratingAggBySkillIdIn(
-                            all.stream().map(Skill::getId).toList())) {
-                        avgBySkill.put((Long) row[0], ((Number) row[1]).doubleValue());
-                    }
+        // Gamification boost (BA §10.4) + avgRating/reputation have no plain
+        // entity-column ordering, so the whole filtered set is loaded and
+        // sorted in memory, then paged manually — the same trade-off the
+        // reputation sort already made (internal tool, bounded catalog;
+        // precedent: avgRating/reputation). Boost must apply across pages,
+        // so it cannot be a page-local re-sort. Boost changes DISPLAY ORDER
+        // ONLY — never the reputation score/tier.
+        List<Skill> all = skillRepository.findAll(spec,
+                Sort.by(Sort.Direction.DESC, "createdAt"));
+        Map<Long, Integer> foundBoosts = gamificationService.activeBoosts(
+                all.stream().map(Skill::getId).toList());
+        final Map<Long, Integer> boostLevels = foundBoosts == null ? Map.of() : foundBoosts;
+
+        Comparator<Skill> byRequestedSort;
+        if ("reputation".equals(sortBy)) {
+            // Cached reputation_scores (null = not enough ratings yet, sorts last).
+            Map<Long, ReputationScore> scores = reputationService.getReputations(
+                    "SKILL", all.stream().map(Skill::getId).toList());
+            byRequestedSort = Comparator.comparingDouble(
+                    (Skill sk) -> scores.get(sk.getId()) != null
+                            && scores.get(sk.getId()).getScore() != null
+                            ? scores.get(sk.getId()).getScore().doubleValue() : -1.0).reversed();
+        } else if ("avgRating".equals(sortBy)) {
+            Map<Long, Double> avgBySkill = new LinkedHashMap<>();
+            if (!all.isEmpty()) {
+                for (Object[] row : skillRatingRepository.ratingAggBySkillIdIn(
+                        all.stream().map(Skill::getId).toList())) {
+                    avgBySkill.put((Long) row[0], ((Number) row[1]).doubleValue());
                 }
-                Comparator<Skill> byAvg = Comparator.comparingDouble(
-                        (Skill s) -> avgBySkill.getOrDefault(s.getId(), 0.0)).reversed();
-                // Tie-break on the PK: many skills share the same rating (no
-                // ratings → 0.0) and createdAt, and without a deterministic
-                // order the in-memory page boundaries shift between requests
-                // (the same skill appears on two different pages).
-                all.sort(byAvg.thenComparing(Skill::getCreatedAt,
-                        Comparator.reverseOrder()).thenComparing(Skill::getId));
             }
-            total = all.size();
-            int from = Math.min((page - 1) * pageSize, all.size());
-            int to = Math.min(from + pageSize, all.size());
-            skills = List.copyOf(all.subList(from, to));
+            byRequestedSort = Comparator.comparingDouble(
+                    (Skill sk) -> avgBySkill.getOrDefault(sk.getId(), 0.0)).reversed();
+        } else if ("name".equals(sortBy)) {
+            Comparator<Skill> byName = Comparator.comparing(Skill::getName,
+                    Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
+            byRequestedSort = direction == Sort.Direction.ASC ? byName : byName.reversed();
+        } else if ("viewCount".equals(sortBy)) {
+            Comparator<Skill> byViews = Comparator.comparingInt(
+                    (Skill sk) -> sk.getViewCount() == null ? 0 : sk.getViewCount());
+            byRequestedSort = direction == Sort.Direction.ASC ? byViews : byViews.reversed();
         } else {
-            // Secondary sort on the PK: without it, ties on the sort field
-            // (e.g. many skills with 0 views) have an undefined order in
-            // PostgreSQL, so the same skill can appear on two different
-            // pages when the viewer flips back and forth.
-            Page<Skill> result = skillRepository.findAll(spec,
-                    PageRequest.of(page - 1, pageSize,
-                            Sort.by(direction, sortBy).and(Sort.by("id"))));
-            total = result.getTotalElements();
-            skills = result.getContent();
+            Comparator<Skill> byCreated = Comparator.comparing(Skill::getCreatedAt,
+                    Comparator.nullsLast(Comparator.naturalOrder()));
+            byRequestedSort = direction == Sort.Direction.ASC ? byCreated : byCreated.reversed();
         }
+
+        // Admin approval queue: when the filter includes PENDING_APPROVAL,
+        // PRIORITY_REVIEW skills go first, then oldest-first (createdAt ASC,
+        // fair queue) — unless a non-default sortBy was explicitly asked
+        // for. sortBy=createdAt counts as the default here: the grid always
+        // sends a sortBy, and treating it as explicit would silently defeat
+        // the queue order.
+        boolean approvalQueue = request.statuses() != null
+                && request.statuses().contains(Skill.STATUS_PENDING_APPROVAL);
+        boolean explicitSort = request.sortBy() != null && !request.sortBy().isBlank()
+                && !"createdat".equalsIgnoreCase(request.sortBy().trim());
+        Comparator<Skill> order;
+        if (approvalQueue && !explicitSort) {
+            order = Comparator
+                    .comparing((Skill sk) -> !sk.isPriorityReview())
+                    .thenComparing(Skill::getCreatedAt,
+                            Comparator.nullsLast(Comparator.naturalOrder()))
+                    .thenComparing(Skill::getId);
+        } else {
+            // Boosted first (higher level first), then the requested sort.
+            // In the approval queue with an explicit sort, priority-review
+            // still leads. Deterministic tie-break (createdAt DESC, id) so
+            // in-memory page boundaries never shift between requests.
+            Comparator<Skill> head = approvalQueue
+                    ? Comparator.comparing((Skill sk) -> !sk.isPriorityReview())
+                    : Comparator.comparing((Skill sk) -> false);
+            order = head
+                    .thenComparing(Comparator.comparingInt(
+                            (Skill sk) -> boostLevels.getOrDefault(sk.getId(), 0)).reversed())
+                    .thenComparing(byRequestedSort)
+                    .thenComparing(Skill::getCreatedAt,
+                            Comparator.nullsLast(Comparator.reverseOrder()))
+                    .thenComparing(Skill::getId);
+        }
+        all.sort(order);
+        long total = all.size();
+        int from = Math.min((page - 1) * pageSize, all.size());
+        int to = Math.min(from + pageSize, all.size());
+        List<Skill> skills = List.copyOf(all.subList(from, to));
 
         Map<Long, User> creators = loadCreators(skills);
         Map<Long, RatingAgg> ratings = loadRatings(skills);
@@ -565,7 +617,10 @@ public class SkillServiceImpl implements SkillService {
                     downloadCounts.getOrDefault(s.getId(), 0L),
                     reputations.get(s.getId()) != null && reputations.get(s.getId()).getScore() != null
                             ? reputations.get(s.getId()).getScore().doubleValue() : null,
-                    reputations.get(s.getId()) != null ? reputations.get(s.getId()).getTier() : "NEW");
+                    reputations.get(s.getId()) != null ? reputations.get(s.getId()).getTier() : "NEW",
+                    boostLevels.containsKey(s.getId()),
+                    boostLevels.get(s.getId()),
+                    s.isPriorityReview());
         }).toList();
 
         return new SkillSearchResult(total, page, pageSize, items,
@@ -963,6 +1018,34 @@ public class SkillServiceImpl implements SkillService {
         // cached score so popularity (download count) never goes stale until
         // the next rating.
         reputationService.refreshSkill(skillId);
+        // Gamification (BA §10.1): a full install pays the installer and the
+        // author +5 each (daily cap 25), once per (skill, installer, VN day).
+        // Self-downloads never pay. A points failure must not break the
+        // download itself — log and continue (the ledger idempotency key
+        // makes a later retry safe).
+        if (downloadAll) {
+            try {
+                Skill skill = skillRepository.findById(skillId).orElse(null);
+                if (skill != null && !user.getId().equals(skill.getCreatedBy())) {
+                    String todayVn = java.time.LocalDate.now(GamificationRules.ZONE).toString();
+                    pointsService.awardCapped(user.getId(), GamificationRules.TYPE_INSTALL,
+                            GamificationRules.POINTS_INSTALL, GamificationRules.CAP_INSTALL,
+                            "SKILL", skillId,
+                            "INSTALL:" + skillId + ":" + user.getId() + ":" + todayVn,
+                            "Cài skill");
+                    pointsService.awardCapped(skill.getCreatedBy(),
+                            GamificationRules.TYPE_INSTALL_AUTHOR,
+                            GamificationRules.POINTS_INSTALL_AUTHOR,
+                            GamificationRules.CAP_INSTALL_AUTHOR,
+                            "SKILL", skillId,
+                            "INSTALL_AUTHOR:" + skillId + ":" + user.getId() + ":" + todayVn,
+                            "Skill được cài");
+                }
+            } catch (Exception e) {
+                log.warn("Install points award failed for skill {} user {}: {}",
+                        skillId, user.getId(), e.getMessage());
+            }
+        }
     }
 
     // ------------------------------------------------------------------

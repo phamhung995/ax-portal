@@ -40,6 +40,8 @@ class SkillWorkflowServiceTest {
     @Mock private com.furelise.skillmanagement.skill.repository.SkillCoworkUserRepository skillCoworkUserRepository;
     @Mock private com.furelise.skillmanagement.mcp.service.McpPublishValidationService mcpPublishValidationService;
     @Mock private com.furelise.skillmanagement.mcp.service.McpNotificationService mcpNotificationService;
+    @Mock private com.furelise.skillmanagement.gamification.service.PointsService pointsService;
+    @Mock private com.furelise.skillmanagement.gamification.service.GamificationService gamificationService;
 
     @InjectMocks private SkillWorkflowServiceImpl workflowService;
 

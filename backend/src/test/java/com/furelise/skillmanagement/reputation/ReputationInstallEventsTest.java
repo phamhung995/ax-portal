@@ -67,6 +67,8 @@ class ReputationInstallEventsTest {
     @Mock private SkillRequestRepository skillRequestRepository;
     @Mock private SkillRequestVoteRepository skillRequestVoteRepository;
     @Mock private UserRepository userRepository;
+    @Mock private com.furelise.skillmanagement.gamification.service.PointsService pointsService;
+    @Mock private com.furelise.skillmanagement.gamification.service.GamificationService gamificationService;
 
     @InjectMocks private ReputationServiceImpl service;
 

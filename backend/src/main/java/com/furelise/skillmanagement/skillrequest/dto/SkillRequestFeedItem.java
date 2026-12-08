@@ -39,6 +39,12 @@ public record SkillRequestFeedItem(
         /** Name of the fulfilling skill (null unless pending/fulfilled). */
         String fulfilledSkillName,
         /** Requester decision deadline (null unless PENDING_CONFIRM). */
-        Instant fulfillmentDeadline
+        Instant fulfillmentDeadline,
+        /** Bounty points staked (null when no bounty was ever staked). */
+        Integer bountyPoints,
+        /** NONE | ACTIVE | FULFILLED | EXPIRED | REFUNDED. */
+        String bountyStatus,
+        /** Bounty stake expiry (null unless a bounty is/was staked). */
+        Instant bountyExpiresAt
 ) {
 }

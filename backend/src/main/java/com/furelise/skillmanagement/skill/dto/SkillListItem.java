@@ -33,6 +33,12 @@ public record SkillListItem(
         /** Cached reputation score (0-100, null = not enough ratings yet). */
         Double reputationScore,
         /** NEW | TRUSTED | POPULAR. */
-        String reputationTier
+        String reputationTier,
+        /** Gamification boost currently active on this skill (display order only). */
+        boolean boosted,
+        /** Active boost level 1|2, null when not boosted. */
+        Integer boostLevel,
+        /** PRIORITY_REVIEW perk: head of the admin approval queue. */
+        boolean priorityReview
 ) {
 }

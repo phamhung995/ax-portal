@@ -16,6 +16,8 @@ import com.furelise.skillmanagement.skill.repository.SkillCommentRepository;
 import com.furelise.skillmanagement.user.repository.UserRepository;
 import com.furelise.skillmanagement.user.repository.UserSettingsRepository;
 import com.furelise.skillmanagement.common.RateLimiter;
+import com.furelise.skillmanagement.gamification.service.GamificationRules;
+import com.furelise.skillmanagement.gamification.service.PointsService;
 import com.furelise.skillmanagement.skill.service.SkillAccessHelper;
 import com.furelise.skillmanagement.skill.service.SkillCommentService;
 import lombok.RequiredArgsConstructor;
@@ -60,6 +62,7 @@ public class SkillCommentServiceImpl implements SkillCommentService {
     private final EventNotificationService eventNotificationService;
     private final SkillAccessHelper skillAccessHelper;
     private final RateLimiter rateLimiter;
+    private final PointsService pointsService;
 
     @Value("${app.base-url:}")
     private String appBaseUrl;
@@ -132,8 +135,10 @@ public class SkillCommentServiceImpl implements SkillCommentService {
         }
 
         Long resolvedParent = null;
+        SkillComment parentComment = null;
         if (parentId != null) {
             SkillComment parent = skillCommentRepository.findById(parentId).orElse(null);
+            parentComment = parent;
             if (parent == null || !parent.getSkillId().equals(skillId)
                     || parent.getDeletedAt() != null) {
                 throw new BusinessException(BusinessErrorCode.SKILL_COMMENT_NOT_FOUND,
@@ -143,12 +148,39 @@ public class SkillCommentServiceImpl implements SkillCommentService {
             resolvedParent = parent.getParentId() != null ? parent.getParentId() : parent.getId();
         }
 
-        skillCommentRepository.save(SkillComment.builder()
+        SkillComment savedComment = skillCommentRepository.save(SkillComment.builder()
                 .skillId(skillId)
                 .userId(user.getId())
                 .parentId(resolvedParent)
                 .content(trimmed)
                 .build());
+
+        // Gamification (BA §10.1): +2 for commenting on someone else's skill
+        // (daily cap 10); when the skill author replies to another user's
+        // comment, that comment's author earns +3 (COMMENT_BONUS cap 10,
+        // once per parent comment). Points failures never break commenting.
+        try {
+            if (!user.getId().equals(skill.getCreatedBy())) {
+                pointsService.awardCapped(user.getId(), GamificationRules.TYPE_COMMENT,
+                        GamificationRules.POINTS_COMMENT, GamificationRules.CAP_COMMENT,
+                        "SKILL_COMMENT", savedComment.getId(),
+                        "COMMENT:" + savedComment.getId(), "Bình luận skill");
+            }
+            if (parentComment != null
+                    && user.getId().equals(skill.getCreatedBy())
+                    && !parentComment.getUserId().equals(user.getId())) {
+                pointsService.awardCapped(parentComment.getUserId(),
+                        GamificationRules.TYPE_COMMENT_BONUS,
+                        GamificationRules.POINTS_COMMENT_BONUS,
+                        GamificationRules.CAP_COMMENT_BONUS,
+                        "SKILL_COMMENT", parentComment.getId(),
+                        "COMMENT_REPLY:" + parentComment.getId(),
+                        "Được tác giả skill trả lời");
+            }
+        } catch (Exception e) {
+            log.warn("Comment points award failed for skill {} user {}: {}",
+                    skillId, user.getId(), e.getMessage());
+        }
 
         // Notify the thread starter (not the commenter, not on self-reply).
         if (resolvedParent == null) {
@@ -194,6 +226,22 @@ public class SkillCommentServiceImpl implements SkillCommentService {
             comment.setLikeCount(comment.getLikeCount() + 1);
         }
         skillCommentRepository.save(comment);
+        // Gamification (BA §10.1): a new like pays the comment author +3
+        // (COMMENT_BONUS cap 10), once per comment — unliking never deducts,
+        // re-liking pays nothing again (idempotency key). Self-likes pay 0.
+        if (like == null && !comment.getUserId().equals(user.getId())) {
+            try {
+                pointsService.awardCapped(comment.getUserId(),
+                        GamificationRules.TYPE_COMMENT_BONUS,
+                        GamificationRules.POINTS_COMMENT_BONUS,
+                        GamificationRules.CAP_COMMENT_BONUS,
+                        "SKILL_COMMENT", commentId,
+                        "COMMENT_LIKE:" + commentId, "Bình luận được thích");
+            } catch (Exception e) {
+                log.warn("Comment-like points award failed for comment {}: {}",
+                        commentId, e.getMessage());
+            }
+        }
         return new SkillCommentLikeResponse(like == null, comment.getLikeCount());
     }
 

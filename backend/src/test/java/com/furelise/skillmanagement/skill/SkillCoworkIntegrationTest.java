@@ -161,7 +161,11 @@ class SkillCoworkIntegrationTest {
                 accessHelper, versionUpdateService, skillCoworkUserRepository,
                 new McpPublishValidationService(
                         skillMcpDependencyRepository, mcpMasterRepository),
-                null); // McpNotificationService — not exercised in this test
+                null, // McpNotificationService — not exercised in this test
+                org.mockito.Mockito.mock(
+                        com.furelise.skillmanagement.gamification.service.PointsService.class),
+                org.mockito.Mockito.mock(
+                        com.furelise.skillmanagement.gamification.service.GamificationService.class));
         McpDependencyService mcpDependencyService = new McpDependencyService(
                 skillMcpDependencyRepository, mcpMasterRepository, mcpFileRepository,
                 mcpVersionRepository, mcpVersionFileRepository);
@@ -238,7 +242,11 @@ class SkillCoworkIntegrationTest {
                 reputationService,
                 new com.fasterxml.jackson.databind.ObjectMapper(),
                 userSettingsRepository, eventNotificationService,
-                auditService);
+                auditService,
+                org.mockito.Mockito.mock(
+                        com.furelise.skillmanagement.gamification.service.PointsService.class),
+                org.mockito.Mockito.mock(
+                        com.furelise.skillmanagement.gamification.service.GamificationService.class));
 
         normalRole = findOrCreateRole("NORMAL_USER");
         adminRole = findOrCreateRole("ADMIN_USER");

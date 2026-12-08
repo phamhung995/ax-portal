@@ -23,6 +23,9 @@ import com.furelise.skillmanagement.reputation.repository.InstallEventRepository
 import com.furelise.skillmanagement.reputation.repository.ReputationScoreRepository;
 import com.furelise.skillmanagement.reputation.service.ReputationService;
 import com.furelise.skillmanagement.reputation.service.WilsonScore;
+import com.furelise.skillmanagement.gamification.service.GamificationRules;
+import com.furelise.skillmanagement.gamification.service.GamificationService;
+import com.furelise.skillmanagement.gamification.service.PointsService;
 import com.furelise.skillmanagement.skill.model.Skill;
 import com.furelise.skillmanagement.skill.repository.SkillDownloadLogRepository;
 import com.furelise.skillmanagement.skill.repository.SkillRatingRepository;
@@ -33,6 +36,7 @@ import com.furelise.skillmanagement.skillrequest.repository.SkillRequestVoteRepo
 import com.furelise.skillmanagement.user.model.User;
 import com.furelise.skillmanagement.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,6 +58,7 @@ import java.util.stream.Collectors;
  * 30% Wilson install-success rate + 10% popularity. success_rate stays
  * NULL until the companion app reports installs.
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ReputationServiceImpl implements ReputationService {
@@ -81,6 +86,8 @@ public class ReputationServiceImpl implements ReputationService {
     private final SkillRequestRepository skillRequestRepository;
     private final SkillRequestVoteRepository skillRequestVoteRepository;
     private final UserRepository userRepository;
+    private final PointsService pointsService;
+    private final GamificationService gamificationService;
 
     @Override
     @Transactional
@@ -434,6 +441,22 @@ public class ReputationServiceImpl implements ReputationService {
         if (stillQualifies) {
             request.setFulfillmentStatus(SkillRequest.FULFILLMENT_FULFILLED);
             request.setFulfilledAt(Instant.now());
+            // Gamification (BA §10.1): auto-confirmed fulfillment pays the
+            // fulfilling skill's author +80 — same idempotency key as the
+            // manual accept and the bounty payout, so it can never pay
+            // twice. A points failure must not break the refresh.
+            try {
+                pointsService.award(skill.getCreatedBy(),
+                        GamificationRules.TYPE_FULFILL_REQUEST,
+                        GamificationRules.POINTS_FULFILL,
+                        "SKILL_REQUEST", request.getId(),
+                        "FULFILL:" + request.getId(), "Đáp ứng skill request");
+                gamificationService.awardAchievement(skill.getCreatedBy(),
+                        GamificationRules.ACH_FIRST_STEP);
+            } catch (Exception e) {
+                log.warn("Fulfill points award failed for request {}: {}",
+                        request.getId(), e.getMessage());
+            }
         } else {
             request.setFulfillmentStatus(SkillRequest.FULFILLMENT_OPEN);
             request.setFulfilledSkillId(null);

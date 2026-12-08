@@ -66,6 +66,31 @@ public class SkillRequest {
     @Column(name = "fulfilled_at")
     private Instant fulfilledAt;
 
+    /**
+     * Bounty (BA §11): points staked by the creator (escrow — deducted from
+     * the balance at stake time via the ledger). Status:
+     * NONE | ACTIVE | FULFILLED | EXPIRED | REFUNDED.
+     */
+    public static final String BOUNTY_NONE = "NONE";
+    public static final String BOUNTY_ACTIVE = "ACTIVE";
+    public static final String BOUNTY_FULFILLED = "FULFILLED";
+    public static final String BOUNTY_EXPIRED = "EXPIRED";
+    public static final String BOUNTY_REFUNDED = "REFUNDED";
+
+    @Column(name = "bounty_points")
+    private Integer bountyPoints;
+
+    @Column(name = "bounty_status", nullable = false, length = 20)
+    @Builder.Default
+    private String bountyStatus = BOUNTY_NONE;
+
+    /** Stake expiry (staked_at + 14 days); unclaimed stakes are refunded. */
+    @Column(name = "bounty_expires_at")
+    private Instant bountyExpiresAt;
+
+    @Column(name = "bounty_staked_at")
+    private Instant bountyStakedAt;
+
     @Column(name = "comment_count", nullable = false)
     @Builder.Default
     private Integer commentCount = 0;

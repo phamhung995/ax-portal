@@ -127,6 +127,15 @@ public class Skill {
     @Builder.Default
     private String deletedYn = "N";
 
+    /**
+     * Gamification PRIORITY_REVIEW perk (BA §10.4): true while this skill
+     * sits at the head of the admin approval queue. Set when the perk is
+     * consumed on entering PENDING_APPROVAL, cleared when it leaves.
+     */
+    @Column(name = "priority_review", nullable = false)
+    @Builder.Default
+    private boolean priorityReview = false;
+
     @Column(name = "created_by", nullable = false)
     private Long createdBy;
 

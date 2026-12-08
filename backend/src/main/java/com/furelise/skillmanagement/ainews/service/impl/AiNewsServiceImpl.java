@@ -14,6 +14,8 @@ import com.furelise.skillmanagement.exception.BusinessErrorCode;
 import com.furelise.skillmanagement.exception.BusinessException;
 import com.furelise.skillmanagement.reputation.model.ReputationScore;
 import com.furelise.skillmanagement.reputation.service.ReputationService;
+import com.furelise.skillmanagement.gamification.service.GamificationRules;
+import com.furelise.skillmanagement.gamification.service.PointsService;
 import com.furelise.skillmanagement.user.model.User;
 import com.furelise.skillmanagement.user.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -55,6 +57,7 @@ public class AiNewsServiceImpl implements AiNewsService {
     private final AiNewsViewLogRepository viewLogRepository;
     private final UserRepository userRepository;
     private final ReputationService reputationService;
+    private final PointsService pointsService;
 
     /**
      * Runs the view-log upsert in its OWN transaction (PROPAGATION_REQUIRES_NEW).
@@ -71,12 +74,14 @@ public class AiNewsServiceImpl implements AiNewsService {
                              AiNewsViewLogRepository viewLogRepository,
                              UserRepository userRepository,
                              PlatformTransactionManager transactionManager,
-                             ReputationService reputationService) {
+                             ReputationService reputationService,
+                             PointsService pointsService) {
         this.aiNewsRepository = aiNewsRepository;
         this.likeRepository = likeRepository;
         this.viewLogRepository = viewLogRepository;
         this.userRepository = userRepository;
         this.reputationService = reputationService;
+        this.pointsService = pointsService;
         this.viewTransaction = new TransactionTemplate(transactionManager);
         this.viewTransaction.setPropagationBehavior(
                 org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -228,6 +233,21 @@ public class AiNewsServiceImpl implements AiNewsService {
             // Reputation (BA §9.5): a first-time view moves the news score.
             // (Repeat views do not change any signal — no refresh needed.)
             reputationService.refreshAiNews(newsId);
+            // Gamification (BA §10.1): +1 for a first read (daily cap 5),
+            // once per (news, user). PointsService runs in its own
+            // transaction here (recordView is not @Transactional). A points
+            // failure must not break reading — log and continue.
+            try {
+                pointsService.awardCapped(viewer.getId(),
+                        GamificationRules.TYPE_READ_NEWS,
+                        GamificationRules.POINTS_READ_NEWS,
+                        GamificationRules.CAP_READ_NEWS,
+                        "AI_NEWS", newsId,
+                        "READ_NEWS:" + newsId + ":" + viewer.getId(), "Đọc tin AI News");
+            } catch (Exception e) {
+                log.warn("Read-news points award failed for news {} user {}: {}",
+                        newsId, viewer.getId(), e.getMessage());
+            }
             // Authoritative count from the log (the recompute wrote the
             // same value, but the log is the source of truth).
             return (int) viewLogRepository.countByNewsId(newsId);

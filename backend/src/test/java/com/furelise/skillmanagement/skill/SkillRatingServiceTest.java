@@ -39,6 +39,8 @@ class SkillRatingServiceTest {
     @Mock private UserSettingsRepository userSettingsRepository;
     @Mock private EventNotificationService eventNotificationService;
     @Mock private com.furelise.skillmanagement.reputation.service.ReputationService reputationService;
+    @Mock private com.furelise.skillmanagement.gamification.service.PointsService pointsService;
+    @Mock private com.furelise.skillmanagement.gamification.service.GamificationService gamificationService;
 
     @InjectMocks private SkillRatingServiceImpl ratingService;
 

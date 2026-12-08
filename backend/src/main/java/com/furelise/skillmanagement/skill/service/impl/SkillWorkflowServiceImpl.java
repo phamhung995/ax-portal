@@ -1,6 +1,9 @@
 package com.furelise.skillmanagement.skill.service.impl;
 
 import com.furelise.skillmanagement.exception.BusinessErrorCode;
+import com.furelise.skillmanagement.gamification.service.GamificationRules;
+import com.furelise.skillmanagement.gamification.service.GamificationService;
+import com.furelise.skillmanagement.gamification.service.PointsService;
 import com.furelise.skillmanagement.exception.BusinessException;
 import com.furelise.skillmanagement.notification.service.EventNotificationService;
 import com.furelise.skillmanagement.mcp.service.McpNotificationService;
@@ -64,6 +67,8 @@ public class SkillWorkflowServiceImpl implements SkillWorkflowService {
     private final SkillCoworkUserRepository skillCoworkUserRepository;
     private final McpPublishValidationService mcpPublishValidationService;
     private final McpNotificationService mcpNotificationService;
+    private final PointsService pointsService;
+    private final GamificationService gamificationService;
 
     /** Public frontend base URL — appended to skill links in notification emails. */
     @Value("${app.base-url:}")
@@ -142,6 +147,9 @@ public class SkillWorkflowServiceImpl implements SkillWorkflowService {
                 && Skill.STATUS_PENDING_APPROVAL.equals(from)
                 && Skill.STATUS_APPROVED.equals(effectiveTo)
                 && !versionRejected && !shareScopeRejected;
+        // Gamification publish reward (BA §10.1) pays only on the FIRST
+        // admin approval — capture the flag before it flips to 'Y'.
+        boolean firstAdminApproval = adminApproved && "N".equals(skill.getAdminReviewedYn());
         if (adminApproved) {
             skill.setAdminReviewedYn("Y");
         }
@@ -184,6 +192,40 @@ public class SkillWorkflowServiceImpl implements SkillWorkflowService {
             }
             skill.setPendingReason(null);
             skill.setPendingScope(null);
+        }
+        // Gamification hooks (BA §10). A points/perk failure must not break
+        // the workflow transition — log and continue; ledger idempotency
+        // keys make any later retry safe.
+        try {
+            if (firstAdminApproval) {
+                // +50 publish reward, once per skill; auto-approved
+                // PRIVATE/PROJECT skills never pass through here, so they
+                // never earn it.
+                pointsService.award(skill.getCreatedBy(),
+                        GamificationRules.TYPE_PUBLISH_SKILL,
+                        GamificationRules.POINTS_PUBLISH, "SKILL", skillId,
+                        "PUBLISH:" + skillId, "Skill được duyệt lần đầu");
+                gamificationService.awardAchievement(skill.getCreatedBy(),
+                        GamificationRules.ACH_FIRST_STEP);
+            }
+            if (isSubmit) {
+                // Entering the approval queue consumes a PRIORITY_REVIEW
+                // redemption if the creator holds one (BA §10.4). This is
+                // the real consumption point: create() lands in DRAFT.
+                // The perk belongs to the skill creator (a cowork may be
+                // the one pressing submit).
+                User creator = userRepository.findById(skill.getCreatedBy()).orElse(actor);
+                gamificationService.consumePriorityReviewIfAvailable(creator, skill);
+            }
+            if (Skill.STATUS_PENDING_APPROVAL.equals(from)
+                    && !Skill.STATUS_PENDING_APPROVAL.equals(effectiveTo)) {
+                // Leaving the queue (approved / rejected / withdrawn): the
+                // priority flag has served its purpose.
+                skill.setPriorityReview(false);
+            }
+        } catch (Exception e) {
+            log.warn("Gamification hook failed on skill {} transition {}->{}: {}",
+                    skillId, from, effectiveTo, e.getMessage());
         }
         skillRepository.save(skill);
 

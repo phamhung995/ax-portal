@@ -39,6 +39,7 @@ class AiNewsServiceImplViewTest {
     @Mock private UserRepository userRepository;
     @Mock private org.springframework.transaction.PlatformTransactionManager transactionManager;
     @Mock private ReputationService reputationService;
+    @Mock private com.furelise.skillmanagement.gamification.service.PointsService pointsService;
 
     private AiNewsServiceImpl service;
 
@@ -56,7 +57,7 @@ class AiNewsServiceImplViewTest {
                 .thenReturn(status);
         service = new AiNewsServiceImpl(
                 aiNewsRepository, likeRepository, viewLogRepository,
-                userRepository, transactionManager, reputationService);
+                userRepository, transactionManager, reputationService, pointsService);
     }
 
     private User user() {

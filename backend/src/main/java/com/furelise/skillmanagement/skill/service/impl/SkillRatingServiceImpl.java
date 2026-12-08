@@ -13,6 +13,8 @@ import com.furelise.skillmanagement.user.repository.UserRepository;
 import com.furelise.skillmanagement.user.repository.UserSettingsRepository;
 import com.furelise.skillmanagement.common.RateLimiter;
 import com.furelise.skillmanagement.reputation.service.ReputationService;
+import com.furelise.skillmanagement.gamification.service.GamificationRules;
+import com.furelise.skillmanagement.gamification.service.PointsService;
 import com.furelise.skillmanagement.skill.service.SkillAccessHelper;
 import com.furelise.skillmanagement.skill.service.SkillRatingService;
 import lombok.RequiredArgsConstructor;
@@ -43,6 +45,7 @@ public class SkillRatingServiceImpl implements SkillRatingService {
     private final SkillAccessHelper skillAccessHelper;
     private final RateLimiter rateLimiter;
     private final ReputationService reputationService;
+    private final PointsService pointsService;
 
     @Value("${app.base-url:}")
     private String appBaseUrl;
@@ -85,16 +88,35 @@ public class SkillRatingServiceImpl implements SkillRatingService {
 
         SkillRating existing = skillRatingRepository
                 .findBySkillIdAndUserId(skillId, user.getId())
-                .orElseGet(() -> SkillRating.builder()
-                        .skillId(skillId)
-                        .userId(user.getId())
-                        .build());
+                .orElse(null);
+        boolean isNewRating = existing == null;
+        if (isNewRating) {
+            existing = SkillRating.builder()
+                    .skillId(skillId)
+                    .userId(user.getId())
+                    .build();
+        }
         existing.setRating(BigDecimal.valueOf(rating).setScale(1, RoundingMode.HALF_UP));
         skillRatingRepository.save(existing);
 
         // Reputation: a new rating moves the skill's cached score.
         // (Q2: the creator's own rating is stored but excluded from the score.)
         reputationService.refreshSkill(skillId);
+
+        // Gamification (BA §10.1): +2 for a NEW rating of someone else's
+        // skill (daily cap 10); re-rating pays nothing. A points failure
+        // must not break rating — log and continue.
+        if (isNewRating && !user.getId().equals(skill.getCreatedBy())) {
+            try {
+                pointsService.awardCapped(user.getId(), GamificationRules.TYPE_RATING,
+                        GamificationRules.POINTS_RATING, GamificationRules.CAP_RATING,
+                        "SKILL", skillId,
+                        "RATING:" + skillId + ":" + user.getId(), "Đánh giá skill");
+            } catch (Exception e) {
+                log.warn("Rating points award failed for skill {} user {}: {}",
+                        skillId, user.getId(), e.getMessage());
+            }
+        }
 
         notifyCreator(skill, user, existing.getRating());
         return getRating(skillId);

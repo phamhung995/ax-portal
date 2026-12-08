@@ -7,6 +7,10 @@ import com.furelise.skillmanagement.exception.BusinessException;
 import com.furelise.skillmanagement.notification.service.EventNotificationService;
 import com.furelise.skillmanagement.reputation.model.ReputationScore;
 import com.furelise.skillmanagement.reputation.service.ReputationService;
+import com.furelise.skillmanagement.gamification.service.GamificationRules;
+import com.furelise.skillmanagement.gamification.service.GamificationService;
+import com.furelise.skillmanagement.gamification.service.PointsService;
+import com.furelise.skillmanagement.skillrequest.service.BountyService;
 import com.furelise.skillmanagement.skill.model.Skill;
 import com.furelise.skillmanagement.skill.repository.SkillRepository;
 import com.furelise.skillmanagement.skillrequest.dto.MentionUserItem;
@@ -136,6 +140,9 @@ public class SkillRequestServiceImpl implements SkillRequestService {
     private final RateLimiter rateLimiter;
     private final CommentHtmlSanitizer commentHtmlSanitizer;
     private final ReputationService reputationService;
+    private final PointsService pointsService;
+    private final GamificationService gamificationService;
+    private final BountyService bountyService;
 
     /**
      * Runs the post-commit @mention notification work in its OWN transaction.
@@ -161,6 +168,9 @@ public class SkillRequestServiceImpl implements SkillRequestService {
                                    RateLimiter rateLimiter,
                                    CommentHtmlSanitizer commentHtmlSanitizer,
                                    ReputationService reputationService,
+                                   PointsService pointsService,
+                                   GamificationService gamificationService,
+                                   BountyService bountyService,
                                    PlatformTransactionManager transactionManager) {
         this.skillRequestRepository = skillRequestRepository;
         this.voteRepository = voteRepository;
@@ -175,6 +185,9 @@ public class SkillRequestServiceImpl implements SkillRequestService {
         this.rateLimiter = rateLimiter;
         this.commentHtmlSanitizer = commentHtmlSanitizer;
         this.reputationService = reputationService;
+        this.pointsService = pointsService;
+        this.gamificationService = gamificationService;
+        this.bountyService = bountyService;
         this.notificationTransaction = new TransactionTemplate(transactionManager);
         this.notificationTransaction.setPropagationBehavior(
                 org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -300,6 +313,17 @@ public class SkillRequestServiceImpl implements SkillRequestService {
         // auto-confirm (GĐ5, Q8). refreshSkillRequest evaluates the deadline
         // and recomputes the score in the same transaction.
         SkillRequest request = getExisting(requestId);
+        // Lazy bounty evaluation (BA §11.3): an ACTIVE bounty past its
+        // claim/stake deadlines auto-awards or refunds on read, same as the
+        // nightly job. Idempotent; a failure must not break the read.
+        if (SkillRequest.BOUNTY_ACTIVE.equals(request.getBountyStatus())) {
+            try {
+                bountyService.evaluateBounty(requestId, Instant.now());
+            } catch (Exception e) {
+                log.warn("Lazy bounty evaluation failed for request {}: {}",
+                        requestId, e.getMessage());
+            }
+        }
         if (SkillRequest.FULFILLMENT_PENDING_CONFIRM.equals(request.getFulfillmentStatus())
                 && request.getFulfillmentDeadline() != null
                 && Instant.now().isAfter(request.getFulfillmentDeadline())) {
@@ -426,7 +450,10 @@ public class SkillRequestServiceImpl implements SkillRequestService {
                     r.getFulfilledSkillId(),
                     r.getFulfilledSkillId() != null && fulfilledSkills.get(r.getFulfilledSkillId()) != null
                             ? fulfilledSkills.get(r.getFulfilledSkillId()).getName() : null,
-                    r.getFulfillmentDeadline());
+                    r.getFulfillmentDeadline(),
+                    r.getBountyPoints(),
+                    r.getBountyStatus(),
+                    r.getBountyExpiresAt());
         }).toList();
     }
 
@@ -511,6 +538,12 @@ public class SkillRequestServiceImpl implements SkillRequestService {
                 .hashtags(hashtags)
                 .createdBy(creator.getId())
                 .build());
+
+        // Bounty (BA §11): stake in the SAME transaction — insufficient
+        // points (or an out-of-range amount) roll back the request too.
+        if (request.bountyPoints() != null && request.bountyPoints() > 0) {
+            bountyService.stakeOnCreate(entity, creator, request.bountyPoints());
+        }
 
         storeRequestFiles(entity.getId(), files);
         return entity.getId();
@@ -597,6 +630,21 @@ public class SkillRequestServiceImpl implements SkillRequestService {
         // A vote changes the verified-vote count (and evaluates a pending
         // auto-confirm) — recompute the cached request score (GĐ5).
         reputationService.refreshSkillRequest(requestId);
+        // Gamification (BA §10.1): +1 for voting someone else's request
+        // (daily cap 10), once per (request, voter) — unvote/re-vote pays
+        // nothing again. A points failure must not break voting.
+        if (!user.getId().equals(request.getCreatedBy())) {
+            try {
+                pointsService.awardCapped(user.getId(), GamificationRules.TYPE_VOTE,
+                        GamificationRules.POINTS_VOTE, GamificationRules.CAP_VOTE,
+                        "SKILL_REQUEST", requestId,
+                        "VOTE:" + requestId + ":" + user.getId(),
+                        "Vote skill request");
+            } catch (Exception e) {
+                log.warn("Vote points award failed for request {} user {}: {}",
+                        requestId, user.getId(), e.getMessage());
+            }
+        }
         notifyForumEvent(request, user,
                 "voted for your request \"" + request.getTitle() + "\".",
                 "voted for your skill request \"" + request.getTitle() + "\".");
@@ -681,7 +729,29 @@ public class SkillRequestServiceImpl implements SkillRequestService {
             request.setFulfillmentDeadline(null);
             request.setFulfilledAt(null);
         }
+        Long fulfilledSkillId = accept ? request.getFulfilledSkillId() : null;
         skillRequestRepository.save(request);
+        // Gamification (BA §10.1): accepting a fulfillment pays the
+        // fulfilling skill's author +80 — same FULFILL:{requestId}
+        // idempotency key as auto-confirm and bounty payout, never twice.
+        // A points failure must not break the decision.
+        if (accept && fulfilledSkillId != null) {
+            try {
+                Skill skill = skillRepository.findById(fulfilledSkillId).orElse(null);
+                if (skill != null && skill.getCreatedBy() != null) {
+                    pointsService.award(skill.getCreatedBy(),
+                            GamificationRules.TYPE_FULFILL_REQUEST,
+                            GamificationRules.POINTS_FULFILL,
+                            "SKILL_REQUEST", requestId,
+                            "FULFILL:" + requestId, "Đáp ứng skill request");
+                    gamificationService.awardAchievement(skill.getCreatedBy(),
+                            GamificationRules.ACH_FIRST_STEP);
+                }
+            } catch (Exception e) {
+                log.warn("Fulfill points award failed for request {}: {}",
+                        requestId, e.getMessage());
+            }
+        }
         // Recompute the request score (+15 boost when fulfilled) and the
         // fulfilling author's contributor tier (fulfilled count, BA §9.3).
         reputationService.refreshSkillRequest(requestId);
