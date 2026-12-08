@@ -171,7 +171,7 @@ type ChartPeriod = '1m' | '3m' | '6m' | '1y'
 type ChartDimension = 'group' | 'part'
 
 const CHART_PERIODS: ChartPeriod[] = ['1m', '3m', '6m', '1y']
-const CHART_COLORS = ['var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)', 'var(--ds-chart-4)', 'var(--ds-chart-5)', 'var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)']
+const CHART_COLORS = ['var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)', 'var(--ds-chart-4)', 'var(--ds-chart-5)', 'var(--ds-chart-6)', 'var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)']
 
 const chartPeriod = ref<ChartPeriod>('1y')
 const chartDimension = ref<ChartDimension>('group')

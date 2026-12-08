@@ -10,7 +10,7 @@ const props = defineProps<{
   centerDetail?: boolean
   ariaLabel?: string
 }>()
-const COLORS = ['var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)', 'var(--ds-chart-4)', 'var(--ds-chart-5)']
+const COLORS = ['var(--ds-chart-1)', 'var(--ds-chart-2)', 'var(--ds-chart-3)', 'var(--ds-chart-4)', 'var(--ds-chart-5)', 'var(--ds-chart-6)']
 const chart = computed(() => {
   const data = props.data ?? []
   const total = data.reduce((s, d) => s + (Number(d.value) || 0), 0) || 1

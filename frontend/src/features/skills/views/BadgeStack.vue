@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import PrismBadge from '@/design-system/components/PrismBadge.vue'
+import { categoryStyle } from '@/design-system/categoryColor'
 
 /**
  * Compact badge stack for Category / Process Stage cells:
@@ -18,7 +19,12 @@ const extra = () => Math.max(0, props.items.length - 2)
 <template>
   <span class="bs" :class="`bs--${tone}`">
     <template v-if="items.length">
-      <PrismBadge v-for="item in shown()" :key="item" :tone="toneMap[tone]">{{ item }}</PrismBadge>
+      <PrismBadge
+        v-for="item in shown()"
+        :key="item"
+        :tone="toneMap[tone]"
+        :style="tone === 'category' ? categoryStyle(item) : undefined"
+      >{{ item }}</PrismBadge>
       <span v-if="extra()" class="bs-more" :title="items.slice(2).join(', ')">+{{ extra() }}</span>
     </template>
     <span v-else class="bs-empty">—</span>
@@ -34,9 +40,9 @@ const extra = () => Math.max(0, props.items.length - 2)
   max-width: 190px;
 }
 .bs--category :deep(.p-badge) {
-  color: var(--ds-color-text-secondary);
-  background: var(--ds-overlay-06);
-  border-color: var(--ds-color-border);
+  color: var(--cat, var(--ds-color-text-secondary));
+  background: color-mix(in srgb, var(--cat, var(--ds-color-text-secondary)) 12%, transparent);
+  border-color: color-mix(in srgb, var(--cat, var(--ds-color-text-secondary)) 32%, transparent);
 }
 .bs-more {
   color: var(--ds-color-text-muted);

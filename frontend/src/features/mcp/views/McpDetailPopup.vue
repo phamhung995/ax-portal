@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { categoryStyle } from '@/design-system/categoryColor'
 import { Bell, Star, Eye, ArrowDown, Link as LinkIcon } from 'lucide-vue-next'
 import PrismDialog from '@/design-system/components/PrismDialog.vue'
 import PrismButton from '@/design-system/components/PrismButton.vue'
@@ -650,7 +651,7 @@ async function toggleSubscribe() {
       <div v-if="detail.categories.length" class="dtl-badges">
         <span class="dtl-badges-label">{{ t('app.mcp.categories') }}</span>
         <span class="dtl-badges-row">
-          <span v-for="c in detail.categories" :key="c" class="dtl-badge dtl-badge--cat">{{ c }}</span>
+          <span v-for="c in detail.categories" :key="c" class="dtl-badge dtl-badge--cat" :style="categoryStyle(c)">{{ c }}</span>
         </span>
       </div>
       <div v-if="detail.stages.length" class="dtl-badges">
@@ -686,7 +687,7 @@ async function toggleSubscribe() {
         <div v-if="detail.pendingVersion.categories.length" class="dtl-badges">
           <span class="dtl-badges-label">{{ t('app.mcp.categories') }}</span>
           <span class="dtl-badges-row">
-            <span v-for="c in detail.pendingVersion.categories" :key="c" class="dtl-badge dtl-badge--cat">{{ c }}</span>
+            <span v-for="c in detail.pendingVersion.categories" :key="c" class="dtl-badge dtl-badge--cat" :style="categoryStyle(c)">{{ c }}</span>
           </span>
         </div>
         <div v-if="detail.pendingVersion.stages.length" class="dtl-badges">
@@ -1124,9 +1125,9 @@ async function toggleSubscribe() {
   white-space: nowrap;
 }
 .dtl-badge--cat {
-  color: var(--ds-color-text-secondary);
-  background: var(--ds-overlay-06);
-  border: 1px solid var(--ds-color-border);
+  color: var(--cat, var(--ds-color-text-secondary));
+  background: color-mix(in srgb, var(--cat, var(--ds-color-text-secondary)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat, var(--ds-color-text-secondary)) 32%, transparent);
 }
 .dtl-badge--stage {
   color: var(--ds-color-text-secondary);

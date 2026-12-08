@@ -99,12 +99,12 @@ onBeforeUnmount(() => {
 })
 
 const navItems = computed(() => [
-  { to: '/home', label: i18n.t('app.nav.home'), icon: LayoutGrid },
-  { to: '/ai-news', label: i18n.t('app.nav.aiNews'), icon: Newspaper },
-  { to: '/skills', label: i18n.t('app.nav.skills'), icon: Sparkles },
-  { to: '/mcps', label: i18n.t('app.nav.mcps'), icon: Plug },
-  { to: '/skill-market', label: i18n.t('app.nav.skillMarket'), icon: Lightbulb },
-  { to: '/ai-tools', label: i18n.t('app.nav.aiTools'), icon: Wrench },
+  { to: '/home', label: i18n.t('app.nav.home'), icon: LayoutGrid, module: 'home' },
+  { to: '/ai-news', label: i18n.t('app.nav.aiNews'), icon: Newspaper, module: 'ai-news' },
+  { to: '/skills', label: i18n.t('app.nav.skills'), icon: Sparkles, module: 'skill' },
+  { to: '/mcps', label: i18n.t('app.nav.mcps'), icon: Plug, module: 'mcp' },
+  { to: '/skill-market', label: i18n.t('app.nav.skillMarket'), icon: Lightbulb, module: 'market' },
+  { to: '/ai-tools', label: i18n.t('app.nav.aiTools'), icon: Wrench, module: 'ai-tool' },
 ])
 
 // Admin-only menu group (User/Organization/VOC management).
@@ -657,7 +657,12 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
             :title="sidebarCollapsed && !isNarrow ? item.label : undefined"
             @click="onNavigate(item)"
           >
-            <component :is="item.icon" :size="18" aria-hidden="true" />
+            <component
+              :is="item.icon"
+              :size="18"
+              aria-hidden="true"
+              :style="item.module ? { color: `var(--ds-module-${item.module})` } : undefined"
+            />
             <span class="nx-nav-label">{{ item.label }}</span>
           </button>
           <template v-if="adminNavItems.length">
@@ -1118,9 +1123,8 @@ const avatarSrc = computed(() => auth.user?.avatarUrl ?? undefined)
   color: var(--ds-color-text-primary);
   font-weight: var(--ds-text-weight-semibold);
 }
-.nx-nav-item.is-active svg {
-  color: var(--ds-color-accent);
-}
+/* Icon menu mang màu nhận diện module (inline style); mục đang chọn
+   phân biệt bằng nền + chữ semibold + thanh accent, không đổi màu icon. */
 .nx-nav-item.is-active::before {
   content: '';
   position: absolute;

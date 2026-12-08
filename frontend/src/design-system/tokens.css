@@ -215,12 +215,29 @@
   --ds-scrim-50: rgb(0 0 0 / .50);
   --ds-scrim-55: rgb(0 0 0 / .55);
   --ds-scrim-60: rgb(0 0 0 / .60);
-  /* Biểu đồ: thang xám theo theme (dark sáng dần, light đậm dần) */
-  --ds-chart-1: var(--ds-color-accent);
-  --ds-chart-2: var(--ds-color-accent-hover);
-  --ds-chart-3: #d7dae0;
-  --ds-chart-4: #a8adb8;
-  --ds-chart-5: #868d99;
+  /* Màu nhận diện (09/12/2026): màu có nghĩa, không trang trí — module
+   * phân biệt loại nội dung (icon menu/badge loại), danh mục gán màu ổn
+   * định theo tên (hash → --ds-cat-1..6, nền tint nhạt), biểu đồ mỗi
+   * chuỗi một màu. Tiêu đề/tên mục/chữ nội dung/nền lớn giữ trung tính.
+   * Tỉ lệ ~90% trung tính, 10% màu. */
+  --ds-module-home: var(--ds-color-accent);
+  --ds-module-skill: #a371f7;
+  --ds-module-mcp: #3bb3a2;
+  --ds-module-ai-tool: #e8a33d;
+  --ds-module-ai-news: #e56ba0;
+  --ds-module-market: #54b054;
+  --ds-cat-1: #479ef5;
+  --ds-cat-2: #a371f7;
+  --ds-cat-3: #3bb3a2;
+  --ds-cat-4: #e8a33d;
+  --ds-cat-5: #e56ba0;
+  --ds-cat-6: #54b054;
+  --ds-chart-1: #479ef5;
+  --ds-chart-2: #a371f7;
+  --ds-chart-3: #3bb3a2;
+  --ds-chart-4: #e8a33d;
+  --ds-chart-5: #e56ba0;
+  --ds-chart-6: #54b054;
   /* Khung đặc biệt giữ nguyên ở cả hai theme: email AI News là tờ giấy
    * trắng; banner robot Home là "màn hình" tối riêng. Bề mặt cố định
    * theo theme BẮT BUỘC có cặp token chữ đi kèm (email: nền trắng + chữ
@@ -326,9 +343,24 @@
   --ds-scrim-50: rgb(0 0 0 / .30);
   --ds-scrim-55: rgb(0 0 0 / .32);
   --ds-scrim-60: rgb(0 0 0 / .36);
-  --ds-chart-3: #424242;
-  --ds-chart-4: #616161;
-  --ds-chart-5: #8a8a8a;
+  --ds-module-home: var(--ds-color-accent);
+  --ds-module-skill: #7c4dbd;
+  --ds-module-mcp: #0f766e;
+  --ds-module-ai-tool: #b45309;
+  --ds-module-ai-news: #c2185b;
+  --ds-module-market: #107c10;
+  --ds-cat-1: #0f6cbd;
+  --ds-cat-2: #7c4dbd;
+  --ds-cat-3: #0f766e;
+  --ds-cat-4: #b45309;
+  --ds-cat-5: #c2185b;
+  --ds-cat-6: #107c10;
+  --ds-chart-1: #0f6cbd;
+  --ds-chart-2: #7c4dbd;
+  --ds-chart-3: #0f766e;
+  --ds-chart-4: #b45309;
+  --ds-chart-5: #c2185b;
+  --ds-chart-6: #107c10;
   --ds-scrollbar-thumb: rgb(0 0 0 / .32);
   --ds-scrollbar-thumb-hover: rgb(0 0 0 / .48);
   --ds-date-indicator-filter: none;
